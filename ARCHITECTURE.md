@@ -1,4 +1,4 @@
-# Sol.4ADHD የኮድ አደረጃጀት
+# Solnest የኮድ አደረጃጀት
 
 ዋናው ደንብ፦ **እጅግ የተከፋፈለ ኮድ።** ብልሽት ሲኖር የትኛው ፋይል እንደሆነ ወዲያው መታወቅ አለበት።
 
@@ -30,7 +30,7 @@ mini appዎች መረጃ ሲለዋወጡ (ለምሳሌ Brain Dump → First Step
 lib/
 ├── main.dart
 ├── app/
-│   ├── sol_app.dart
+│   ├── solnest_app.dart
 │   ├── routes.dart
 │   └── installed_mini_apps.dart
 ├── core/

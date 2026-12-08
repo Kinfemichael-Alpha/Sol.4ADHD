@@ -1,4 +1,4 @@
-# Sol.4ADHD
+# Solnest: ADHD Toolkit
 
 A calm, modular Android app that helps people with ADHD get through the day, one small step at a time.
 
@@ -6,7 +6,7 @@ A calm, modular Android app that helps people with ADHD get through the day, one
 
 ## The idea
 
-Many productivity apps open with a wall of screens and settings. Sol starts almost empty. You tell it what is hardest today, and it adds only the tool you need. Add more from the library when you want them, and ignore the rest.
+Many productivity apps open with a wall of screens and settings. Solnest starts almost empty. You tell it what is hardest today, and it adds only the tool you need. Add more from the library when you want them, and ignore the rest.
 
 ## First tools (planned)
 
@@ -30,4 +30,4 @@ Many productivity apps open with a wall of screens and settings. Sol starts almo
 
 ## Important
 
-Sol is a self-help tool, not a medical device. It does not diagnose, treat or cure ADHD, and it does not replace professional care.
+Solnest is a self-help tool, not a medical device. It does not diagnose, treat or cure ADHD, and it does not replace professional care.
