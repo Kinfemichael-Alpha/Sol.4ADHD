@@ -26,6 +26,7 @@ Many productivity apps open with a wall of screens and settings. Sol starts almo
 
 - [BLUEPRINT.md](BLUEPRINT.md): vision, product, technology and business plan (Amharic)
 - [ROADMAP.md](ROADMAP.md): phases and progress (Amharic)
+- [ARCHITECTURE.md](ARCHITECTURE.md): code structure and rules (Amharic)
 
 ## Important
 

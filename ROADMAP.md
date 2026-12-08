@@ -6,11 +6,12 @@
 
 - [x] ሪፖ መክፈት
 - [x] README፣ BLUEPRINT፣ ROADMAP
-- [ ] በብሉፕሪንቱ ክፍት ጥያቄዎች መስማማት
+- [x] Flutter፣ ያለ ምዝገባ መጀመር፣ v1 ሦስት mini app
+- [x] የኮድ አደረጃጀት ደንብ (ARCHITECTURE.md)
 - [ ] Gumroad መለያና የባንክ ሂሳብ ማረጋገጥ
 - [ ] Google Play developer መለያ ($25 አንድ ጊዜ፣ ዓለም አቀፍ ካርድ)
 
-**ተጠናቀቀ የሚባለው፦** ውሳኔዎቹ ✅ ሲሆኑና ክፍያ መቀበያው ሲረጋገጥ
+**ማስታወሻ፦** ዲዛይን ከክፍያ ማረጋገጫው ጎን ለጎን ሊጀመር ይችላል። ክፍያ መቀበያው ከምዕራፍ 2 በፊት መረጋገጥ አለበት።
 
 ## ምዕራፍ 1፦ ዲዛይን
 
@@ -21,10 +22,11 @@
 
 ## ምዕራፍ 2፦ መሠረት
 
-- [ ] Flutter ፕሮጀክት
+- [ ] Flutter ፕሮጀክት በ ARCHITECTURE.md አወቃቀር
 - [ ] ቤቱ (shell)፣ Library፣ mini app መጨመርና ማስወገድ
 - [ ] Theme፣ dark mode፣ የመረጃ ማስቀመጫ
 - [ ] GitHub Actions APK ግንባታ
+- [ ] የ import አቅጣጫና የፋይል ርዝመት ራስ-ሰር ፍተሻ
 
 **ተጠናቀቀ፦** ባዶው ቤት በስልክህ ሲሠራ
 
@@ -46,6 +48,7 @@
 
 ## ምዕራፍ 5፦ ማውጣትና ክፍያ
 
+- [ ] ምዝገባ (መለያ) መጨመር
 - [ ] ድረ-ገጽና privacy policy
 - [ ] Gumroad ሽያጭና Pro መክፈቻ
 - [ ] Play ገጽ፣ screenshots፣ health apps declaration
