@@ -2,6 +2,9 @@ name: Bootstrap Android project
 
 on:
   workflow_dispatch:
+  push:
+    branches: ['feat/**']
+    paths: ['.github/workflows/bootstrap-android.yml']
 
 permissions:
   contents: write
