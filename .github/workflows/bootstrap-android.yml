@@ -1,0 +1,27 @@
+name: Bootstrap Android project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Generate and commit android folder
+        run: |
+          if [ -d android ]; then echo "android/ already exists"; exit 0; fi
+          flutter create --platforms=android --org app.solnest --project-name solnest .
+          git checkout -- lib test pubspec.yaml analysis_options.yaml .gitignore 2>/dev/null || true
+          rm -f test/widget_test.dart
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add android
+          git commit -m "Add generated android project"
+          git push
