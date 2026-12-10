@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:solnest/app/installed_mini_apps.dart';
 import 'package:solnest/app/solnest_app.dart';
@@ -7,6 +9,9 @@ import 'package:solnest/core/storage/memory_store.dart';
 
 void main() {
   testWidgets('welcome, home and library flow', (tester) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     final controller = NestController(
       store: MemoryStore(),
       registry: MiniAppRegistry(buildMiniApps()),
