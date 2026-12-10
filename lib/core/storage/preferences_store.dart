@@ -11,6 +11,9 @@ class PreferencesStore implements KeyValueStore {
       PreferencesStore(await SharedPreferences.getInstance());
 
   @override
+  Future<void> refresh() => _prefs.reload();
+
+  @override
   Future<String?> readString(String key) async => _prefs.getString(key);
 
   @override

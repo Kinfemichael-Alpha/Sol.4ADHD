@@ -1,4 +1,5 @@
 abstract class KeyValueStore {
+  Future<void> refresh();
   Future<String?> readString(String key);
   Future<void> writeString(String key, String value);
   Future<List<String>> readList(String key);

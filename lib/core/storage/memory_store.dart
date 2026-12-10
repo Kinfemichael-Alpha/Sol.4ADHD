@@ -4,6 +4,9 @@ class MemoryStore implements KeyValueStore {
   final Map<String, Object> _data = {};
 
   @override
+  Future<void> refresh() async {}
+
+  @override
   Future<String?> readString(String key) async => _data[key] as String?;
 
   @override
