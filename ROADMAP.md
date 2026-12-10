@@ -13,7 +13,7 @@
 
 **ማስታወሻ፦** ዲዛይን ከክፍያ ማረጋገጫው ጎን ለጎን ሊጀመር ይችላል። ክፍያ መቀበያው ከምዕራፍ 2 በፊት መረጋገጥ አለበት።
 
-## ምዕራፍ 1፦ ዲዛይን (አሁን ያለንበት)
+## ምዕራፍ 1፦ ዲዛይን (ተቀባይነት አግኝቷል)
 
 [የንድፍ ሸራ](https://claude.ai/artifact/94ym3cAFHU59f6WNGhMagn)
 
@@ -24,13 +24,16 @@
 
 **ተጠናቀቀ፦** ንድፉን አይተህ ስትቀበል
 
-## ምዕራፍ 2፦ መሠረት
+## ምዕራፍ 2፦ መሠረት (አሁን ያለንበት)
 
-- [ ] Flutter ፕሮጀክት በ ARCHITECTURE.md አወቃቀር
-- [ ] ቤቱ (shell)፣ Library፣ mini app መጨመርና ማስወገድ
-- [ ] Theme፣ dark mode፣ የመረጃ ማስቀመጫ
-- [ ] GitHub Actions APK ግንባታ
-- [ ] የ import አቅጣጫና የፋይል ርዝመት ራስ-ሰር ፍተሻ
+- [x] Flutter ፕሮጀክት በ ARCHITECTURE.md አወቃቀር
+- [x] ቤቱ (shell)፣ Welcome፣ Library፣ mini app መጨመርና ማስወገድ
+- [x] Theme (light እና dark)፣ የመረጃ ማስቀመጫ
+- [x] GitHub Actions APK ግንባታ (analyze እና ሙከራዎች ያልፋሉ)
+- [x] የ import አቅጣጫና የፋይል ርዝመት ራስ-ሰር ፍተሻ
+- [ ] APK በስልክህ ሞክሮ ግብረመልስ
+- [ ] Lexend ፊደልን ማካተት
+- [ ] `android/` አቃፊን በሪፖው ውስጥ ማስቀመጥ (አሁን በ CI ይፈጠራል)
 
 **ተጠናቀቀ፦** ባዶው ቤት በስልክህ ሲሠራ
 
