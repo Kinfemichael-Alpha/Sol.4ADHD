@@ -32,16 +32,18 @@
 - [x] GitHub Actions APK ግንባታ (analyze እና ሙከራዎች ያልፋሉ)
 - [x] የ import አቅጣጫና የፋይል ርዝመት ራስ-ሰር ፍተሻ
 - [ ] APK በስልክህ ሞክሮ ግብረመልስ
-- [ ] Lexend ፊደልን ማካተት
+- [x] Lexend ፊደልን ማካተት
 - [ ] `android/` አቃፊን በሪፖው ውስጥ ማስቀመጥ (አሁን በ CI ይፈጠራል)
 
 **ተጠናቀቀ፦** ባዶው ቤት በስልክህ ሲሠራ
 
-## ምዕራፍ 3፦ የመጀመሪያ mini appዎች
+## ምዕራፍ 3፦ የመጀመሪያ mini appዎች (አሁን ያለንበት)
 
-- [ ] Brain Dump
-- [ ] Visual Timer
-- [ ] First Step (AI server ጋር)
+- [x] Brain Dump (ማስቀመጥ፣ መሰረዝ፣ ወደ First Step መላክ)
+- [x] Visual Timer (5፣ 15፣ 25 ደቂቃ፣ የሚቀንስ ፀሐይ)
+- [x] First Step (ያለ AI፦ ራስህ ትንንሽ እርምጃዎችን ትጨምራለህ)
+- [ ] First Step ከ AI server ጋር (ሥራውን በራስ-ሰር መከፋፈል)
+- [ ] APK በስልክህ ሞክሮ ግብረመልስ
 
 **ተጠናቀቀ፦** ሦስቱም በየቀኑ መጠቀም በሚያስችል ደረጃ ሲሠሩ
 
