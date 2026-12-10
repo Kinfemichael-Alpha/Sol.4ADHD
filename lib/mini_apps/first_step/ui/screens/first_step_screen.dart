@@ -45,11 +45,9 @@ class _FirstStepScreenState extends State<FirstStepScreen> {
     if (smaller != null) await _controller!.shrink(smaller);
   }
 
-  void _remind() {
-    final scope = AppScope.of(context);
-    scope.inbox.send(MiniAppHandoff(fromId: 'first_step', toId: 'reminders', payload: _controller!.currentStep));
-    scope.openMiniApp(context, 'reminders');
-  }
+  void _remind() => AppScope.of(context)
+    ..inbox.send(MiniAppHandoff(fromId: 'first_step', toId: 'reminders', payload: _controller!.currentStep))
+    ..openMiniApp(context, 'reminders');
 
   List<Widget> _body(FirstStepController c) {
     final text = Theme.of(context).textTheme;
@@ -81,7 +79,7 @@ class _FirstStepScreenState extends State<FirstStepScreen> {
           CurrentStepCard(number: c.index + 1, total: c.steps.length, step: c.currentStep),
           const SizedBox(height: Spacing.lg),
           SunButton(label: 'Done', onPressed: c.done),
-          const SizedBox(height: Spacing.md),
+          const SizedBox(height: Spacing.sm),
           OutlinedButton(onPressed: _shrink, child: const Text('Make it smaller')),
           TextButton(
             onPressed: () => AppScope.of(context).openMiniApp(context, 'visual_timer'),
