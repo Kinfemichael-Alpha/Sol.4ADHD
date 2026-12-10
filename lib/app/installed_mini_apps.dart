@@ -1,0 +1,10 @@
+import '../core/mini_app/mini_app.dart';
+import '../mini_apps/brain_dump/brain_dump_mini_app.dart';
+import '../mini_apps/first_step/first_step_mini_app.dart';
+import '../mini_apps/visual_timer/visual_timer_mini_app.dart';
+
+List<MiniApp> buildMiniApps() => [
+      firstStepMiniApp,
+      visualTimerMiniApp,
+      brainDumpMiniApp,
+    ];
