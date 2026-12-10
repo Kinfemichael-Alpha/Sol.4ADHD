@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/mini_app/app_scope.dart';
+import '../../../../core/mini_app/mini_app_handoff.dart';
 import '../../../../core/theme/spacing.dart';
 import '../../../../core/widgets/sun_button.dart';
 import '../../data/first_step_repository.dart';
@@ -44,6 +45,12 @@ class _FirstStepScreenState extends State<FirstStepScreen> {
     if (smaller != null) await _controller!.shrink(smaller);
   }
 
+  void _remind() {
+    final scope = AppScope.of(context);
+    scope.inbox.send(MiniAppHandoff(fromId: 'first_step', toId: 'reminders', payload: _controller!.currentStep));
+    scope.openMiniApp(context, 'reminders');
+  }
+
   List<Widget> _body(FirstStepController c) {
     final text = Theme.of(context).textTheme;
     switch (c.phase) {
@@ -80,6 +87,7 @@ class _FirstStepScreenState extends State<FirstStepScreen> {
             onPressed: () => AppScope.of(context).openMiniApp(context, 'visual_timer'),
             child: const Text('Open the timer'),
           ),
+          TextButton(onPressed: _remind, child: const Text('Remind me later')),
         ];
       case FirstStepPhase.finished:
         return [

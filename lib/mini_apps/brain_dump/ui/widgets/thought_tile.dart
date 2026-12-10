@@ -8,11 +8,13 @@ class ThoughtTile extends StatelessWidget {
     super.key,
     required this.text,
     required this.onBreakDown,
+    required this.onRemind,
     required this.onDelete,
   });
 
   final String text;
   final VoidCallback onBreakDown;
+  final VoidCallback onRemind;
   final VoidCallback onDelete;
 
   @override
@@ -30,6 +32,7 @@ class ThoughtTile extends StatelessWidget {
             ),
           ),
           TextButton(onPressed: onBreakDown, child: const Text('Break down')),
+          IconButton(tooltip: 'Remind me', onPressed: onRemind, icon: const Icon(Icons.notifications_none)),
           IconButton(
             tooltip: 'Delete thought',
             onPressed: onDelete,

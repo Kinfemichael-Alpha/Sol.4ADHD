@@ -37,6 +37,12 @@ class _BrainDumpScreenState extends State<BrainDumpScreen> {
     scope.openMiniApp(context, 'first_step');
   }
 
+  void _remind(String text) {
+    final scope = AppScope.of(context);
+    scope.inbox.send(MiniAppHandoff(fromId: 'brain_dump', toId: 'reminders', payload: text));
+    scope.openMiniApp(context, 'reminders');
+  }
+
   @override
   Widget build(BuildContext context) {
     final controller = _controller!;
@@ -60,6 +66,7 @@ class _BrainDumpScreenState extends State<BrainDumpScreen> {
               ThoughtTile(
                 text: controller.thoughts[i],
                 onBreakDown: () => _breakDown(controller.thoughts[i]),
+                onRemind: () => _remind(controller.thoughts[i]),
                 onDelete: () => controller.removeAt(i),
               ),
               const SizedBox(height: 10),
