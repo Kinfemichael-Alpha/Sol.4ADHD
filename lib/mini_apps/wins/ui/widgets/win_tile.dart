@@ -1,0 +1,23 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../data/win.dart';
+
+class WinTile extends StatelessWidget {
+  const WinTile({super.key, required this.win, required this.onDelete});
+
+  final Win win;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(win.text),
+      trailing: IconButton(
+        icon: const Icon(Icons.close),
+        tooltip: 'Delete',
+        onPressed: onDelete,
+      ),
+    );
+  }
+}
