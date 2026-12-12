@@ -1,4 +1,5 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -20,12 +21,22 @@ class LocalNotificationScheduler implements ReminderScheduler {
   Future<void> _init() async {
     if (_ready) return;
     tz_data.initializeTimeZones();
+    await _setLocalZone();
     await _plugin.initialize(
       const InitializationSettings(android: AndroidInitializationSettings('@mipmap/ic_launcher')),
       onDidReceiveNotificationResponse: onResponse,
       onDidReceiveBackgroundNotificationResponse: backgroundNotificationResponse,
     );
     _ready = true;
+  }
+
+  Future<void> _setLocalZone() async {
+    try {
+      final info = await FlutterTimezone.getLocalTimezone();
+      tz.setLocalLocation(tz.getLocation(info.identifier));
+    } on Object catch (_) {
+      tz.setLocalLocation(tz.UTC);
+    }
   }
 
   NotificationDetails _details(int level) => NotificationDetails(
@@ -54,7 +65,7 @@ class LocalNotificationScheduler implements ReminderScheduler {
         _key(reminder.id, ping.level),
         ping.title,
         ping.body,
-        tz.TZDateTime.from(ping.at, tz.UTC),
+        tz.TZDateTime.from(ping.at, tz.local),
         _details(ping.level),
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
         payload: '${reminder.id}',
