@@ -2,28 +2,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:solnest/core/storage/memory_store.dart';
 import 'package:solnest/mini_apps/reminders/data/reminder.dart';
 import 'package:solnest/mini_apps/reminders/data/reminder_repository.dart';
-import 'package:solnest/mini_apps/reminders/data/reminder_scheduler.dart';
 import 'package:solnest/mini_apps/reminders/logic/escalation_plan.dart';
 import 'package:solnest/mini_apps/reminders/logic/quick_times.dart';
 import 'package:solnest/mini_apps/reminders/logic/reminder_actions.dart';
 import 'package:solnest/mini_apps/reminders/logic/reminders_controller.dart';
 
-class FakeScheduler implements ReminderScheduler {
-  final Map<int, List<Ping>> scheduled = {};
-
-  @override
-  Future<void> schedule(Reminder reminder, List<Ping> pings) async =>
-      scheduled[reminder.id] = pings;
-
-  @override
-  Future<void> cancel(int reminderId) async => scheduled.remove(reminderId);
-
-  @override
-  Future<bool> permissionsGranted() async => true;
-
-  @override
-  Future<bool> requestPermissions() async => true;
-}
+import 'support/fake_scheduler.dart';
 
 void main() {
   final now = DateTime(2026, 12, 11, 10, 0);
@@ -33,6 +17,28 @@ void main() {
     expect(buildPings(r, now).map((p) => p.level), [0, 1, 2]);
     final late = Reminder(id: 1, text: 'Call', due: now.subtract(const Duration(minutes: 6)));
     expect(buildPings(late, now).map((p) => p.level), [2]);
+  });
+
+  test('buildPings schedules each level after the due time', () {
+    final due = DateTime(2026, 12, 11, 18, 30);
+    final pings = buildPings(Reminder(id: 2, text: 'Water', due: due), now);
+    expect(pings.map((p) => p.at), [
+      due,
+      due.add(const Duration(minutes: 5)),
+      due.add(const Duration(minutes: 10)),
+    ]);
+    expect(pings.first.title, 'Time for this');
+    expect(pings.first.body, 'Water');
+    expect(pings.last.body, contains('Tomorrow'));
+  });
+
+  test('buildPings keeps the local wall clock time', () {
+    final due = DateTime(2026, 12, 11, 6, 45);
+    final pings = buildPings(Reminder(id: 2, text: 'Walk', due: due), DateTime(2026, 12, 11, 6, 0));
+    expect(pings.first.at.hour, 6);
+    expect(pings.first.at.minute, 45);
+    expect(pings.first.at.isUtc, isFalse);
+    expect(pings.first.at.difference(due), Duration.zero);
   });
 
   test('quick times resolve in the future', () {
