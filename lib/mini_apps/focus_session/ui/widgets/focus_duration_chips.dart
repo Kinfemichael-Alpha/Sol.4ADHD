@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/spacing.dart';
-import '../../logic/focus_session_controller.dart';
 
 class FocusDurationChips extends StatelessWidget {
   const FocusDurationChips({
