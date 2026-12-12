@@ -24,4 +24,5 @@
 - `003-app-icon-and-signing.md`፦ የአፕ አዶ እና የ release ፊርማ
 - `004-move-pushup-prototype.md`፦ ስፖርት ቆጣሪ ፕሮቶታይፕ (ካሜራ፣ በስልክ ላይ ብቻ)
 - `005-audit-fixes.md`፦ ኦዲት ማስተካከያዎች (ቅድሚያ፣ H1 ከመጀመሩ በፊት)
+- `006-h1-review-fixes.md`፦ H1 Habits ግምገማ ማስተካከያዎች (በ `feat/h1-habits` ላይ)
 - (ቀጣዮች እዚህ ይጨመራሉ)
