@@ -71,7 +71,7 @@ class MoveCounter extends ChangeNotifier {
       if (_clock == null) {
         elapsedSeconds += 1;
       } else {
-        final now = _clock!.call();
+        final now = _clock.call();
         if (_lastTick != null) {
           elapsedSeconds += now.difference(_lastTick!).inSeconds;
           if (elapsedSeconds > goal * 60) elapsedSeconds = goal * 60;
