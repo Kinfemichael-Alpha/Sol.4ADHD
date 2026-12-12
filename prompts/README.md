@@ -25,4 +25,16 @@
 - `004-move-pushup-prototype.md`፦ ስፖርት ቆጣሪ ፕሮቶታይፕ (ካሜራ፣ በስልክ ላይ ብቻ)
 - `005-audit-fixes.md`፦ ኦዲት ማስተካከያዎች (ቅድሚያ፣ H1 ከመጀመሩ በፊት)
 - `006-h1-review-fixes.md`፦ H1 Habits ግምገማ ማስተካከያዎች (በ `feat/h1-habits` ላይ)
+- `007-h3-move-manual.md`፦ H3 Move በእጅ ቆጣሪ (Agent B)
 - (ቀጣዮች እዚህ ይጨመራሉ)
+
+## የፋይል ባለቤትነት (ማንነቶች)
+
+| ማንነት | ሥራ | የሚነካው ብቻ |
+|---|---|---|
+| **Agent A** (Freebuff) | H1 ማስተካከያ (006) | `lib/mini_apps/habits/**`፣ `test/mini_apps/habits/**` |
+| **Agent B** | H3 Move (007) | `lib/mini_apps/move/**`፣ `test/mini_apps/move/**` |
+| **Claude** (ገምጋሚ) | ግምገማ፣ ROADMAP፣ መመዝገቢያ፣ ሰነዶች፣ merge | ሁሉም የጋራ ፋይሎች |
+
+ህግ፦ የጋራ ፋይል (`installed_mini_apps.dart`፣ `mini_app_category.dart`፣ `ROADMAP.md`፣ `README.md`፣ `ARCHITECTURE.md`፣ `pubspec.yaml`፣ `lib/core/**`، `lib/app/**`) **Agent A ወይም B አይነኩም**።
+
