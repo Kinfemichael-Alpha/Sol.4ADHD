@@ -15,6 +15,7 @@ class HabitsController extends ChangeNotifier {
   List<HabitLogEntry> _log = const [];
 
   List<Habit> get habits => _habits;
+  List<HabitLogEntry> get log => _log;
 
   Future<void> load() async {
     _habits = await _repository.loadItems();

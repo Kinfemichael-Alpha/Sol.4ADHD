@@ -6,6 +6,7 @@ import '../../data/habit_repository.dart';
 import '../../logic/habits_controller.dart';
 import '../widgets/add_habit_sheet.dart';
 import '../widgets/habit_tile.dart';
+import 'checkin_screen.dart';
 
 class HabitsScreen extends StatefulWidget {
   const HabitsScreen({super.key});
@@ -61,6 +62,14 @@ class _HabitsScreenState extends State<HabitsScreen> with WidgetsBindingObserver
         title: Text('Habits', style: text.headlineMedium),
         backgroundColor: Colors.transparent,
         elevation: 0,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const CheckinScreen()),
+            ),
+            child: const Text('Check in'),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _add,
