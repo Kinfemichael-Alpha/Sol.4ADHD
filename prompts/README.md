@@ -7,7 +7,7 @@
 1. ሥራው በ `feat/<ስም>` ቅርንጫፍ ላይ ይሠራል፤ `main` ላይ በቀጥታ አይደለም።
 2. የፋይል ገደብ፦ ከ120 መስመር አይበልጥም።
 3. import አቅጣጫ፦ `ARCHITECTURE.md` ላይ እንደተጻፈው። mini app ሌላ mini app አያስገባም።
-4. **በኮድ ውስጥ አዲስ አስተያየት (comment) አይጨመርም።** ያሉትን አስተያየቶች ግን አትሰርዝ።
+4. አስተያየት (comment) መጨመር ለሥራው ይፈቀዳል።
 5. ለውጡ `dart run tool/check_architecture.dart`፣ `flutter analyze --no-fatal-infos` እና `flutter test` ማለፍ አለበት።
 6. ማጠቃለያ፦ የተቀየሩ ፋይሎች ዝርዝር እና ምን እንደተደረገ፣ ያልተሠራ ነገር ካለም በግልጽ።
 
@@ -20,4 +20,7 @@
 ## ትዕዛዞች
 
 - `001-reminders-notifications.md`፦ ማሳወቂያዎች በስልክ ላይ በትክክል እንዲሠሩ
+- `002-material-migration.md`፦ `material.dart` ማዘመን እና analyze ዜሮ ማድረግ
+- `003-app-icon-and-signing.md`፦ የአፕ አዶ እና የ release ፊርማ
+- `004-move-pushup-prototype.md`፦ ስፖርት ቆጣሪ ፕሮቶታይፕ (ካሜራ፣ በስልክ ላይ ብቻ)
 - (ቀጣዮች እዚህ ይጨመራሉ)
