@@ -40,25 +40,36 @@ ADHD ያለባቸው ሰዎች ራሳቸውን ሳይወቅሱ ቀናቸውን �
 
 **"ማውረድ" 🟡** በመጀመሪያው ስሪት mini appዎቹ ከአፑ ጋር ይመጣሉ፣ "ጨምር" ሲባል ይታያሉ። አፑ ከከበደ በኋላ በ Google Play Feature Delivery እውነተኛ ማውረድ ማድረግ ይቻላል።
 
-## 6. ችግሮችና mini appዎች 🟡
+## 6. ችግሮችና mini appዎች ✅
 
-✅ የመጀመሪያው ስሪት (v1) ሦስት mini app ብቻ ይይዛል።
+### አሁን ያሉት (v1)
 
 | ምድብ | ችግር | Mini app | ስሪት |
 |---|---|---|---|
-| ማስታወስ | ሐሳብ ወዲያው ይጠፋል | Brain Dump | v1 |
-| ጊዜ | ጊዜ ሳይታወቅ ያልፋል | Visual Timer | v1 |
-| መጀመር | ሥራው ከባድ መስሎ አይጀመርም | First Step | v1 |
-| ማስታወስ | ቀጠሮና ክኒን መርሳት | Reminders | በኋላ |
-| ዕቅድ | ሁሉም አስቸኳይ ይመስላል | Today (3 ነገሮች ብቻ) | በኋላ |
-| ትኩረት | በቀላሉ መበተን | Focus Session | በኋላ |
-| ትኩረት | ብቻ መሥራት ይከብዳል | Body Doubling | በኋላ |
+| ማስታወስ | ሐሳብ ወዲያው ይጠፋል | Brain Dump | ✅ |
+| ጊዜ | ጊዜ ሳይታወቅ ያልፋል | Visual Timer | ✅ |
+| መጀመር | ሥራው ከባድ መስሎ አይጀመርም | First Step | ✅ |
+| ማስታወስ | ቀጠሮና ክኒን መርሳት | Reminders | ✅ |
+| ልማድ | ዕለታዊ ልምድ መከታተል | Habits | ✅ |
+| ልማድ | እንቅስቃሴ መከታተል | Move | ✅ |
+| ስሜት | ትንንሽ ስኬቶችን ማየት | Wins | ✅ |
+
+### አዲስ የተጨመሩት (v1.1)
+
+| ምድብ | ችግር | Mini app | ስሪት |
+|---|---|---|---|
+| ትኩረት | በቀላሉ መበተን | Focus Session | ✅ |
+| መጀመር | ብቻ መሥራት ይከብዳል | Body Doubling | ✅ |
+| ዕቅድ | ሁሉም አስቸኳይ ይመስላል | Today (3 ነገሮች ብቻ) | ✅ |
+| ገንዘብ | ክፍያ መርሳት | Bills | ✅ |
+| ስሜት | ራስን መውቀስ | Reset | ✅ |
+
+### በኋላ የሚጨምሩት
+
+| ምድብ | ችግር | Mini app | ስሪት |
+|---|---|---|---|
 | ልማድ | ጠዋትና ማታ መበታተን | Routines | በኋላ |
 | እንቅልፍ | በሰዓት አለመተኛት | Wind Down | በኋላ |
-| ስሜት | ራስን መውቀስ | Reset | በኋላ |
-| ገንዘብ | ክፍያ መርሳት | Bills | በኋላ |
-
-"ሁሉን የሚሸፍን" የሚለው ግባችን በዚህ ሰንጠረዥ ቀስ በቀስ ይሟላል።
 
 ## 7. የዲዛይን መርሆዎች 🟡
 
@@ -148,14 +159,14 @@ ADHD ያለባቸው ሰዎች ራሳቸውን ሳይወቅሱ ቀናቸውን �
 
 **ቋንቋ፦** እንግሊዝኛ ብቻ (100%)። ሁሉም ጽሑፎች እንግሊዝኛ ናቸው።
 
-**ግላዊነት፦** መረጃ በስልኩ ላይ ብቻ ይቀመጣል። ምንም ዓይነት መለያ፣ ትንተና ወይም ኔትወርክ ጥሪ የለም።
+**ግላዊነት፦** መረጃ በስልኑ ላይ ብቻ ይቀመጣል። ምንም ዓይነት መለያ፣ ትንተና ወይም ኔትወርክ ጥሪ የለም።
 
 **ቅድሚያ፦** ቀስ ብሎ በቅደም ተከተል፤ እያንዳንዱ ደረጃ ሲጠናቀቅ ብቻ ቀጣዩ።
 
 ### H1 — Habits (ዕለታዊ ልምድ መከታተያ)
 
 - ልምድ መፍጠር፦ ስም (ለምሳሌ "Read 10 pages") እና "Tiny version" (ለምሳሌ "Read 1 page")።
-- ዛሬ ማድረግ፦ ዝርዝሩ ላይ "Done" ወይም "Tiny done" ምልክት ማድረግ።
+- ዛሬ ማድረግ፦ ዝርዝሉ ላይ "Done" ወይም "Tiny done" ምልክት ማድረግ።
 - **Streak** ስሌት፦ ተከታታይ ቀናት ይቆጠራሉ። አንድ ቀን ካመለጠ streak ወደ 0 አይመለስም፤ **"ሁለተኛ ዕድል"** ህግ፦ በሳምንት አንድ ቀን ዕረፍት ይፈቀዳል (`freezesUsed` በሳምንት 1)።
 - ሳምንታዊ እይታ፦ 7 ቀናት፣ ተሠርቷል / አልተሠራም።
 - **ሎጂክ ንጹህ መሆን አለበት** (Flutter ያለ UI)፤ ለሁሉም ሙከራዎች።
@@ -198,3 +209,40 @@ ADHD ያለባቸው ሰዎች ራሳቸውን ሳይወቅሱ ቀናቸውን �
 - ማስታወቂያ፣ ትንተና (analytics)፣ ወይም የክፍያ በር በአፑ ውስጥ።
 - ADHD ወይም ሌላ በሽታ "መፈወስ" የሚል ጽሑፍ።
 - `main` ላይ በቀጥታ push።
+
+## አዲስ Mini Apps (v1.1)
+
+### Focus Session
+
+- **ችግር፦** በቀላሉ መበተን (distraction)
+- **ፍቺ፦** Pomodoro-style timer with work/break cycles. Task → 25min focus → 5min break → repeat.
+- **ቴክኖሎጂ፦** Timer.periodic, no external deps
+- **ዳታ፦** `focus_session.history` key in KeyValueStore
+
+### Body Doubling
+
+- **ችግር፦** ብቻ መሥራት ይከብዳል
+- **ፍቺ፦** Virtual accountability partner. Select task → timer starts → encouraging messages appear.
+- **ቴክኖሎጂ፦** Timer.periodic, no external deps
+- **ዳታ፦** `body_double.history` key in KeyValueStore
+
+### Today (3 Things)
+
+- **ችግር፦** ሁሉም አስቸኳይ ይመስላል
+- **ፍቺ፦** Pick only 3 priorities for today. No more. When done, celebrate.
+- **ቴክኖሎጂ፦** No timer, simple list
+- **ዳታ፦** `today.items` key in KeyValueStore
+
+### Bills
+
+- **ችግር፦** ክፍያ መርሳት
+- **ፍቺ፦** Track recurring bills, due dates, mark paid/unpaid. Monthly reset.
+- **ቴክኖሎጂ፦** No timer, simple list with bottom sheet for adding
+- **ዳታ፦** `bills.items` key in KeyValueStore
+
+### Reset
+
+- **ችግር፦** ራስን መውቀስ
+- **ፍቺ፦** Emotional check-in. Select feeling → optional note → affirmation appears. Pattern tracking.
+- **ቴክኖሎጂ፦** Random affirmation, no timer
+- **ዳታ፦** `reset.history` key in KeyValueStore
