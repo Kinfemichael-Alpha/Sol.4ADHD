@@ -59,7 +59,7 @@
 
 ## ምዕራፍ 3.5፦ Habits ቤተሰብ (BLUEPRINT ውስጥ ዝርዝሩ አለ)
 
-- [ ] H1 Habits (ልምድ፣ streak፣ freeze በሳምንት 1)
+- [x] H1 Habits (ልምድ፣ streak፣ freeze በሳምንት 1)
 - [ ] H2 ጠዋት/ማታ check-in ከ Reminders ጋር
 - [ ] H3 Move በእጅ ቆጣሪ
 - [ ] H4 Move ካሜራ (ፕሮቶታይፕ፣ በስልክ ላይ ብቻ)

@@ -1,0 +1,66 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/theme/spacing.dart';
+import '../../../../core/widgets/surface_card.dart';
+import '../../data/habit.dart';
+import '../../logic/habits_controller.dart';
+
+class HabitTile extends StatelessWidget {
+  const HabitTile({super.key, required this.controller, required this.habit});
+
+  final HabitsController controller;
+  final Habit habit;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final days = controller.weekView(habit.id);
+    return SurfaceCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(habit.name, style: text.titleMedium),
+          if (habit.tiny.isNotEmpty)
+            Text('Tiny: ${habit.tiny}', style: text.bodyMedium),
+          const SizedBox(height: Spacing.sm),
+          Text('Streak: ${controller.streak(habit.id)}', style: text.bodyMedium),
+          const SizedBox(height: Spacing.sm),
+          Row(
+            children: [
+              for (final done in days)
+                Container(
+                  width: 20,
+                  height: 20,
+                  margin: const EdgeInsets.only(right: 4),
+                  decoration: BoxDecoration(
+                    color: done ? Colors.green : Colors.grey.shade300,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: Spacing.sm),
+          Wrap(
+            spacing: Spacing.sm,
+            children: [
+              FilledButton(
+                onPressed: () => controller.markDone(habit.id),
+                child: const Text('Done'),
+              ),
+              OutlinedButton(
+                onPressed: () => controller.markTiny(habit.id),
+                child: const Text('Tiny done'),
+              ),
+              TextButton(
+                onPressed: controller.canFreeze(habit.id)
+                    ? () => controller.useFreeze(habit.id)
+                    : null,
+                child: const Text('Freeze'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
