@@ -8,18 +8,18 @@ void main() {
 
   test('adds a habit and persists it', () async {
     final store = MemoryStore();
-    final controller = HabitsController(HabitRepository(store));
+    final controller = HabitsController(HabitRepository(store), clock: () => now);
     await controller.add('Read 10 pages', tiny: 'Read 1 page');
     expect(controller.habits.single.name, 'Read 10 pages');
     expect(controller.habits.single.tiny, 'Read 1 page');
-    final reloaded = HabitsController(HabitRepository(store));
+    final reloaded = HabitsController(HabitRepository(store), clock: () => now);
     await reloaded.load();
     expect(reloaded.habits.single.name, 'Read 10 pages');
     expect(reloaded.habits.single.tiny, 'Read 1 page');
   });
 
   test('empty name is ignored', () async {
-    final controller = HabitsController(HabitRepository(MemoryStore()));
+    final controller = HabitsController(HabitRepository(MemoryStore()), clock: () => now);
     await controller.add('   ', tiny: 'x');
     expect(controller.habits, isEmpty);
   });
@@ -80,5 +80,47 @@ void main() {
     final reloaded = HabitsController(HabitRepository(store), clock: () => now);
     await reloaded.load();
     expect(reloaded.weekView(id).last, isTrue);
+  });
+
+  test('streak resets to 0 when a day is missed without freeze', () async {
+    final store = MemoryStore();
+    final controller = HabitsController(HabitRepository(store), clock: () => now);
+    await controller.add('Habit');
+    final id = controller.habits.single.id;
+    await controller.markDone(id, date: now.subtract(const Duration(days: 2)));
+    expect(controller.streak(id), 0);
+  });
+
+  test('freeze can be reused in a new week', () async {
+    final monday = DateTime(2026, 12, 7, 10, 0);
+    final nextMonday = DateTime(2026, 12, 14, 10, 0);
+    final store = MemoryStore();
+    var clock = monday;
+    final controller = HabitsController(HabitRepository(store), clock: () => clock);
+    await controller.add('Habit');
+    final id = controller.habits.single.id;
+    expect(await controller.useFreeze(id, date: monday), isTrue);
+    clock = nextMonday;
+    expect(await controller.useFreeze(id, date: nextMonday), isTrue);
+  });
+
+  test('tiny mark counts toward streak', () async {
+    final store = MemoryStore();
+    final controller = HabitsController(HabitRepository(store), clock: () => now);
+    await controller.add('Habit');
+    final id = controller.habits.single.id;
+    await controller.markTiny(id, date: now);
+    expect(controller.streak(id), 1);
+  });
+
+  test('markDone twice on same day keeps one entry', () async {
+    final store = MemoryStore();
+    final controller = HabitsController(HabitRepository(store), clock: () => now);
+    await controller.add('Habit');
+    final id = controller.habits.single.id;
+    await controller.markDone(id);
+    await controller.markDone(id);
+    final log = await HabitRepository(store).loadLog();
+    expect(log.where((e) => e.habitId == id && e.status == 'done').length, 1);
   });
 }

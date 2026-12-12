@@ -31,7 +31,6 @@ class HabitsController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> addHabit(String name, String tiny) => add(name, tiny: tiny);
   int _newId() => (_clock().millisecondsSinceEpoch ~/ 1000) % 200000000;
 
   Future<void> markDone(int habitId, {DateTime? date}) async =>

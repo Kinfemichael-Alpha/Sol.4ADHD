@@ -20,6 +20,7 @@ class HabitRepository {
       _store.writeList(itemsKey, [for (final h in items) h.encode()]);
 
   Future<List<HabitLogEntry>> loadLog() async {
+    await _store.refresh();
     final raw = await _store.readList(logKey);
     return raw.map(HabitLogEntry.decode).whereType<HabitLogEntry>().toList();
   }
