@@ -61,6 +61,13 @@ lib/
     │   └── ui/
     │       ├── screens/
     │       └── widgets/
+    ├── habits/
+    │   ├── habits_mini_app.dart
+    │   ├── data/
+    │   ├── logic/
+    │   └── ui/
+    │       ├── screens/
+    │       └── widgets/
     ├── reminders/
     │   ├── reminders_mini_app.dart
     │   ├── data/

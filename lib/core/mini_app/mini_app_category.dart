@@ -1,7 +1,8 @@
 enum MiniAppCategory {
   remember('Remember'),
   start('Start'),
-  time('Time');
+  time('Time'),
+  habit('Habit');
 
   const MiniAppCategory(this.label);
 
