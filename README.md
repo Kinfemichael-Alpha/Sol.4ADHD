@@ -15,6 +15,7 @@ Many productivity apps open with a wall of screens and settings. Solnest starts 
 | Brain Dump | Capture a thought before it is gone |
 | Visual Timer | See time passing |
 | First Step | Turn a heavy task into one small action |
+| Reminders | Time-based reminders with snooze |
 
 ## Principles
 

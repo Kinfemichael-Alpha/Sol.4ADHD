@@ -11,10 +11,7 @@ class ReminderRepository {
   Future<List<Reminder>> load() async {
     await _store.refresh();
     final raw = await _store.readList(key);
-    return [
-      for (final item in raw)
-        if (Reminder.decode(item) != null) Reminder.decode(item)!,
-    ];
+    return raw.map(Reminder.decode).whereType<Reminder>().toList();
   }
 
   Future<void> save(List<Reminder> reminders) =>
