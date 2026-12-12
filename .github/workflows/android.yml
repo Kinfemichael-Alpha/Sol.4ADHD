@@ -39,7 +39,7 @@ jobs:
           name: solnest-apk
           path: build/app/outputs/flutter-apk/app-release.apk
       - name: Publish APK as a release
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

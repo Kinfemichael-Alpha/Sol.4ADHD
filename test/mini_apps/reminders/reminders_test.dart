@@ -7,7 +7,7 @@ import 'package:solnest/mini_apps/reminders/logic/quick_times.dart';
 import 'package:solnest/mini_apps/reminders/logic/reminder_actions.dart';
 import 'package:solnest/mini_apps/reminders/logic/reminders_controller.dart';
 
-import 'support/fake_scheduler.dart';
+import '../../support/fake_scheduler.dart';
 
 void main() {
   final now = DateTime(2026, 12, 11, 10, 0);

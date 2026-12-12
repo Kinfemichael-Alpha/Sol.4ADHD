@@ -1,9 +1,14 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:solnest/core/mini_app/app_scope.dart';
+import 'package:solnest/core/mini_app/handoff_inbox.dart';
 import 'package:solnest/core/storage/memory_store.dart';
 import 'package:solnest/mini_apps/brain_dump/data/thought_repository.dart';
 import 'package:solnest/mini_apps/brain_dump/logic/thoughts_controller.dart';
 import 'package:solnest/mini_apps/first_step/data/first_step_repository.dart';
 import 'package:solnest/mini_apps/first_step/logic/first_step_controller.dart';
+import 'package:solnest/mini_apps/brain_dump/ui/screens/brain_dump_screen.dart';
+import 'package:solnest/mini_apps/first_step/ui/screens/first_step_screen.dart';
 
 void main() {
   test('brain dump saves newest first and persists', () async {
@@ -51,5 +56,62 @@ void main() {
     await second.load();
     expect(second.phase, FirstStepPhase.doing);
     expect(second.currentStep, 'A');
+  });
+
+  testWidgets('brain dump remind sends handoff to reminders', (tester) async {
+    final store = MemoryStore();
+    final inbox = HandoffInbox();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: AppScope(
+          store: store,
+          inbox: inbox,
+          openMiniApp: (context, id) {},
+          child: const BrainDumpScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'remember this');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Remind me'));
+    await tester.pumpAndSettle();
+    final handoff = inbox.take('reminders');
+    expect(handoff, isNotNull);
+    expect(handoff!.payload, 'remember this');
+    expect(handoff.fromId, 'brain_dump');
+    expect(handoff.toId, 'reminders');
+  });
+
+  testWidgets('first step remind later sends current step', (tester) async {
+    final store = MemoryStore();
+    final inbox = HandoffInbox();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: AppScope(
+          store: store,
+          inbox: inbox,
+          openMiniApp: (context, id) {},
+          child: const FirstStepScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'File taxes');
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Find folder');
+    await tester.tap(find.text('Add step'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Start with step 1'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Remind me later'));
+    await tester.pumpAndSettle();
+    final handoff = inbox.take('reminders');
+    expect(handoff, isNotNull);
+    expect(handoff!.payload, 'Find folder');
+    expect(handoff.fromId, 'first_step');
+    expect(handoff.toId, 'reminders');
   });
 }

@@ -61,6 +61,13 @@ lib/
     │   └── ui/
     │       ├── screens/
     │       └── widgets/
+    ├── reminders/
+    │   ├── reminders_mini_app.dart
+    │   ├── data/
+    │   ├── logic/
+    │   └── ui/
+    │       ├── screens/
+    │       └── widgets/
     ├── visual_timer/
     └── first_step/
 ```
