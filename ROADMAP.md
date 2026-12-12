@@ -60,10 +60,11 @@
 ## ምዕራፍ 3.5፦ Habits ቤተሰብ (BLUEPRINT ውስጥ ዝርዝሩ አለ)
 
 - [x] H1 Habits (ልምድ፣ streak፣ freeze በሳምንት 1)
-- [ ] H2 ጠዋት/ማታ check-in ከ Reminders ጋር
-- [ ] H3 Move በእጅ ቆጣሪ
-- [ ] H4 Move ካሜራ (ፕሮቶታይፕ፣ በስልክ ላይ ብቻ)
+- [x] H2 ጠዋት/ማታ check-in ከ Reminders ጋር
+- [x] H3 Move በእጅ ቆጣሪ
+- [x] H4 Move ካሜራ (ፕሮቶታይፕ፣ በስልክ ላይ ብቻ)
 - [ ] H5 F-Droid ዝግጅት
+- [x] Wins (ዕለታዊ ስኬት መዝገብ፣ 3 በቀን፣ የ7 ቀን እይታ)
 
 **ተጠናቀቀ፦** H1–H3 በየቀኑ ሲሠሩ
 
