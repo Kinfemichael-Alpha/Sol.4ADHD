@@ -23,4 +23,5 @@
 - `002-material-migration.md`፦ `material.dart` ማዘመን እና analyze ዜሮ ማድረግ
 - `003-app-icon-and-signing.md`፦ የአፕ አዶ እና የ release ፊርማ
 - `004-move-pushup-prototype.md`፦ ስፖርት ቆጣሪ ፕሮቶታይፕ (ካሜራ፣ በስልክ ላይ ብቻ)
+- `005-audit-fixes.md`፦ ኦዲት ማስተካከያዎች (ቅድሚያ፣ H1 ከመጀመሩ በፊት)
 - (ቀጣዮች እዚህ ይጨመራሉ)
