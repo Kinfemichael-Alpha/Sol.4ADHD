@@ -11,6 +11,8 @@ Each task file is self-contained. Read `000-master.md` first, then your task fil
 - `005` — audit fixes (done, PR #5).
 - `006` — H1 Habits review fixes (Agent A, PR #7).
 - `007` — H3 Move manual counter (Agent B, PR #8).
+- `008` — H2 Daily check-in (Agent A, after PR #7 is merged).
+- `009` — H4 Move camera counter prototype (Agent B, after PR #8 is merged).
 
 ## File ownership
 
