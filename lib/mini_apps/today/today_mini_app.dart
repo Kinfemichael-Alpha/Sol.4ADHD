@@ -5,8 +5,8 @@ import '../../core/mini_app/mini_app_category.dart';
 import '../../core/theme/colors.dart';
 import 'ui/screens/today_screen.dart';
 
-final MiniApp todayThingsMiniApp = MiniApp(
-  id: 'today_things',
+final MiniApp todayMiniApp = MiniApp(
+  id: 'today',
   name: 'Today',
   tagline: 'Just 3 things',
   problem: 'Everything feels urgent',

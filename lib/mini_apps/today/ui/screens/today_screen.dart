@@ -2,10 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/mini_app/app_scope.dart';
 import '../../../../core/storage/key_value_store.dart';
-import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/spacing.dart';
 import '../../data/today_repository.dart';
 import '../../logic/today_controller.dart';
+import '../widgets/today_add_field.dart';
+import '../widgets/today_empty_state.dart';
+import '../widgets/today_intro_card.dart';
 import '../widgets/today_item_tile.dart';
 
 class TodayScreen extends StatefulWidget {
@@ -82,50 +84,11 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
             ),
             const SizedBox(height: Spacing.lg),
             if (c.canAddMore) ...[
-              Row(children: [
-                Expanded(
-                  child: TextField(
-                    controller: _textController,
-                    maxLength: 200,
-                    decoration: const InputDecoration(
-                      hintText: 'One important thing...',
-                    ),
-                    onSubmitted: (_) => _add(),
-                  ),
-                ),
-                const SizedBox(width: Spacing.sm),
-                FilledButton(
-                  onPressed: _add,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: SolnestColors.sun,
-                    foregroundColor: SolnestColors.ink,
-                  ),
-                  child: const Text('Add'),
-                ),
-              ]),
+              TodayAddField(controller: _textController, onAdd: _add),
               const SizedBox(height: Spacing.md),
             ],
             if (c.todayItems.isEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: Spacing.xl),
-                child: Center(
-                  child: Column(
-                    children: [
-                      Icon(
-                        Icons.wb_sunny_outlined,
-                        size: 64,
-                        color: SolnestColors.sun.withOpacity(0.5),
-                      ),
-                      const SizedBox(height: Spacing.md),
-                      Text(
-                        'What\'s one thing that\nwould make today good?',
-                        style: text.titleMedium,
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  ),
-                ),
-              )
+              const TodayEmptyState()
             else ...[
               for (final item in c.todayItems)
                 TodayItemTile(
@@ -143,24 +106,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
               ],
             ],
             const SizedBox(height: Spacing.xl),
-            Container(
-              padding: const EdgeInsets.all(Spacing.lg),
-              decoration: BoxDecoration(
-                color: SolnestColors.tintSun,
-                borderRadius: BorderRadius.circular(Spacing.radius),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Why only 3?', style: text.titleMedium),
-                  const SizedBox(height: Spacing.xs),
-                  Text(
-                    'ADHD brains see everything as urgent. Picking just 3 things removes the noise and makes starting easier.',
-                    style: text.bodyMedium?.copyWith(color: SolnestColors.ink),
-                  ),
-                ],
-              ),
-            ),
+            const TodayIntroCard(),
           ],
         ),
       ),

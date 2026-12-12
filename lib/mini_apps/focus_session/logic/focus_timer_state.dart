@@ -1,0 +1,1 @@
+enum FocusTimerState { running, paused }

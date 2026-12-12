@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/theme/colors.dart';
+import '../../../../core/theme/colors.dart';
 
 class PartnerAvatar extends StatelessWidget {
   const PartnerAvatar({super.key, this.size = 64});

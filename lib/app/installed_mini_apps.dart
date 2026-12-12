@@ -8,7 +8,7 @@ import '../mini_apps/habits/habits_mini_app.dart';
 import '../mini_apps/move/move_mini_app.dart';
 import '../mini_apps/reminders/reminders_mini_app.dart';
 import '../mini_apps/reset/reset_mini_app.dart';
-import '../mini_apps/today/things/things_mini_app.dart';
+import '../mini_apps/today/today_mini_app.dart';
 import '../mini_apps/visual_timer/visual_timer_mini_app.dart';
 import '../mini_apps/wins/wins_mini_app.dart';
 
@@ -22,7 +22,7 @@ List<MiniApp> buildMiniApps() => [
       winsMiniApp,
       focusSessionMiniApp,
       bodyDoublingMiniApp,
-      todayThingsMiniApp,
+      todayMiniApp,
       billsMiniApp,
       resetMiniApp,
     ];

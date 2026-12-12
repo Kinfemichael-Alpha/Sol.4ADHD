@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/theme/colors.dart';
-import '../../../core/theme/spacing.dart';
+import '../../../../core/theme/colors.dart';
+import '../../../../core/theme/spacing.dart';
 
 class FocusTimerDisplay extends StatelessWidget {
   const FocusTimerDisplay({

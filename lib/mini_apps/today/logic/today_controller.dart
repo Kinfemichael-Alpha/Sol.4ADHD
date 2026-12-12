@@ -13,6 +13,7 @@ class TodayController extends ChangeNotifier {
   final DateTime Function() _clock;
 
   List<TodayItem> _items = const [];
+  int _idSeq = 0;
 
   DateTime get today => TodayItem.dateOnly(_clock());
 
@@ -51,9 +52,13 @@ class TodayController extends ChangeNotifier {
   }
 
   Future<void> toggle(TodayItem item) async {
-    final updated = item.copyWith(
-      done: !item.done,
-      doneAt: !item.done ? _clock() : null,
+    final done = !item.done;
+    final updated = TodayItem(
+      id: item.id,
+      text: item.text,
+      createdAt: item.createdAt,
+      done: done,
+      doneAt: done ? _clock() : null,
     );
     _items = _items.map((i) => i.id == item.id ? updated : i).toList();
     await _repository.save(_items);
@@ -81,5 +86,13 @@ class TodayController extends ChangeNotifier {
     return '$done of $total done.';
   }
 
-  int _newId() => (_clock().millisecondsSinceEpoch ~/ 1000) % 200000000;
+  int _newId() {
+    final base = (_clock().millisecondsSinceEpoch ~/ 1000) % 200000000;
+    var id = base + _idSeq++;
+    final used = _items.map((i) => i.id).toSet();
+    while (used.contains(id)) {
+      id++;
+    }
+    return id;
+  }
 }

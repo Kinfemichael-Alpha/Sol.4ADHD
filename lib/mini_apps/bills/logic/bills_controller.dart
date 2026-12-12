@@ -9,8 +9,8 @@ class BillsController extends ChangeNotifier {
 
   final BillRepository _repository;
   final DateTime Function() _clock;
-
   List<Bill> _bills = const [];
+  int _idSeq = 0;
 
   Future<void> load() async {
     _bills = await _repository.load();
@@ -108,5 +108,13 @@ class BillsController extends ChangeNotifier {
     }
   }
 
-  int _newId() => (_clock().millisecondsSinceEpoch ~/ 1000) % 200000000;
+  int _newId() {
+    final base = (_clock().millisecondsSinceEpoch ~/ 1000) % 200000000;
+    var id = base + _idSeq++;
+    final used = _bills.map((b) => b.id).toSet();
+    while (used.contains(id)) {
+      id++;
+    }
+    return id;
+  }
 }

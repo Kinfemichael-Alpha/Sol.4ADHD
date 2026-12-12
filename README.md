@@ -2,27 +2,45 @@
 
 A calm, modular Android app that helps people with ADHD get through the day, one small step at a time.
 
-> **Status:** Planning. No app code yet, and details may still change.
+> **Status:** Early build. The app shell and 12 mini apps work, tests run in CI, and every push builds an APK.
 
 ## The idea
 
 Many productivity apps open with a wall of screens and settings. Solnest starts almost empty. You tell it what is hardest today, and it adds only the tool you need. Add more from the library when you want them, and ignore the rest.
 
-## First tools (planned)
+## Tools
 
 | Tool | What it does |
 |---|---|
-| Brain Dump | Capture a thought before it is gone |
-| Visual Timer | See time passing |
 | First Step | Turn a heavy task into one small action |
+| Visual Timer | See time passing |
+| Brain Dump | Capture a thought before it is gone |
 | Reminders | Time-based reminders with snooze |
 | Habits | Build a daily habit with streaks |
+| Move | Count movement, one rep at a time |
+| Wins | Record three wins a day |
+| Focus Session | Work and break cycles with one task at a time |
+| Body Doubling | A virtual partner to start alongside |
+| Today | Pick just three priorities for the day |
+| Bills | Track recurring bills and due dates |
+| Reset | An emotional check-in with affirmations |
 
 ## Principles
 
 - One screen, one next action
 - No guilt: missing a day never costs you anything
 - Calm design, no ads
+
+## Checks
+
+CI runs the architecture checks, `flutter analyze`, `flutter test`, and builds a release APK:
+
+```sh
+dart run tool/check_architecture.dart
+flutter analyze --no-fatal-infos
+flutter test
+flutter build apk --release
+```
 
 ## Documents
 

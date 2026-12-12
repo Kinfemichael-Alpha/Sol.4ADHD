@@ -11,6 +11,7 @@ class ResetController extends ChangeNotifier {
   final DateTime Function() _clock;
 
   List<ResetEntry> _history = const [];
+  int _idSeq = 0;
   String _selectedFeeling = '';
   String _note = '';
 
@@ -98,5 +99,13 @@ class ResetController extends ChangeNotifier {
     return top;
   }
 
-  int _newId() => (_clock().millisecondsSinceEpoch ~/ 1000) % 200000000;
+  int _newId() {
+    final base = (_clock().millisecondsSinceEpoch ~/ 1000) % 200000000;
+    var id = base + _idSeq++;
+    final used = _history.map((e) => e.id).toSet();
+    while (used.contains(id)) {
+      id++;
+    }
+    return id;
+  }
 }

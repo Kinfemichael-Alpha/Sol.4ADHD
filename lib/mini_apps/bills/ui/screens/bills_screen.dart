@@ -3,10 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/mini_app/app_scope.dart';
 import '../../../../core/storage/key_value_store.dart';
 import '../../../../core/theme/colors.dart';
-import '../../../../core/theme/spacing.dart';
 import '../../data/bill_repository.dart';
 import '../../logic/bills_controller.dart';
-import '../widgets/bill_tile.dart';
+import '../widgets/bills_empty_view.dart';
+import '../widgets/bills_list.dart';
 import 'add_bill_sheet.dart';
 
 class BillsScreen extends StatefulWidget {
@@ -53,21 +53,17 @@ class _BillsScreenState extends State<BillsScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final c = _controller!;
-    final text = Theme.of(context).textTheme;
-
     return Scaffold(
       appBar: AppBar(
-        title: Text('Bills', style: text.headlineMedium),
+        title: Text('Bills', style: Theme.of(context).textTheme.headlineMedium),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
       body: ListenableBuilder(
         listenable: c,
         builder: (context, _) {
-          if (c.bills.isEmpty) {
-            return _buildEmpty(context, text);
-          }
-          return _buildList(context, c, text);
+          if (c.bills.isEmpty) return const BillsEmptyView();
+          return BillsList(controller: c);
         },
       ),
       floatingActionButton: FloatingActionButton.extended(
@@ -76,156 +72,6 @@ class _BillsScreenState extends State<BillsScreen> with WidgetsBindingObserver {
         label: const Text('Add bill'),
         backgroundColor: SolnestColors.sun,
         foregroundColor: SolnestColors.ink,
-      ),
-    );
-  }
-
-  Widget _buildEmpty(BuildContext context, TextTheme text) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(Spacing.screen),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.receipt_long_outlined,
-              size: 72,
-              color: SolnestColors.muted.withOpacity(0.4),
-            ),
-            const SizedBox(height: Spacing.lg),
-            Text('No bills yet.', style: text.titleMedium),
-            const SizedBox(height: Spacing.sm),
-            Text(
-              'Add your recurring bills so you never forget a payment.',
-              style: text.bodyMedium,
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildList(BuildContext context, BillsController c, TextTheme text) {
-    final overdue = c.overdueBills;
-    final dueSoon = c.dueSoonBills;
-    final paid = c.paidBills;
-
-    return ListView(
-      padding: const EdgeInsets.all(Spacing.screen),
-      children: [
-        if (overdue.isNotEmpty) ...[
-          _buildSectionHeader(context, 'Overdue', Colors.red, overdue.length),
-          for (final bill in overdue)
-            BillTile(
-              bill: bill,
-              onPaid: () => c.markPaid(bill),
-              onDelete: () => c.deleteBill(bill.id),
-            ),
-          const SizedBox(height: Spacing.lg),
-        ],
-        if (dueSoon.isNotEmpty) ...[
-          _buildSectionHeader(context, 'Due soon', Colors.orange, dueSoon.length),
-          for (final bill in dueSoon)
-            BillTile(
-              bill: bill,
-              onPaid: () => c.markPaid(bill),
-              onDelete: () => c.deleteBill(bill.id),
-            ),
-          const SizedBox(height: Spacing.lg),
-        ],
-        if (c.unpaidBills.isNotEmpty) ...[
-          Text('Unpaid', style: text.titleMedium),
-          const SizedBox(height: Spacing.sm),
-          for (final bill in c.unpaidBills)
-            BillTile(
-              bill: bill,
-              onPaid: () => c.markPaid(bill),
-              onDelete: () => c.deleteBill(bill.id),
-            ),
-        ] else if (overdue.isEmpty && dueSoon.isEmpty) ...[
-          Container(
-            padding: const EdgeInsets.all(Spacing.lg),
-            decoration: BoxDecoration(
-              color: SolnestColors.tintMint,
-              borderRadius: BorderRadius.circular(Spacing.radius),
-            ),
-            child: Row(
-              children: [
-                Icon(Icons.check_circle, color: Theme.of(context).colorScheme.primary),
-                const SizedBox(width: Spacing.sm),
-                Expanded(
-                  child: Text('All paid up!', style: text.titleMedium),
-                ),
-              ],
-            ),
-          ),
-        ],
-        if (paid.isNotEmpty) ...[
-          const SizedBox(height: Spacing.lg),
-          Text('Paid this month', style: text.titleMedium),
-          const SizedBox(height: Spacing.sm),
-          for (final bill in paid)
-            BillTile(
-              bill: bill,
-              onPaid: () => c.markUnpaid(bill),
-              onDelete: () => c.deleteBill(bill.id),
-            ),
-        ],
-        const SizedBox(height: Spacing.xl),
-        Container(
-          padding: const EdgeInsets.all(Spacing.lg),
-          decoration: BoxDecoration(
-            color: SolnestColors.mist,
-            borderRadius: BorderRadius.circular(Spacing.radius),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Monthly total', style: text.titleMedium),
-              const SizedBox(height: Spacing.xs),
-              Text(
-                '\$${c.totalMonthlyAmount.toStringAsFixed(2)}',
-                style: text.headlineMedium?.copyWith(
-                  color: SolnestColors.nest,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              if (c.unpaidAmount > 0) ...[
-                const SizedBox(height: Spacing.xs),
-                Text(
-                  '\$${c.unpaidAmount.toStringAsFixed(2)} remaining',
-                  style: text.bodyMedium,
-                ),
-              ],
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildSectionHeader(BuildContext context, String label, Color color, int count) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: Spacing.sm),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: Spacing.sm, vertical: 2),
-            decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              '$label ($count)',
-              style: TextStyle(
-                color: color,
-                fontWeight: FontWeight.w600,
-                fontSize: 13,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }
