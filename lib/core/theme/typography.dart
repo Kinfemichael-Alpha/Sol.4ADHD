@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 TextStyle lexend(double size, FontWeight weight, Color color, [double height = 1.3]) {
   return TextStyle(
