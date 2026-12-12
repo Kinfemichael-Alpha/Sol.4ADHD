@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/ids/unique_id.dart';
 import '../data/win.dart';
 import '../data/win_repository.dart';
 
@@ -13,6 +14,7 @@ class WinsController extends ChangeNotifier {
   final DateTime Function() _clock;
 
   List<Win> _items = const [];
+  int _idSeq = 0;
 
   DateTime get today => Win.dateOnly(_clock());
 
@@ -66,5 +68,5 @@ class WinsController extends ChangeNotifier {
     return Map.unmodifiable(map);
   }
 
-  int _newId() => (_clock().millisecondsSinceEpoch ~/ 1000) % 200000000;
+  int _newId() => nextUniqueId(_clock(), _idSeq++, _items.map((w) => w.id));
 }

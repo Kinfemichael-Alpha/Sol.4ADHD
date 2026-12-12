@@ -15,7 +15,7 @@ ThemeData buildDarkTheme() {
     surface: SolnestColors.nightSurface,
     onSurface: SolnestColors.nightText,
     outline: SolnestColors.nightMuted,
-    outlineVariant: SolnestColors.nightSurface,
+    outlineVariant: SolnestColors.nightLine,
   );
   return ThemeData(
     useMaterial3: true,

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/colors.dart';
 import '../theme/spacing.dart';
 
 class SurfaceCard extends StatelessWidget {
@@ -13,12 +12,11 @@ class SurfaceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final dark = Theme.of(context).brightness == Brightness.dark;
     return Material(
       color: scheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(Spacing.radius),
-        side: BorderSide(color: dark ? SolnestColors.nightSurface : SolnestColors.line),
+        side: BorderSide(color: scheme.outlineVariant),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(Spacing.radius),

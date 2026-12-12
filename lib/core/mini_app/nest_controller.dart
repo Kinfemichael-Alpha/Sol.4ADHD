@@ -51,4 +51,11 @@ class NestController extends ChangeNotifier {
     await store.writeBool(onboardedKey, true);
     notifyListeners();
   }
+
+  Future<void> restartOnboarding() async {
+    if (!_onboarded) return;
+    _onboarded = false;
+    await store.writeBool(onboardedKey, false);
+    notifyListeners();
+  }
 }

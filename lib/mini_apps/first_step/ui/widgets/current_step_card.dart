@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/spacing.dart';
 
 class CurrentStepCard extends StatelessWidget {
@@ -24,7 +23,7 @@ class CurrentStepCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: scheme.surface,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: SolnestColors.line),
+        border: Border.all(color: scheme.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

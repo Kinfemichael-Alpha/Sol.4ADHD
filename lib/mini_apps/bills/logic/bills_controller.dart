@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/ids/unique_id.dart';
 import '../data/bill.dart';
 import '../data/bill_repository.dart';
 
@@ -14,7 +15,7 @@ class BillsController extends ChangeNotifier {
 
   Future<void> load() async {
     _bills = await _repository.load();
-    _resetMonthlyIfNeeded();
+    await _resetMonthlyIfNeeded();
     notifyListeners();
   }
 
@@ -28,23 +29,35 @@ class BillsController extends ChangeNotifier {
   List<Bill> get paidBills => bills.where((b) => b.paidThisMonth).toList();
   List<Bill> get overdueBills =>
       bills.where((b) => b.isOverdue(_clock())).toList();
-  List<Bill> get dueSoonBills =>
-      bills.where((b) => b.isDueSoon(_clock()) && !b.isOverdue(_clock())).toList();
+
+  List<Bill> get dueSoonBills {
+    final now = _clock();
+    return bills.where((b) => b.isDueSoon(now)).toList();
+  }
 
   double get totalMonthlyAmount => _bills.fold(0.0, (sum, b) => sum + b.amount);
   double get unpaidAmount =>
       unpaidBills.fold(0.0, (sum, b) => sum + b.amount);
 
-  Future<void> addBill({
+  Future<bool> addBill({
     required String name,
     required double amount,
     required int dueDay,
     String notes = '',
     bool isRecurring = true,
   }) async {
+    final clean = name.trim();
+    if (clean.isEmpty ||
+        clean.length > 100 ||
+        !amount.isFinite ||
+        amount <= 0 ||
+        dueDay < 1 ||
+        dueDay > 31) {
+      return false;
+    }
     final bill = Bill(
       id: _newId(),
-      name: name.trim(),
+      name: clean,
       amount: amount,
       dueDay: dueDay,
       notes: notes.trim(),
@@ -53,6 +66,7 @@ class BillsController extends ChangeNotifier {
     _bills = [..._bills, bill];
     await _repository.save(_bills);
     notifyListeners();
+    return true;
   }
 
   Future<void> markPaid(Bill bill) async {
@@ -67,7 +81,9 @@ class BillsController extends ChangeNotifier {
 
   Future<void> markUnpaid(Bill bill) async {
     _bills = _bills
-        .map((b) => b.id == bill.id ? b.copyWith(paidThisMonth: false) : b)
+        .map((b) => b.id == bill.id
+            ? b.copyWith(paidThisMonth: false, clearLastPaidAt: true)
+            : b)
         .toList();
     await _repository.save(_bills);
     notifyListeners();
@@ -79,42 +95,21 @@ class BillsController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void _resetMonthlyIfNeeded() {
+  Future<void> _resetMonthlyIfNeeded() async {
     final now = _clock();
     final currentMonth = DateTime(now.year, now.month);
-    bool changed = false;
+    var changed = false;
     _bills = _bills.map((b) {
-      if (!b.isRecurring && b.paidThisMonth) {
-        // For non-recurring, check if we need to reset (new month)
-        if (b.lastPaidAt != null) {
-          final paidMonth =
-              DateTime(b.lastPaidAt!.year, b.lastPaidAt!.month);
-          if (paidMonth.isBefore(currentMonth)) {
-            changed = true;
-            return b.copyWith(paidThisMonth: false);
-          }
-        }
-      } else if (b.isRecurring && b.paidThisMonth && b.lastPaidAt != null) {
-        final paidMonth = DateTime(b.lastPaidAt!.year, b.lastPaidAt!.month);
-        if (paidMonth.isBefore(currentMonth)) {
-          changed = true;
-          return b.copyWith(paidThisMonth: false);
-        }
+      if (!b.isRecurring || !b.paidThisMonth || b.lastPaidAt == null) {
+        return b;
       }
-      return b;
+      final paidMonth = DateTime(b.lastPaidAt!.year, b.lastPaidAt!.month);
+      if (!paidMonth.isBefore(currentMonth)) return b;
+      changed = true;
+      return b.copyWith(paidThisMonth: false, clearLastPaidAt: true);
     }).toList();
-    if (changed) {
-      _repository.save(_bills);
-    }
+    if (changed) await _repository.save(_bills);
   }
 
-  int _newId() {
-    final base = (_clock().millisecondsSinceEpoch ~/ 1000) % 200000000;
-    var id = base + _idSeq++;
-    final used = _bills.map((b) => b.id).toSet();
-    while (used.contains(id)) {
-      id++;
-    }
-    return id;
-  }
+  int _newId() => nextUniqueId(_clock(), _idSeq++, _bills.map((b) => b.id));
 }

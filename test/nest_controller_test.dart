@@ -45,4 +45,19 @@ void main() {
     expect(controller.onboarded, isTrue);
     expect(controller.isInstalled('visual_timer'), isTrue);
   });
+
+  test('restarting onboarding keeps installed tools', () async {
+    final store = MemoryStore();
+    final controller = makeController(store);
+    await controller.load();
+    await controller.finishOnboarding(firstToolId: 'visual_timer');
+
+    await controller.restartOnboarding();
+    expect(controller.onboarded, isFalse);
+    expect(controller.isInstalled('visual_timer'), isTrue);
+
+    final reloaded = makeController(store);
+    await reloaded.load();
+    expect(reloaded.onboarded, isFalse);
+  });
 }

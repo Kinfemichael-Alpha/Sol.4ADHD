@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/spacing.dart';
+import '../../../../core/theme/tints.dart';
 
 class AllPaidBanner extends StatelessWidget {
   const AllPaidBanner({super.key});
@@ -12,7 +13,7 @@ class AllPaidBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(Spacing.lg),
       decoration: BoxDecoration(
-        color: SolnestColors.tintMint,
+        color: adaptiveTint(context, SolnestColors.tintMint),
         borderRadius: BorderRadius.circular(Spacing.radius),
       ),
       child: Row(

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/ids/unique_id.dart';
 import '../data/body_double_repository.dart';
 import '../data/body_double_session.dart';
 import 'body_double_engine.dart';
@@ -67,15 +68,7 @@ class BodyDoubleController extends ChangeNotifier {
     notifyListeners();
   }
 
-  int _newId() {
-    final base = (_clock().millisecondsSinceEpoch ~/ 1000) % 200000000;
-    var id = base + _idSeq++;
-    final used = _history.map((s) => s.id).toSet();
-    while (used.contains(id)) {
-      id++;
-    }
-    return id;
-  }
+  int _newId() => nextUniqueId(_clock(), _idSeq++, _history.map((s) => s.id));
 
   @override
   void dispose() {

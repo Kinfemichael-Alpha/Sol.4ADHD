@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/spacing.dart';
+import '../../../../core/theme/tints.dart';
 import '../../logic/body_double_controller.dart';
 import 'partner_avatar.dart';
 
@@ -35,7 +36,7 @@ class BodyDoubleActiveView extends StatelessWidget {
               vertical: Spacing.lg,
             ),
             decoration: BoxDecoration(
-              color: SolnestColors.mist,
+              color: adaptiveTint(context, SolnestColors.mist),
               borderRadius: BorderRadius.circular(Spacing.radius),
             ),
             child: Text(

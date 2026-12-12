@@ -2,7 +2,7 @@
 
 A calm, modular Android app that helps people with ADHD get through the day, one small step at a time.
 
-> **Status:** Early build. The app shell and 12 mini apps work, tests run in CI, and every push builds an APK.
+> **Status:** Early build. The app shell, settings and 12 mini apps work, tests run in CI, and every push builds an APK.
 
 ## The idea
 
@@ -30,6 +30,12 @@ Many productivity apps open with a wall of screens and settings. Solnest starts 
 - One screen, one next action
 - No guilt: missing a day never costs you anything
 - Calm design, no ads
+
+## Make it yours
+
+- Choose light, dark, or system theme; Solnest remembers it
+- Search the tool library when you have many tools
+- Replay the welcome setup from Settings without losing installed tools
 
 ## Checks
 

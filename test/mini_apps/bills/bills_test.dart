@@ -83,6 +83,47 @@ void main() {
     expect(c.paidBills, isEmpty);
   });
 
+  test('non-recurring paid bills stay paid after a month change', () async {
+    final store = MemoryStore();
+    final c = make(store);
+    await c.addBill(
+      name: 'One-off fee',
+      amount: 15,
+      dueDay: 5,
+      isRecurring: false,
+    );
+    await c.markPaid(c.bills.single);
+
+    now = DateTime(2027, 2, 10);
+    await c.load();
+    expect(c.bills.single.paidThisMonth, isTrue);
+  });
+
+  test('an unpaid past-due bill is overdue but not due soon', () async {
+    now = DateTime(2027, 1, 31, 9);
+    final c = make(MemoryStore());
+    await c.addBill(name: 'Rent', amount: 100, dueDay: 1);
+
+    expect(c.overdueBills.map((b) => b.name), ['Rent']);
+    expect(c.dueSoonBills, isEmpty);
+  });
+
+  test('due day clamps to short months', () {
+    const bill = Bill(id: 1, name: 'Rent', amount: 1, dueDay: 31);
+    expect(bill.dueDateInMonth(DateTime(2027, 2, 1)), DateTime(2027, 2, 28));
+    expect(bill.nextDueDate(DateTime(2027, 3, 1)), DateTime(2027, 3, 31));
+    expect(bill.nextDueDate(DateTime(2027, 4, 1)), DateTime(2027, 4, 30));
+  });
+
+  test('rejects empty, zero, negative and invalid bills', () async {
+    final c = make(MemoryStore());
+    expect(await c.addBill(name: '', amount: 5, dueDay: 5), isFalse);
+    expect(await c.addBill(name: 'Zero', amount: 0, dueDay: 5), isFalse);
+    expect(await c.addBill(name: 'Negative', amount: -1, dueDay: 5), isFalse);
+    expect(await c.addBill(name: 'Bad day', amount: 5, dueDay: 32), isFalse);
+    expect(c.bills, isEmpty);
+  });
+
   test('deletes a bill', () async {
     final c = make(MemoryStore());
     await c.addBill(name: 'Trash', amount: 5, dueDay: 8);

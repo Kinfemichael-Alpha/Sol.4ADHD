@@ -10,6 +10,7 @@ abstract final class SolnestColors {
   static const line = Color(0xFFDCE1EE);
   static const outline = Color(0xFF6F7BA0);
   static const nightSurface = Color(0xFF2A3558);
+  static const nightLine = Color(0xFF3D4A73);
   static const nightText = Color(0xFFF4F6FC);
   static const nightMuted = Color(0xFFB7C1DD);
   static const tintSun = Color(0xFFFFEFC7);

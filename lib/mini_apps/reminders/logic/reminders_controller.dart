@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/ids/unique_id.dart';
 import '../data/reminder.dart';
 import '../data/reminder_repository.dart';
 import '../data/reminder_scheduler.dart';
@@ -16,6 +17,7 @@ class RemindersController extends ChangeNotifier {
 
   List<Reminder> _items = const [];
   bool _permitted = true;
+  int _idSeq = 0;
 
   bool get permitted => _permitted;
 
@@ -38,7 +40,7 @@ class RemindersController extends ChangeNotifier {
     if (clean.isEmpty) return;
     final now = _clock();
     final reminder = Reminder(
-      id: (now.millisecondsSinceEpoch ~/ 1000) % 200000000,
+      id: nextUniqueId(now, _idSeq++, _items.map((r) => r.id)),
       text: clean,
       due: due,
     );

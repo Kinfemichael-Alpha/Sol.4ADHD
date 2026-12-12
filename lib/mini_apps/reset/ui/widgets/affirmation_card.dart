@@ -10,14 +10,28 @@ class AffirmationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final colors = dark
+        ? [
+            Color.alphaBlend(
+              SolnestColors.nest.withOpacity(0.22),
+              scheme.surface,
+            ),
+            Color.alphaBlend(
+              SolnestColors.tintIris.withOpacity(0.16),
+              scheme.surface,
+            ),
+          ]
+        : [
+            SolnestColors.nest.withOpacity(0.1),
+            SolnestColors.tintIris,
+          ];
     return Container(
       padding: const EdgeInsets.all(Spacing.xl),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            SolnestColors.nest.withOpacity(0.1),
-            SolnestColors.tintIris,
-          ],
+          colors: colors,
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -28,7 +42,7 @@ class AffirmationCard extends StatelessWidget {
           Icon(
             Icons.self_improvement,
             size: 48,
-            color: SolnestColors.nest,
+            color: dark ? scheme.primary : SolnestColors.nest,
           ),
           const SizedBox(height: Spacing.md),
           Text(

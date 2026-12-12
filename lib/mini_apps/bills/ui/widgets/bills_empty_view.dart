@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/spacing.dart';
 
 class BillsEmptyView extends StatelessWidget {
@@ -18,7 +17,7 @@ class BillsEmptyView extends StatelessWidget {
             Icon(
               Icons.receipt_long_outlined,
               size: 72,
-              color: SolnestColors.muted.withOpacity(0.4),
+              color: Theme.of(context).colorScheme.outline.withOpacity(0.5),
             ),
             const SizedBox(height: Spacing.lg),
             Text('No bills yet.', style: text.titleMedium),

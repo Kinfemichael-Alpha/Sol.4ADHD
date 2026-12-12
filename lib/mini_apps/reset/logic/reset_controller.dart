@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/ids/unique_id.dart';
 import '../data/reset_entry.dart';
 import '../data/reset_repository.dart';
 
@@ -99,13 +100,5 @@ class ResetController extends ChangeNotifier {
     return top;
   }
 
-  int _newId() {
-    final base = (_clock().millisecondsSinceEpoch ~/ 1000) % 200000000;
-    var id = base + _idSeq++;
-    final used = _history.map((e) => e.id).toSet();
-    while (used.contains(id)) {
-      id++;
-    }
-    return id;
-  }
+  int _newId() => nextUniqueId(_clock(), _idSeq++, _history.map((e) => e.id));
 }

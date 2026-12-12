@@ -21,6 +21,34 @@ class Bill {
   final DateTime? lastPaidAt;
   final bool isRecurring;
 
+  static DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
+
+  /// The due date inside [month], capped to the last day of shorter months.
+  DateTime dueDateInMonth(DateTime month) {
+    final lastDay = DateTime(month.year, month.month + 1, 0).day;
+    final day = dueDay > lastDay ? lastDay : dueDay;
+    return DateTime(month.year, month.month, day);
+  }
+
+  /// The next due date on or after today, rolling into next month.
+  DateTime nextDueDate(DateTime now) {
+    final today = dateOnly(now);
+    final thisMonth = dueDateInMonth(today);
+    if (!thisMonth.isBefore(today)) return thisMonth;
+    return dueDateInMonth(DateTime(today.year, today.month + 1, 1));
+  }
+
+  bool isDueSoon(DateTime now) {
+    if (paidThisMonth) return false;
+    final days = dueDateInMonth(now).difference(dateOnly(now)).inDays;
+    return days >= 0 && days <= 3;
+  }
+
+  bool isOverdue(DateTime now) {
+    if (paidThisMonth) return false;
+    return dueDateInMonth(now).isBefore(dateOnly(now));
+  }
+
   String encode() => jsonEncode({
         'id': id,
         'name': name,
@@ -59,6 +87,7 @@ class Bill {
   Bill copyWith({
     bool? paidThisMonth,
     DateTime? lastPaidAt,
+    bool clearLastPaidAt = false,
     String? name,
     double? amount,
     int? dueDay,
@@ -72,18 +101,8 @@ class Bill {
       dueDay: dueDay ?? this.dueDay,
       notes: notes ?? this.notes,
       paidThisMonth: paidThisMonth ?? this.paidThisMonth,
-      lastPaidAt: lastPaidAt ?? this.lastPaidAt,
+      lastPaidAt: clearLastPaidAt ? null : (lastPaidAt ?? this.lastPaidAt),
       isRecurring: isRecurring ?? this.isRecurring,
     );
-  }
-
-  bool isDueSoon(DateTime now) {
-    final day = now.day;
-    final daysUntilDue = dueDay - day;
-    return daysUntilDue >= 0 && daysUntilDue <= 3 && !paidThisMonth;
-  }
-
-  bool isOverdue(DateTime now) {
-    return now.day > dueDay && !paidThisMonth;
   }
 }

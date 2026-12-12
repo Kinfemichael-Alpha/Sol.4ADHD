@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/spacing.dart';
+import '../../../../core/theme/tints.dart';
 import '../../data/today_item.dart';
 
 class TodayItemTile extends StatelessWidget {
@@ -19,15 +20,18 @@ class TodayItemTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: Spacing.sm),
       child: Material(
-        color: item.done ? SolnestColors.tintMint : Theme.of(context).colorScheme.surface,
+        color: item.done
+            ? adaptiveTint(context, SolnestColors.tintMint)
+            : scheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Spacing.radius),
           side: BorderSide(
-            color: item.done ? SolnestColors.tintMint : SolnestColors.line,
+            color: item.done ? Colors.transparent : scheme.outlineVariant,
           ),
         ),
         child: InkWell(

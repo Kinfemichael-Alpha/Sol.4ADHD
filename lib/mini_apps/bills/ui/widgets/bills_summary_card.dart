@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/spacing.dart';
+import '../../../../core/theme/tints.dart';
 import '../../logic/bills_controller.dart';
 
 class BillsSummaryCard extends StatelessWidget {
@@ -15,7 +16,7 @@ class BillsSummaryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(Spacing.lg),
       decoration: BoxDecoration(
-        color: SolnestColors.mist,
+        color: adaptiveTint(context, SolnestColors.mist),
         borderRadius: BorderRadius.circular(Spacing.radius),
       ),
       child: Column(
@@ -26,7 +27,7 @@ class BillsSummaryCard extends StatelessWidget {
           Text(
             '\$${controller.totalMonthlyAmount.toStringAsFixed(2)}',
             style: text.headlineMedium?.copyWith(
-              color: SolnestColors.nest,
+              color: Theme.of(context).colorScheme.primary,
               fontWeight: FontWeight.w700,
             ),
           ),

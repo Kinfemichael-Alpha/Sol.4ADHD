@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/spacing.dart';
+import '../../../../core/theme/tints.dart';
 
 class FocusTimerDisplay extends StatelessWidget {
   const FocusTimerDisplay({
@@ -18,7 +19,10 @@ class FocusTimerDisplay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = isWork ? SolnestColors.sun : SolnestColors.tintMint;
-    final trackColor = isWork ? SolnestColors.tintSun : SolnestColors.mist;
+    final trackColor = adaptiveTint(
+      context,
+      isWork ? SolnestColors.tintSun : SolnestColors.mist,
+    );
 
     return SizedBox(
       width: 280,
@@ -50,7 +54,7 @@ class FocusTimerDisplay extends StatelessWidget {
               Text(
                 isWork ? 'FOCUS' : 'BREAK',
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: SolnestColors.muted,
+                      color: Theme.of(context).colorScheme.outline,
                       letterSpacing: 3,
                     ),
               ),

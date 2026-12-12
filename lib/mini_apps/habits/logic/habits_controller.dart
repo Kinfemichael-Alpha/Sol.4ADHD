@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/ids/unique_id.dart';
 import '../data/habit.dart';
 import '../data/habit_log_entry.dart';
 import '../data/habit_repository.dart';
@@ -13,6 +14,7 @@ class HabitsController extends ChangeNotifier {
 
   List<Habit> _habits = const [];
   List<HabitLogEntry> _log = const [];
+  int _idSeq = 0;
 
   List<Habit> get habits => _habits;
   List<HabitLogEntry> get log => _log;
@@ -32,7 +34,7 @@ class HabitsController extends ChangeNotifier {
     notifyListeners();
   }
 
-  int _newId() => (_clock().millisecondsSinceEpoch ~/ 1000) % 200000000;
+  int _newId() => nextUniqueId(_clock(), _idSeq++, _habits.map((h) => h.id));
 
   Future<void> markDone(int habitId, {DateTime? date}) async =>
       _record(habitId, _date(date ?? _clock()), 'done');

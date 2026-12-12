@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/spacing.dart';
+import '../../../../core/theme/tints.dart';
 import '../../data/reset_entry.dart';
 import '../../logic/relative_time.dart';
 
@@ -28,15 +29,15 @@ class RecentResetRow extends StatelessWidget {
               vertical: 2,
             ),
             decoration: BoxDecoration(
-              color: SolnestColors.tintIris,
+              color: adaptiveTint(context, SolnestColors.tintIris),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
               entry.felt,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: SolnestColors.nest,
+                color: Theme.of(context).colorScheme.primary,
               ),
             ),
           ),
