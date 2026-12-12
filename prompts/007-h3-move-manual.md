@@ -1,48 +1,46 @@
-# 007 — H3: Move በእጅ ቆጣሪ
+# 007 — H3: Move manual counter
 
-## ማንነትህ
-አንተ **Agent B** ነህ። የምትሠራው **`lib/mini_apps/move/` አቃፊ ብቻ** ነው። Agent A (H1 ማስተካከያዎች) ሌላ አቃፊ ላይ ይሠራል፤ አትንካው።
+## Identity
+You are **Agent B**. You work only on the Move files listed below. Do not touch any other folder.
 
-## የምትነካቸው ፋይሎች (ብቻ)
-- `lib/mini_apps/move/**` (አዲስ)
-- `test/mini_apps/move/**` (አዲስ)
+## Files you may change
+- `lib/mini_apps/move/**` (new)
+- `test/mini_apps/move/**` (new)
 
-## የማትነካቸው ፋይሎች (በፍጹም)
-- `lib/app/**`፣ `lib/core/**`፣ `lib/mini_apps/habits/**`
-- `ROADMAP.md`፣ `README.md`፣ `ARCHITECTURE.md`፣ `BLUEPRINT.md`
-- `prompts/**`
-- `.github/**`፣ `pubspec.yaml`፣ `android/**`
+## Files you must not change
+- `lib/app/**`, `lib/core/**`, `lib/mini_apps/habits/**`
+- `ROADMAP.md`, `README.md`, `ARCHITECTURE.md`, `BLUEPRINT.md`, `pubspec.yaml`
+- `prompts/**`, `.github/**`, `android/**`
+- `lib/app/installed_mini_apps.dart` — do **not** register your app there. Claude registers it after review.
 
-**የመመዝገቢያ መስመር** (`installed_mini_apps.dart`) **አትጨምር**። ያ የኔ ሥራ ነው። ሥራህ ሲጠናቀቅ `moveMiniApp` ወደ `lib/mini_apps/move/move_mini_app.dart` ውስጥ **የመጨረሻ ተለዋዋጭ** አድርገህ አስቀምጥ፤ እኔ አስገባዋለሁ።
+## Branch and PR
+- Branch: `feat/h3-move-manual`, created from `origin/main`.
+- PR title: `H3: Move manual counter`.
+- PR body: changed files, test results, anything not done.
 
-## ቅርንጫፍ እና PR
-- ቅርንጫፍ `feat/h3-move-manual` ከ `origin/main` ላይ።
-- PR ርዕስ፦ `H3: Move manual counter`።
-- PR መግለጫ፦ የተቀየሩ ፋይሎች፣ የፈተና ውጤት፣ ያልተሠራ ነገር።
+## Deliverable
+Expose the mini app as a top-level final value in `lib/mini_apps/move/move_mini_app.dart`, named `moveMiniApp`, with the same shape as `habitsMiniApp`. Do not register it in the app.
 
-## ህጎች
-- እያንዳንዱ Dart ፋይል ≤ 120 መስመር።
-- Import፦ `core/` እና የራስህ አቃፊ ብቻ። ሌላ mini app አታስገባ።
-- ሎጂክ (`logic/`) ከ Flutter UI ተለይቶ ይሞከራል።
-- UI ጽሑፍ **እንግሊዝኛ ብቻ**።
-- ኔትወርክ፣ AI፣ analytics፣ ማስታወቂያ፣ ካሜራ **የለም** (H4 ነው)።
-- ምስጢር በኮድ ውስጥ የለም።
+## Tasks
+1. **Session model** (`logic/move_session.dart`): an exercise (`pushUp`, `squat`, `plank`), a goal (count or seconds), and a state (`idle`, `running`, `finished`).
+2. **Counter** (`logic/move_counter.dart`): `increment()` and `undo()`. The count never goes below 0. For `plank`, a timer that takes a `clock` function; no direct `DateTime.now()`.
+3. **Storage** (`data/move_repository.dart`): save finished sessions only, as count and exercise, using `KeyValueStore` with the key `move.history`.
+4. **UI** (`ui/screens/move_screen.dart` and widgets): pick an exercise, set a goal, a large "+1" button, "Undo", and "Finish". When finished, show a short "Well done" summary.
+5. **Hand-off to Habits**: no direct import. On finish, send `MiniAppHandoff(fromId: 'move', toId: 'habits', payload: '<exercise name>')` through `AppScope.of(context).inbox`.
+6. **Tests** in `test/mini_apps/move/`: increment, undo, no value below 0, history is saved, a finished session has state `finished`.
 
-## ሥራ
-1. **ሞዴል (`logic/move_session.dart`)**፦ ልምምድ (push-up፣ squat፣ plank) እና ግብ (ብዛት ወይም ደቂቃ)። ሁኔታዎች፦ `idle`፣ `running`፣ `finished`።
-2. **ቆጣሪ (`logic/move_counter.dart`)**፦ ብዛት ላይ `increment()`፣ `undo()`፣ ዜሮ ወደ ታች አይወርድም። ደቂቃ ላይ ጊዜ ቆጣሪ ያለ `DateTime.now()` ጥሪ፣ `clock` በኩል።
-3. **ማከማቻ (`data/move_repository.dart`)**፦ ያለፈውን ክፍለ ጊዜ ብዛት ብቻ `KeyValueStore` ላይ አስቀምጥ። ቁልፎች `move.history`።
-4. **UI (`ui/screens/move_screen.dart` + widgets)**፦ ልምምድ ምረጥ፣ ግብ አስገባ፣ "+1" አዝራር፣ "Undo"፣ "Finish"። ሲጨርስ "Well done" የሚል ማጠቃለያ።
-5. **ከ Habits ጋር ግንኙነት** ቀጥታ import **የለም**። ሲጨርስ `AppScope.of(context).inbox.send(MiniAppHandoff(fromId: 'move', toId: 'habits', payload: 'push-up'))` ብቻ።
-6. **ሙከራዎች**፦ ቆጣሪው (ጨምር፣ undo፣ ከዜሮ በታች አይሄድም)፣ ታሪክ ይቀመጣል፣ ክፍለ ጊዜ ሲጨርስ ሁኔታው `finished` ነው።
+## Do not
+- Use the camera (that is H4).
+- Add AI, network, analytics, or ads.
+- Import any other mini app.
 
-## ማረጋገጫ
+## Checks (all must pass)
 - `dart run tool/check_architecture.dart`
 - `flutter analyze --no-fatal-infos`
 - `flutter test`
-- CI ✅ በPR ላይ።
+- CI green on the PR.
 
-## ሪፖርት (በእንግሊዝኛ)
-- የተቀየሩ ፋይሎች ዝርዝር (ሁሉም በ`lib/mini_apps/move/` ወይም `test/mini_apps/move/` ውስጥ መሆን አለባቸው)።
-- ፈተናዎች ብዛት።
-- `moveMiniApp` ተለዋዋጭ የት እንዳለ።
+## Report (in English, in the PR body)
+- Changed files (all inside `lib/mini_apps/move/` or `test/mini_apps/move/`).
+- Test count.
+- Where `moveMiniApp` is defined.

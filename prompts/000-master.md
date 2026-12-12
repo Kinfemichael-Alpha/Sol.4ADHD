@@ -1,37 +1,38 @@
-# 000 — ዋናው መመሪያ (ሁሉም AI ይህን መጀመሪያ ያንብቡ)
+# 000 — Master instructions (read this first)
 
-## ምንጮች (ከመጀመርህ በፊት አንብብ)
-1. `BLUEPRINT.md`፦ አላማ፣ ህጎች፣ እና **"የ Habits ቤተሰብ"** ክፍል (ዝርዝር ሥራው እዚያ ነው)።
-2. `ROADMAP.md`፦ የትኛው ደረጃ እንደተጠናቀቀ።
-3. `ARCHITECTURE.md`፦ የፋይል አወቃቀርና የ import ህጎች።
-4. `prompts/README.md`፦ የሥራ ፍሰት ህጎች።
+## Sources (read before starting)
+1. `BLUEPRINT.md` — goals, rules, and the "Habits family" section (the detailed scope for H1–H5).
+2. `ROADMAP.md` — which steps are already done (✅).
+3. `ARCHITECTURE.md` — folder layout and import rules.
+4. `prompts/README.md` — workflow rules and the file ownership table.
 
-## ቅደም ተከተል
-- በ `ROADMAP.md` ውስጥ ያልተጠናቀቀ **የመጀመሪያውን** H ደረጃ ምረጥ (H1 → H2 → H3 → H4 → H5)።
-- ለዚያ ደረጃ የ`BLUEPRINT.md` ክፍሉን አንብብ፤ **ተቀባይነት (acceptance)** መመዘኛዎቹን ሁሉ አሟላ።
-- አንድ ደረጃ ብቻ በአንድ PR ሥራ። ቀጣዩን ደረጃ በዚሁ PR ውስጥ አትጀምር።
+## Order of work
+- Your task file tells you exactly what to do. Do only that task.
+- Work only inside the files listed as yours in your task file.
+- Finish one task per PR. Do not start the next step in the same PR.
 
-## ቅርንጫፍ እና PR
-- ቅርንጫፍ፦ `feat/<ደረጃ-ስም>` ከ `main` ላይ (ለምሳሌ `feat/h1-habits`)።
-- `main` ላይ በቀጥታ push **የለም**።
-- PR ሲከፈት ርዕሱ `H1: Habits core` ዓይነት ይሁን።
-- ከ PR መግለጫ ውስጥ፦ ምን እንደተሠራ፣ ምን ፈተና እንዳለፈ፣ ያልተሠራ ነገር።
+## Branches and PRs
+- Branch from `origin/main` with the name given in your task file.
+- Never push directly to `main`.
+- PR title: as given in your task file.
+- PR body: list changed files, test results, and anything not done.
 
-## ቴክኒካዊ ህጎች
-- ሁሉም Dart ፋይሎች ≤ 120 መስመር።
-- Import አቅጣጫ `ARCHITECTURE.md` እንደሚለው። mini app ሌላ mini app አያስገባም፤ ግንኙነቱ `HandoffInbox` ብቻ።
-- ሎጂክ (`logic/`) ከ Flutter UI ተለይቶ ይሞከራል።
-- የእንግሊዝኛ ጽሑፍ ብቻ በ UI ውስጥ።
-- ምስጢሮች (passwords፣ keys) በኮድ ወይም ሰነድ ውስጥ **የሉም**።
-- አስተያየት (comment) መጨመር ይፈቀዳል።
+## Technical rules
+- Every Dart file: 120 lines or fewer.
+- Imports follow `ARCHITECTURE.md`. A mini app never imports another mini app; cross-app communication uses `HandoffInbox` only.
+- Logic (`logic/`) must be testable without Flutter UI. Do not call `DateTime.now()` directly in logic; take a `clock` function.
+- All UI text is English.
+- No AI, no network calls, no analytics, no ads, no payment code.
+- No secrets, keys, or passwords in code or docs.
+- Comments are allowed.
 
-## ማረጋገጫ ከመክፈትህ በፊት (ሁሉም ማለፍ አለባቸው)
+## Checks before you open the PR (all must pass)
 - `dart run tool/check_architecture.dart`
 - `flutter analyze --no-fatal-infos`
 - `flutter test`
-- `flutter build apk --release` (CI)
+- CI on the PR must be green.
 
-## ሪፖርት (በእንግሊዝኛ፣ ከ PR መግለጫ ጋር)
-- የተቀየሩ ፋይሎች ዝርዝር።
-- የትኞቹ ፈተናዎች አለፉ።
-- ያልተሠራ ወይም ያልተረጋገጠ ነገር።
+## Report (in English, in the PR body)
+- Changed files.
+- Test count before and after.
+- Anything not done or not verified.
