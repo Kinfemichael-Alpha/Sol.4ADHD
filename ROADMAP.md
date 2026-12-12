@@ -33,7 +33,7 @@
 
 **ተጠናቀቀ፦** ንድፉን አይተህ ስትቀበል
 
-## ምዕራፍ 2፦ መሠረት (አሁን ያለንበት)
+## ምዕራፍ 2፦ መሠረት (ተጠናቀቋል)
 
 - [x] Flutter ፕሮጀክት በ ARCHITECTURE.md አወቃቀር
 - [x] ቤቱ (shell)፣ Welcome፣ Library፣ mini app መጨመርና ማስወገድ
@@ -46,7 +46,7 @@
 
 **ተጠናቀቀ፦** ባዶው ቤት በስልክህ ሲሠራ
 
-## ምዕራፍ 3፦ የመጀመሪያ mini appዎች (አሁን ያለንበት)
+## ምዕራፍ 3፦ የመጀመሪያ mini appዎች (ተጠናቀቋል)
 
 - [x] Brain Dump (ማስቀመጥ፣ መሰረዝ፣ ወደ First Step መላክ)
 - [x] Visual Timer (5፣ 15፣ 25 ደቂቃ፣ የሚቀንስ ፀሐይ)
@@ -57,7 +57,7 @@
 
 **ተጠናቀቀ፦** አራቱም በየቀኑ መጠቀም በሚያስችል ደረጃ ሲሠሩ
 
-## ምዕራፍ 3.5፦ Habits ቤተሰብ (BLUEPRINT ውስጥ ዝርዝሩ አለ)
+## ምዕራፍ 3.5፦ Habits ቤተሰብ (ተጠናቀቋል)
 
 - [x] H1 Habits (ልምድ፣ streak፣ freeze በሳምንት 1)
 - [x] H2 ጠዋት/ማታ check-in ከ Reminders ጋር
@@ -67,6 +67,16 @@
 - [x] Wins (ዕለታዊ ስኬት መዝገብ፣ 3 በቀን፣ የ7 ቀን እይታ)
 
 **ተጠናቀቀ፦** H1–H3 በየቀኑ ሲሠሩ
+
+## ምዕራፍ 3.6፦ አዲስ Mini Apps (✅ ተጠናቀቋል)
+
+- [x] Focus Session (Pomodoro-style timer with work/break cycles)
+- [x] Body Doubling (virtual accountability partner)
+- [x] Today (3 Things) (pick only 3 priorities)
+- [x] Bills (track recurring bills, due dates)
+- [x] Reset (emotional check-in with affirmations)
+
+**ተጠናቀቀ፦** አምስቱም በ Library ውስጥ ተጨምረው ሲታዩ
 
 ## ምዕራፍ 4፦ ሙከራ
 
