@@ -4,7 +4,6 @@ import '../../../../core/mini_app/app_scope.dart';
 import '../../../../core/storage/key_value_store.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/spacing.dart';
-import '../../data/bill.dart';
 import '../../data/bill_repository.dart';
 import '../../logic/bills_controller.dart';
 import '../widgets/bill_tile.dart';
@@ -110,7 +109,6 @@ class _BillsScreenState extends State<BillsScreen> with WidgetsBindingObserver {
   Widget _buildList(BuildContext context, BillsController c, TextTheme text) {
     final overdue = c.overdueBills;
     final dueSoon = c.dueSoonBills;
-    final upcoming = c.bills.where((b) => !b.paidThisMonth && !b.isOverdue(c.load as DateTime Function()?) && !b.isDueSoon(c.load as DateTime Function()?) as bool).toList();
     final paid = c.paidBills;
 
     return ListView(
