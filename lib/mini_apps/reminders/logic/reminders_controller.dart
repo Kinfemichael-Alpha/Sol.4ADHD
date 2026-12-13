@@ -5,6 +5,7 @@ import '../data/reminder_repository.dart';
 import '../data/reminder_scheduler.dart';
 import 'escalation_plan.dart';
 import 'reminder_actions.dart';
+import 'reminder_tone.dart';
 
 class RemindersController extends ChangeNotifier {
   RemindersController(this._repository, this._scheduler, {DateTime Function()? clock})
@@ -16,6 +17,9 @@ class RemindersController extends ChangeNotifier {
 
   List<Reminder> _items = const [];
   bool _permitted = true;
+  ReminderTone _tone = ReminderTone.gentle;
+
+  ReminderTone get tone => _tone;
 
   bool get permitted => _permitted;
 
@@ -24,6 +28,7 @@ class RemindersController extends ChangeNotifier {
 
   Future<void> load() async {
     _items = await _repository.load();
+    _tone = await _repository.loadTone();
     _permitted = await _scheduler.permissionsGranted();
     notifyListeners();
   }
@@ -44,7 +49,7 @@ class RemindersController extends ChangeNotifier {
     );
     _items = [..._items, reminder];
     await _repository.save(_items);
-    await _scheduler.schedule(reminder, buildPings(reminder, now));
+    await _scheduler.schedule(reminder, buildPings(reminder, now, tone: _tone));
     notifyListeners();
   }
 
@@ -56,6 +61,7 @@ class RemindersController extends ChangeNotifier {
       id: id,
       action: action,
       now: _clock(),
+      tone: _tone,
     );
     notifyListeners();
     return before;
@@ -77,7 +83,7 @@ class RemindersController extends ChangeNotifier {
         : [..._items, before];
     await _repository.save(_items);
     await _scheduler.cancel(before.id);
-    if (!before.done) await _scheduler.schedule(before, buildPings(before, _clock()));
+    if (!before.done) await _scheduler.schedule(before, buildPings(before, _clock(), tone: _tone));
     notifyListeners();
   }
 
@@ -89,11 +95,21 @@ class RemindersController extends ChangeNotifier {
     _items = [for (final r in _items) r.id == id ? next : r];
     await _repository.save(_items);
     await _scheduler.cancel(id);
-    if (!next.done) await _scheduler.schedule(next, buildPings(next, _clock()));
+    if (!next.done) await _scheduler.schedule(next, buildPings(next, _clock(), tone: _tone));
     notifyListeners();
   }
 
   int _nextId() => _items.fold(0, (max, r) => r.id > max ? r.id : max) + 1;
+
+  Future<void> setTone(ReminderTone tone) async {
+    _tone = tone;
+    await _repository.saveTone(tone);
+    for (final r in upcoming) {
+      await _scheduler.cancel(r.id);
+      await _scheduler.schedule(r, buildPings(r, _clock(), tone: tone));
+    }
+    notifyListeners();
+  }
 
   Reminder? _find(int id) {
     for (final r in _items) {
