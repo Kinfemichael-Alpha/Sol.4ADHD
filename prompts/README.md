@@ -30,7 +30,9 @@ Each task file is self-contained. Read `000-master.md` first, then your task fil
 - `023` — Move: spoken time labels (Agent B, 4.3.9 Move part).
 - `024` — Move: body doubling timeline, no audio yet (Agent B, 4.3.8).
 
-Agent A: do `011` to `016` in order, one PR each, and wait for the previous PR to merge before starting the next.
+- `025` — Habits undo PR #27: merge main and resolve the import conflict (Agent A, first priority).
+
+Agent A: do `025` first, then `011` to `016` in order, one PR each, and wait for the previous PR to merge before starting the next.
 Agent B: do `017` to `024` in order, one PR each, the same way. Agent B must never edit `pubspec.yaml`; packages and audio are added by Claude.
 
 ## File ownership
