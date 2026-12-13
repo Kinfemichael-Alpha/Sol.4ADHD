@@ -18,7 +18,7 @@ void main() {
       for (final t in ReminderTone.values) t: buildPings(r, now, tone: t).first.title,
     };
     expect(titles.values.toSet().length, 3);
-    expect(titles[ReminderTone.firm], 'Time for this');
+    expect(titles[ReminderTone.firm], 'Decide now');
   });
 
   test('unknown tone name falls back to gentle', () {
@@ -47,6 +47,6 @@ void main() {
     await controller.setTone(ReminderTone.firm);
 
     expect(controller.tone, ReminderTone.firm);
-    expect(scheduler.scheduled[id]!.first.title, 'Time for this');
+    expect(scheduler.scheduled[id]!.first.title, 'Decide now');
   });
 }
