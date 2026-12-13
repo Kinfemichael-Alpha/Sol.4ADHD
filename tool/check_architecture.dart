@@ -42,8 +42,8 @@ String normalize(String path) {
 void main() {
   final problems = <String>[];
   final importPattern = RegExp("^\\s*(?:import|export)\\s+'([^']+)'");
-  final files = Directory('lib')
-      .listSync(recursive: true)
+  final files = ['lib', 'test']
+      .expand((dir) => Directory(dir).listSync(recursive: true))
       .whereType<File>()
       .where((f) => f.path.endsWith('.dart'));
   for (final file in files) {
