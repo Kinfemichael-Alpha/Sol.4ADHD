@@ -38,7 +38,10 @@ class _AddReminderSheetState extends State<_AddReminderSheet> {
     super.dispose();
   }
 
-  bool get _isFuture => _due != null && _due!.isAfter(DateTime.now());
+  bool get _canSave =>
+      _text.text.trim().isNotEmpty &&
+      _due != null &&
+      _due!.isAfter(DateTime.now());
 
   Future<void> _pickCustom() async {
     final now = DateTime.now();
@@ -69,7 +72,12 @@ class _AddReminderSheetState extends State<_AddReminderSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            TextField(controller: _text, autofocus: true, decoration: const InputDecoration(labelText: 'Remind me to')),
+            TextField(
+              controller: _text,
+              autofocus: true,
+              onChanged: (_) => setState(() {}),
+              decoration: const InputDecoration(labelText: 'Remind me to'),
+            ),
             const SizedBox(height: Spacing.lg),
             Wrap(
               spacing: Spacing.sm,
@@ -90,7 +98,7 @@ class _AddReminderSheetState extends State<_AddReminderSheet> {
             const SizedBox(height: Spacing.lg),
             SunButton(
               label: 'Set reminder',
-              onPressed: _isFuture
+              onPressed: _canSave
                   ? () => Navigator.pop(context, NewReminder(_text.text, _due!))
                   : null,
             ),
