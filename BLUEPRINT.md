@@ -246,3 +246,34 @@ ADHD ያለባቸው ሰዎች ራሳቸውን ሳይወቅሱ ቀናቸውን �
 - **ፍቺ፦** Emotional check-in. Select feeling → optional note → affirmation appears. Pattern tracking.
 - **ቴክኖሎጂ፦** Random affirmation, no timer
 - **ዳታ፦** `reset.history` key in KeyValueStore
+
+## Planned Mini Apps (v1.2)
+
+Every item below has its own task file in `prompts/011`–`031`. All rules from the Habits family and v1.1 apply: offline only, no AI, no network, no analytics, no ads, English UI, no punishment copy, data in `KeyValueStore`.
+
+### New mini apps
+
+| Category | Problem | Mini app | Data key |
+|---|---|---|---|
+| Habit | Morning/evening chaos | Routines | `routines.items` |
+| Calm | Revenge bedtime procrastination | Wind Down | `winddown.items` |
+| Calm | Progress feels invisible | Weekly Review | `review.log` |
+| Calm | Decision paralysis | Decision Helper | `decisions.log` |
+| Start | Housework feels huge | Chore Sprint | `chores.log` |
+| Time | Time blindness before events | Time Anchor | `anchor.items` |
+| Money | Impulse purchases | Waitlist | `waitlist.items` |
+| Calm | Overwhelm | Reset: guided breathing | `reset.history` |
+
+### Shared features
+
+- **Backup and restore:** copy a JSON backup to the clipboard and restore by pasting. No network, no new dependency.
+- **Universal "Send to...":** one handoff sheet that moves text between installed tools through `HandoffInbox`.
+- **Quick capture:** one-tap thought capture from Home into Brain Dump.
+- **Momentum:** a streak-free "you showed up N days this week" card.
+- **Accessibility:** reduce motion, text size 1.0–1.3, high-contrast theme.
+- **Pause mode:** "I am having a hard week" calms the app without deleting data.
+- **Local search:** find saved thoughts, reminders, wins, and today items by text.
+- **Data versioning:** a schema version plus ordered, idempotent migrations.
+- **Android widgets:** Today's three items and a quick-add shortcut on the home screen.
+- **Pro:** password-protected backup file.
+- **Content:** First Step and Routines template packs, theme moods, printable weekly review.

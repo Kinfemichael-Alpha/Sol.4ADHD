@@ -78,6 +78,34 @@
 
 **ተጠናቀቀ፦** አምስቱም በ Library ውስጥ ተጨምረው ሲታዩ
 
+## ምዕራፍ 3.7፦ v1.2 ዕቅድ (በ BLUEPRINT ውስጥ ዝርዝሩ አለ)
+
+እያንዳንዱ ሥራ የራሱ የተግባር ፋይል አለው (`prompts/011`–`031`)።
+
+- [ ] Routines
+- [ ] Wind Down
+- [ ] Weekly Review
+- [ ] Decision Helper
+- [ ] Chore Sprint
+- [ ] Time Anchor
+- [ ] Waitlist
+- [ ] Reset breathing
+- [ ] Backup and restore (JSON)
+- [ ] Universal "Send to..." handoffs
+- [ ] Global quick capture
+- [ ] Momentum (streak-free weekly view)
+- [ ] Accessibility and comfort settings
+- [ ] Pause mode
+- [ ] Local content search
+- [ ] Data versioning and migrations
+- [ ] Android home-screen widgets
+- [ ] Encrypted backup file (Pro)
+- [ ] Template packs (First Step and Routines)
+- [ ] Themes and icon packs
+- [ ] Printable weekly review export
+
+**ተጠናቀቀ፦** v1.2 ሁሉም ሲሠራና በስልክ ላይ ሲሞከር
+
 ## ምዕራፍ 4፦ ሙከራ
 
 - [ ] ራሳችን ለ2 ሳምንት መጠቀም
