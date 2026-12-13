@@ -16,7 +16,7 @@ class BrainDumpScreen extends StatefulWidget {
   State<BrainDumpScreen> createState() => _BrainDumpScreenState();
 }
 
-class _BrainDumpScreenState extends State<BrainDumpScreen> with ResumeReload<BrainDumpScreen> {
+class _BrainDumpScreenState extends State<BrainDumpScreen> with WidgetsBindingObserver, ResumeReload<BrainDumpScreen> {
   ThoughtsController? _controller;
 
   @override

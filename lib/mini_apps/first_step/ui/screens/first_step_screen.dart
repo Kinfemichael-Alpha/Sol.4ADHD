@@ -19,7 +19,7 @@ class FirstStepScreen extends StatefulWidget {
   State<FirstStepScreen> createState() => _FirstStepScreenState();
 }
 
-class _FirstStepScreenState extends State<FirstStepScreen> with ResumeReload<FirstStepScreen> {
+class _FirstStepScreenState extends State<FirstStepScreen> with WidgetsBindingObserver, ResumeReload<FirstStepScreen> {
   FirstStepController? _controller;
 
   @override

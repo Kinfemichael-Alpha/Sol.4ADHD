@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-mixin ResumeReload<T extends StatefulWidget> on State<T> implements WidgetsBindingObserver {
+mixin ResumeReload<T extends StatefulWidget> on State<T>, WidgetsBindingObserver {
   void onResume();
 
   @override
