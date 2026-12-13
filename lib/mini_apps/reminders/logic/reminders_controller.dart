@@ -38,7 +38,7 @@ class RemindersController extends ChangeNotifier {
     if (clean.isEmpty) return;
     final now = _clock();
     final reminder = Reminder(
-      id: (now.millisecondsSinceEpoch ~/ 1000) % 200000000,
+      id: _nextId(),
       text: clean,
       due: due,
     );
@@ -80,6 +80,20 @@ class RemindersController extends ChangeNotifier {
     if (!before.done) await _scheduler.schedule(before, buildPings(before, _clock()));
     notifyListeners();
   }
+
+  Future<void> edit(int id, {required String text, required DateTime due}) async {
+    final current = _find(id);
+    final clean = text.trim();
+    if (current == null || clean.isEmpty) return;
+    final next = current.copyWith(text: clean, due: due);
+    _items = [for (final r in _items) r.id == id ? next : r];
+    await _repository.save(_items);
+    await _scheduler.cancel(id);
+    if (!next.done) await _scheduler.schedule(next, buildPings(next, _clock()));
+    notifyListeners();
+  }
+
+  int _nextId() => _items.fold(0, (max, r) => r.id > max ? r.id : max) + 1;
 
   Reminder? _find(int id) {
     for (final r in _items) {

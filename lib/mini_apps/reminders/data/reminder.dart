@@ -13,8 +13,12 @@ class Reminder {
   final DateTime due;
   final bool done;
 
-  Reminder copyWith({DateTime? due, bool? done}) =>
-      Reminder(id: id, text: text, due: due ?? this.due, done: done ?? this.done);
+  Reminder copyWith({String? text, DateTime? due, bool? done}) => Reminder(
+        id: id,
+        text: text ?? this.text,
+        due: due ?? this.due,
+        done: done ?? this.done,
+      );
 
   String encode() => jsonEncode({
         'id': id,
