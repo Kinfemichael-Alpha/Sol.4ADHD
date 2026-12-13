@@ -95,7 +95,7 @@
 **በሁሉም ማያ ገጽ**
 - [x] 4.1.13 Resume ላይ ማደስ በ Brain Dump፣ First Step፣ Visual Timer እና Wins (R፤ Wins ለ R፣ ሌሎቹ በ A/B ለየራሳቸው)
 - [ ] 4.1.14 Visual Timer መጨረሻ ላይ ድምፅና ንዝረት (B-ለ Move፤ Visual Timer በR)
-- [ ] 4.1.15 Accessibility፦ TalkBack መለያዎች፣ large font፣ reduce motion፣ contrast (R)
+- [x] 4.1.15 Accessibility፦ TalkBack መለያዎች፣ large font፣ reduce motion፣ contrast (R)
 - [x] 4.1.16 Welcome ላይ Skip አማራጭ (R)
 - [ ] 4.1.17 የ120 መስመር ገደብ ለ `test/` ላይም ይፈተሽ (R፤ `tool/check_architecture.dart`)
 - [ ] 4.1.18 Release APK በ release ቁልፍ መፈረም (ቀጣይ፣ keystore ያንተ ነው) (R)
