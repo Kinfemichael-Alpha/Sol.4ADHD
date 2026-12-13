@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'battery_help_screen.dart';
+import '../screens/battery_help_screen.dart';
 
 class BatteryHelpLink extends StatelessWidget {
   const BatteryHelpLink({super.key});
