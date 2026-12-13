@@ -1,0 +1,83 @@
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:timezone/data/latest.dart' as tz_data;
+import 'package:timezone/timezone.dart' as tz;
+
+import 'notification_request.dart';
+
+typedef NotificationResponseHandler = void Function(NotificationResponse response);
+
+class AppNotifier {
+  AppNotifier({required this.onForeground, required this.onBackground});
+
+  final NotificationResponseHandler onForeground;
+  final NotificationResponseHandler onBackground;
+  final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
+  bool _ready = false;
+
+  AndroidFlutterLocalNotificationsPlugin? get _android =>
+      _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+
+  Future<void> _init() async {
+    if (_ready) return;
+    tz_data.initializeTimeZones();
+    await _setLocalZone();
+    await _plugin.initialize(
+      const InitializationSettings(android: AndroidInitializationSettings('@mipmap/ic_launcher')),
+      onDidReceiveNotificationResponse: onForeground,
+      onDidReceiveBackgroundNotificationResponse: onBackground,
+    );
+    _ready = true;
+  }
+
+  Future<void> _setLocalZone() async {
+    try {
+      final info = await FlutterTimezone.getLocalTimezone();
+      tz.setLocalLocation(tz.getLocation(info.identifier));
+    } on Object catch (_) {
+      tz.setLocalLocation(tz.UTC);
+    }
+  }
+
+  AndroidNotificationDetails _details(NotificationRequest r) => AndroidNotificationDetails(
+        r.channelId,
+        r.channelName,
+        channelDescription: r.channelDescription,
+        importance: r.important ? Importance.high : Importance.defaultImportance,
+        priority: r.important ? Priority.high : Priority.defaultPriority,
+        category: AndroidNotificationCategory.reminder,
+        actions: [
+          for (final b in r.buttons) AndroidNotificationAction(b.id, b.label),
+        ],
+      );
+
+  Future<void> schedule(NotificationRequest request) async {
+    await _init();
+    await _plugin.zonedSchedule(
+      request.id,
+      request.title,
+      request.body,
+      tz.TZDateTime.from(request.at, tz.local),
+      NotificationDetails(android: _details(request)),
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      payload: request.payload,
+    );
+  }
+
+  Future<void> cancel(int id) async {
+    await _init();
+    await _plugin.cancel(id);
+  }
+
+  Future<bool> permissionsGranted() async {
+    await _init();
+    return await _android?.areNotificationsEnabled() ?? true;
+  }
+
+  Future<bool> requestPermissions() async {
+    await _init();
+    final notifications = await _android?.requestNotificationsPermission() ?? true;
+    await _android?.requestExactAlarmsPermission();
+    return notifications;
+  }
+}
