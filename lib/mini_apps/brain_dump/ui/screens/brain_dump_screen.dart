@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/mini_app/app_scope.dart';
 import '../../../../core/mini_app/mini_app_handoff.dart';
 import '../../../../core/theme/spacing.dart';
+import '../../../../core/widgets/resume_reload.dart';
 import '../../data/thought_repository.dart';
 import '../../logic/thoughts_controller.dart';
 import '../widgets/thought_input.dart';
@@ -15,8 +16,11 @@ class BrainDumpScreen extends StatefulWidget {
   State<BrainDumpScreen> createState() => _BrainDumpScreenState();
 }
 
-class _BrainDumpScreenState extends State<BrainDumpScreen> {
+class _BrainDumpScreenState extends State<BrainDumpScreen> with ResumeReload<BrainDumpScreen> {
   ThoughtsController? _controller;
+
+  @override
+  void onResume() => _controller?.load();
 
   @override
   void didChangeDependencies() {

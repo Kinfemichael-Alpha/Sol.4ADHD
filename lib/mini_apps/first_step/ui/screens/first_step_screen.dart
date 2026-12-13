@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/mini_app/app_scope.dart';
 import '../../../../core/mini_app/mini_app_handoff.dart';
 import '../../../../core/theme/spacing.dart';
+import '../../../../core/widgets/resume_reload.dart';
 import '../../../../core/widgets/sun_button.dart';
 import '../../data/first_step_repository.dart';
 import '../../logic/first_step_controller.dart';
@@ -18,8 +19,11 @@ class FirstStepScreen extends StatefulWidget {
   State<FirstStepScreen> createState() => _FirstStepScreenState();
 }
 
-class _FirstStepScreenState extends State<FirstStepScreen> {
+class _FirstStepScreenState extends State<FirstStepScreen> with ResumeReload<FirstStepScreen> {
   FirstStepController? _controller;
+
+  @override
+  void onResume() => _controller?.load();
 
   @override
   void didChangeDependencies() {
