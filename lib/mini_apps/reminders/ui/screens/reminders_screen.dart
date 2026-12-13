@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/mini_app/app_scope.dart';
+import '../../../../core/widgets/undo_snack.dart';
 import '../../../../core/theme/spacing.dart';
 import '../../data/local_notification_scheduler.dart';
+import '../../data/reminder.dart';
 import '../../data/reminder_repository.dart';
 import '../../logic/reminders_controller.dart';
 import '../widgets/add_reminder_sheet.dart';
@@ -60,6 +62,20 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
     if (result != null) await _controller!.add(result.text, result.due);
   }
 
+  Future<void> _act(Reminder r, String action) async {
+    final before = await _controller!.act(r.id, action);
+    if (before != null && mounted) {
+      showUndoSnack(context, 'Updated', () => _controller!.restore(before));
+    }
+  }
+
+  Future<void> _delete(Reminder r) async {
+    final removed = await _controller!.remove(r.id);
+    if (removed != null && mounted) {
+      showUndoSnack(context, 'Reminder deleted', () => _controller!.restore(removed));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final controller = _controller!;
@@ -84,7 +100,11 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
             if (controller.upcoming.isEmpty && controller.permitted)
               Text('Nothing scheduled. Add one and it will keep nudging you until you answer.', style: text.bodyLarge),
             for (final r in controller.upcoming) ...[
-              ReminderTile(reminder: r, onAction: (a) => controller.act(r.id, a)),
+              ReminderTile(
+                reminder: r,
+                onAction: (a) => _act(r, a),
+                onDelete: () => _delete(r),
+              ),
               const SizedBox(height: 10),
             ],
           ],

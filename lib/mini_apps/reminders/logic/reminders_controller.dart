@@ -48,7 +48,8 @@ class RemindersController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> act(int id, String action) async {
+  Future<Reminder?> act(int id, String action) async {
+    final before = _find(id);
     _items = await applyAction(
       repository: _repository,
       scheduler: _scheduler,
@@ -57,12 +58,33 @@ class RemindersController extends ChangeNotifier {
       now: _clock(),
     );
     notifyListeners();
+    return before;
   }
 
-  Future<void> remove(int id) async {
+  Future<Reminder?> remove(int id) async {
+    final removed = _find(id);
     await _scheduler.cancel(id);
     _items = _items.where((r) => r.id != id).toList();
     await _repository.save(_items);
     notifyListeners();
+    return removed;
+  }
+
+  Future<void> restore(Reminder before) async {
+    final exists = _items.any((r) => r.id == before.id);
+    _items = exists
+        ? [for (final r in _items) r.id == before.id ? before : r]
+        : [..._items, before];
+    await _repository.save(_items);
+    await _scheduler.cancel(before.id);
+    if (!before.done) await _scheduler.schedule(before, buildPings(before, _clock()));
+    notifyListeners();
+  }
+
+  Reminder? _find(int id) {
+    for (final r in _items) {
+      if (r.id == id) return r;
+    }
+    return null;
   }
 }
