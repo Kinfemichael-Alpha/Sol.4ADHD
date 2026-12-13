@@ -24,14 +24,12 @@ class _FirstStepScreenState extends State<FirstStepScreen> with ResumeReload<Fir
 
   @override
   void onResume() => _controller?.load();
-
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_controller != null) return;
     final scope = AppScope.of(context);
-    final controller = FirstStepController(FirstStepRepository(scope.store));
-    _controller = controller;
+    final controller = _controller = FirstStepController(FirstStepRepository(scope.store));
     controller.load().then((_) {
       final handoff = scope.inbox.take('first_step');
       if (handoff != null) controller.setTask(handoff.payload);
