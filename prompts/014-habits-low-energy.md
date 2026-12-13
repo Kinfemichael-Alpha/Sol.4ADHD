@@ -15,7 +15,7 @@ On a low-energy day, the user rates their energy 1 to 3. The Habits screen then 
 
 ## Tasks
 1. Add a daily energy choice (1 low, 2 medium, 3 high, or not set) stored per day.
-2. When energy is 1 to 3 (low/medium/low?) use this rule: energy 1 shows only tiny habits; energy 2 shows tiny and normal; energy 3 or not set shows all. Put this rule in a pure function in `logic/`.
+2. Use this rule: energy 1 shows only tiny habits; energy 2 shows tiny and normal; energy 3 or not set shows all. Put this rule in a pure function in `logic/`.
 3. The screen shows a short line: "Low-energy day: only the small steps are shown." Do not use the words "depression", "mental health", "treat", "diagnose".
 4. Tests: rule for each energy level; not set shows all; the energy value is stored per day.
 
