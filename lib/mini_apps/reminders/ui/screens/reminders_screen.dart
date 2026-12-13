@@ -68,17 +68,10 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
     if (result != null) await _controller!.edit(r.id, text: result.text, due: result.due);
   }
 
-  Future<void> _act(Reminder r, String action) async {
-    final before = await _controller!.act(r.id, action);
+  Future<void> _undoable(Future<Reminder?> Function() change, String message) async {
+    final before = await change();
     if (before != null && mounted) {
-      showUndoSnack(context, 'Updated', () => _controller!.restore(before));
-    }
-  }
-
-  Future<void> _delete(Reminder r) async {
-    final removed = await _controller!.remove(r.id);
-    if (removed != null && mounted) {
-      showUndoSnack(context, 'Reminder deleted', () => _controller!.restore(removed));
+      showUndoSnack(context, message, () => _controller!.restore(before));
     }
   }
 
@@ -108,9 +101,9 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
             for (final r in controller.upcoming) ...[
               ReminderTile(
                 reminder: r,
-                onAction: (a) => _act(r, a),
+                onAction: (a) => _undoable(() => _controller!.act(r.id, a), 'Updated'),
                 onEdit: () => _edit(r),
-                onDelete: () => _delete(r),
+                onDelete: () => _undoable(() => _controller!.remove(r.id), 'Reminder deleted'),
               ),
               const SizedBox(height: 10),
             ],
