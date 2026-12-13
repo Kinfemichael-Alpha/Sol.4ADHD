@@ -8,6 +8,7 @@ import '../../data/reminder.dart';
 import '../../data/reminder_repository.dart';
 import '../../logic/reminders_controller.dart';
 import '../widgets/add_reminder_sheet.dart';
+import '../widgets/edit_reminder_sheet.dart';
 import '../widgets/permission_banner.dart';
 import '../widgets/reminder_tile.dart';
 
@@ -62,6 +63,11 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
     if (result != null) await _controller!.add(result.text, result.due);
   }
 
+  Future<void> _edit(Reminder r) async {
+    final result = await showEditReminderSheet(context, r);
+    if (result != null) await _controller!.edit(r.id, text: result.text, due: result.due);
+  }
+
   Future<void> _act(Reminder r, String action) async {
     final before = await _controller!.act(r.id, action);
     if (before != null && mounted) {
@@ -103,6 +109,7 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
               ReminderTile(
                 reminder: r,
                 onAction: (a) => _act(r, a),
+                onEdit: () => _edit(r),
                 onDelete: () => _delete(r),
               ),
               const SizedBox(height: 10),
