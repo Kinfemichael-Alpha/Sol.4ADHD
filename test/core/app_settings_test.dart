@@ -34,4 +34,16 @@ void main() {
     await AppSettings(store).setNotificationsOn(false);
     expect(await AppSettings.notificationsAllowed(store), isFalse);
   });
+
+  test('quiet hours persist and are read by the notifier gate', () async {
+    final store = MemoryStore();
+    expect(await AppSettings.quietHoursFrom(store), isNull);
+    final settings = AppSettings(store);
+    await settings.setQuietOn(true);
+    await settings.setQuietStart(21 * 60);
+    await settings.setQuietEnd(6 * 60 + 30);
+    final quiet = await AppSettings.quietHoursFrom(store);
+    expect(quiet?.startMinutes, 21 * 60);
+    expect(quiet?.endMinutes, 6 * 60 + 30);
+  });
 }

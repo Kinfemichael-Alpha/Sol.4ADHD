@@ -4,6 +4,7 @@ import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../settings/app_settings.dart';
+import '../settings/quiet_hours.dart';
 import '../storage/key_value_store.dart';
 import 'notification_request.dart';
 
@@ -47,6 +48,8 @@ class AppNotifier {
   Future<void> schedule(NotificationRequest request) async {
     final current = store;
     if (current != null && !await AppSettings.notificationsAllowed(current)) return;
+    final quiet = current == null ? null : await AppSettings.quietHoursFrom(current);
+    final at = quiet?.deferIfQuiet(request.at) ?? request.at;
     final soundOff = await _flag(AppSettings.soundOffKey);
     final vibrationOff = await _flag(AppSettings.vibrationOffKey);
     await _init();
@@ -54,7 +57,7 @@ class AppNotifier {
       request.id,
       request.title,
       request.body,
-      tz.TZDateTime.from(request.at, tz.local),
+      tz.TZDateTime.from(at, tz.local),
       NotificationDetails(
         android: _details(request, sound: !soundOff, vibration: !vibrationOff),
       ),
