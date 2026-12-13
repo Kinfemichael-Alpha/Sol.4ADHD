@@ -1,6 +1,7 @@
 import '../../../core/notifications/app_notifier.dart';
 import '../../../core/notifications/notification_button.dart';
 import '../../../core/notifications/notification_request.dart';
+import '../../../core/storage/key_value_store.dart';
 import '../logic/notification_response.dart';
 import '../logic/reminder_actions.dart';
 import 'reminder.dart';
@@ -13,11 +14,12 @@ const _reminderButtons = [
 ];
 
 class LocalNotificationScheduler implements ReminderScheduler {
-  LocalNotificationScheduler({AppNotifier? notifier})
+  LocalNotificationScheduler({KeyValueStore? store, AppNotifier? notifier})
       : _notifier = notifier ??
             AppNotifier(
               onForeground: handleNotificationResponse,
               onBackground: backgroundNotificationResponse,
+              store: store,
             );
 
   final AppNotifier _notifier;

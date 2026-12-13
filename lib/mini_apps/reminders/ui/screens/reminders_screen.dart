@@ -32,7 +32,7 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
     final scope = AppScope.of(context);
     final controller = RemindersController(
       ReminderRepository(scope.store),
-      LocalNotificationScheduler(),
+      LocalNotificationScheduler(store: scope.store),
     );
     _controller = controller;
     controller.load().then((_) {

@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/widgets/solnest_logo.dart';
 
 class NestHeader extends StatelessWidget {
-  const NestHeader({super.key});
+  const NestHeader({super.key, required this.onOpenSettings});
+
+  final VoidCallback onOpenSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -11,7 +13,16 @@ class NestHeader extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text('Your nest', style: Theme.of(context).textTheme.headlineMedium),
-        const SolnestLogo(),
+        Row(
+          children: [
+            IconButton(
+              tooltip: 'Settings',
+              onPressed: onOpenSettings,
+              icon: const Icon(Icons.settings_outlined),
+            ),
+            const SolnestLogo(),
+          ],
+        ),
       ],
     );
   }

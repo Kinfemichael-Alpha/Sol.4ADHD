@@ -1,0 +1,61 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/settings/app_settings.dart';
+import 'widgets/settings_switch_row.dart';
+import 'widgets/theme_picker.dart';
+
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key, required this.settings});
+
+  final AppSettings settings;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Settings')),
+      body: ListenableBuilder(
+        listenable: settings,
+        builder: (context, _) => ListView(
+          children: [
+            SettingsSwitchRow(
+              title: 'Notifications',
+              subtitle: 'Turn off all reminders from Solnest',
+              value: settings.notificationsOn,
+              onChanged: settings.setNotificationsOn,
+            ),
+            SettingsSwitchRow(
+              title: 'Sound',
+              subtitle: 'Play a sound with reminders',
+              value: settings.soundOn,
+              onChanged: settings.setSoundOn,
+            ),
+            SettingsSwitchRow(
+              title: 'Vibration',
+              subtitle: 'Vibrate with reminders',
+              value: settings.vibrationOn,
+              onChanged: settings.setVibrationOn,
+            ),
+            const Divider(),
+            const Padding(
+              padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Text('Theme'),
+            ),
+            ThemePicker(mode: settings.themeMode, onChanged: settings.setThemeMode),
+            const Divider(),
+            const ListTile(
+              title: Text('Privacy'),
+              subtitle: Text(
+                'Everything stays on this phone. Solnest has no accounts, '
+                'no servers, no analytics and no ads.',
+              ),
+            ),
+            const ListTile(
+              title: Text('License'),
+              subtitle: Text('Apache License 2.0'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

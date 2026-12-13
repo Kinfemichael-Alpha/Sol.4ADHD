@@ -14,11 +14,13 @@ class HomeScreen extends StatelessWidget {
     required this.controller,
     required this.onOpenLibrary,
     required this.onOpenMiniApp,
+    required this.onOpenSettings,
   });
 
   final NestController controller;
   final VoidCallback onOpenLibrary;
   final ValueChanged<MiniApp> onOpenMiniApp;
+  final VoidCallback onOpenSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +30,7 @@ class HomeScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(Spacing.screen),
           children: [
-            const NestHeader(),
+            NestHeader(onOpenSettings: onOpenSettings),
             const SizedBox(height: Spacing.xl),
             if (installed.isEmpty) const EmptyNest(),
             if (installed.isNotEmpty)

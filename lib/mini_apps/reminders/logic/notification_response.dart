@@ -12,7 +12,7 @@ Future<void> handleNotificationResponse(NotificationResponse response) async {
   final store = await PreferencesStore.open();
   await applyAction(
     repository: ReminderRepository(store),
-    scheduler: LocalNotificationScheduler(),
+    scheduler: LocalNotificationScheduler(store: store),
     id: id,
     action: action,
     now: DateTime.now(),
