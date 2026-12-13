@@ -3,15 +3,18 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../settings/app_settings.dart';
+import '../storage/key_value_store.dart';
 import 'notification_request.dart';
 
 typedef NotificationResponseHandler = void Function(NotificationResponse response);
 
 class AppNotifier {
-  AppNotifier({required this.onForeground, required this.onBackground});
+  AppNotifier({required this.onForeground, required this.onBackground, this.store});
 
   final NotificationResponseHandler onForeground;
   final NotificationResponseHandler onBackground;
+  final KeyValueStore? store;
   final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
   bool _ready = false;
 
@@ -39,30 +42,45 @@ class AppNotifier {
     }
   }
 
-  AndroidNotificationDetails _details(NotificationRequest r) => AndroidNotificationDetails(
-        r.channelId,
-        r.channelName,
-        channelDescription: r.channelDescription,
-        importance: r.important ? Importance.high : Importance.defaultImportance,
-        priority: r.important ? Priority.high : Priority.defaultPriority,
-        category: AndroidNotificationCategory.reminder,
-        actions: [
-          for (final b in r.buttons) AndroidNotificationAction(b.id, b.label),
-        ],
-      );
+  Future<bool> _flag(String key) async => await store?.readBool(key) ?? false;
 
   Future<void> schedule(NotificationRequest request) async {
+    final current = store;
+    if (current != null && !await AppSettings.notificationsAllowed(current)) return;
+    final soundOff = await _flag(AppSettings.soundOffKey);
+    final vibrationOff = await _flag(AppSettings.vibrationOffKey);
     await _init();
     await _plugin.zonedSchedule(
       request.id,
       request.title,
       request.body,
       tz.TZDateTime.from(request.at, tz.local),
-      NotificationDetails(android: _details(request)),
+      NotificationDetails(
+        android: _details(request, sound: !soundOff, vibration: !vibrationOff),
+      ),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       payload: request.payload,
     );
   }
+
+  AndroidNotificationDetails _details(
+    NotificationRequest r, {
+    required bool sound,
+    required bool vibration,
+  }) =>
+      AndroidNotificationDetails(
+        '${r.channelId}_${sound ? 1 : 0}${vibration ? 1 : 0}',
+        r.channelName,
+        channelDescription: r.channelDescription,
+        importance: r.important ? Importance.high : Importance.defaultImportance,
+        priority: r.important ? Priority.high : Priority.defaultPriority,
+        playSound: sound,
+        enableVibration: vibration,
+        category: AndroidNotificationCategory.reminder,
+        actions: [
+          for (final b in r.buttons) AndroidNotificationAction(b.id, b.label),
+        ],
+      );
 
   Future<void> cancel(int id) async {
     await _init();

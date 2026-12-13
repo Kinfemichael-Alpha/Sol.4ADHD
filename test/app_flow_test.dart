@@ -5,6 +5,7 @@ import 'package:solnest/app/installed_mini_apps.dart';
 import 'package:solnest/app/solnest_app.dart';
 import 'package:solnest/core/mini_app/mini_app_registry.dart';
 import 'package:solnest/core/mini_app/nest_controller.dart';
+import 'package:solnest/core/settings/app_settings.dart';
 import 'package:solnest/core/storage/memory_store.dart';
 
 void main() {
@@ -17,7 +18,8 @@ void main() {
       registry: MiniAppRegistry(buildMiniApps()),
     );
     await controller.load();
-    await tester.pumpWidget(SolnestApp(controller: controller));
+    final settings = AppSettings(controller.store);
+    await tester.pumpWidget(SolnestApp(controller: controller, settings: settings));
 
     expect(find.text("What's hardest today?"), findsOneWidget);
     await tester.tap(find.text('Skip for now'));
