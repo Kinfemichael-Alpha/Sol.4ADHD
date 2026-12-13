@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../data/habit.dart';
 import '../data/habit_log_entry.dart';
 import '../data/habit_repository.dart';
+import 'streak_stats.dart';
 
 class HabitsController extends ChangeNotifier {
   HabitsController(this._repository, {DateTime Function()? clock})
@@ -77,6 +78,8 @@ class HabitsController extends ChangeNotifier {
     }
     return count;
   }
+
+  int bestStreak(int habitId) => bestStreakFrom(_activeDays(habitId));
 
   List<DateTime> weekDays({DateTime? today}) {
     final end = _date(today ?? _clock());
