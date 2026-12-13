@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/settings/app_settings.dart';
+import 'widgets/quiet_hours_rows.dart';
 import 'widgets/settings_switch_row.dart';
 import 'widgets/theme_picker.dart';
 
@@ -35,6 +36,7 @@ class SettingsScreen extends StatelessWidget {
               value: settings.vibrationOn,
               onChanged: settings.setVibrationOn,
             ),
+            QuietHoursRows(settings: settings),
             const Divider(),
             const Padding(
               padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
