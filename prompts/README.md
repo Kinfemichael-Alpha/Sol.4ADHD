@@ -21,7 +21,17 @@ Each task file is self-contained. Read `000-master.md` first, then your task fil
 - `015` — Habits: restart without shame (Agent A, 4.3.3).
 - `016` — Habits: routine builder, then gift a day (Agent A, 4.3.10 and 4.3.17).
 
-Agent A: do them in order, one PR each, and wait for the previous PR to merge before starting the next. Agent A is the only agent working now.
+- `017` — Move: plank timer in the background (Agent B, 4.1.11).
+- `018` — Move: just start 2-minute timer (Agent B, 4.3.1).
+- `019` — Move: silent focus timer (Agent B, 4.3.7).
+- `020` — Move: form tips, then personal bests (Agent B, 4.3.15, 4.3.16).
+- `021` — Move: end-of-plank cue (Agent B, 4.1.14 Move part).
+- `022` — Move: camera counter prepared behind PoseSource, no packages (Agent B, 4.1.12 prep).
+- `023` — Move: spoken time labels (Agent B, 4.3.9 Move part).
+- `024` — Move: body doubling timeline, no audio yet (Agent B, 4.3.8).
+
+Agent A: do `011` to `016` in order, one PR each, and wait for the previous PR to merge before starting the next.
+Agent B: do `017` to `024` in order, one PR each, the same way. Agent B must never edit `pubspec.yaml`; packages and audio are added by Claude.
 
 ## File ownership
 
