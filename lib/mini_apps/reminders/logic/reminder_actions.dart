@@ -2,6 +2,7 @@ import '../data/reminder.dart';
 import '../data/reminder_repository.dart';
 import '../data/reminder_scheduler.dart';
 import 'escalation_plan.dart';
+import 'reminder_tone.dart';
 
 const actionDone = 'done';
 const actionSnooze = 'snooze';
@@ -13,6 +14,7 @@ Future<List<Reminder>> applyAction({
   required int id,
   required String action,
   required DateTime now,
+  ReminderTone tone = ReminderTone.gentle,
 }) async {
   final all = await repository.load();
   final updated = <Reminder>[];
@@ -25,7 +27,7 @@ Future<List<Reminder>> applyAction({
     final next = _next(reminder, action, now);
     if (next != null) {
       updated.add(next);
-      if (!next.done) await scheduler.schedule(next, buildPings(next, now));
+      if (!next.done) await scheduler.schedule(next, buildPings(next, now, tone: tone));
     }
   }
   await repository.save(updated);

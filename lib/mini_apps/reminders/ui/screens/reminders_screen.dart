@@ -12,6 +12,7 @@ import '../widgets/edit_reminder_sheet.dart';
 import '../widgets/battery_help_link.dart';
 import '../widgets/permission_banner.dart';
 import '../widgets/reminder_tile.dart';
+import '../widgets/tone_picker.dart';
 
 class RemindersScreen extends StatefulWidget {
   const RemindersScreen({super.key});
@@ -98,6 +99,7 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
           children: [
             if (!controller.permitted) PermissionBanner(onAllow: controller.requestPermissions),
             const BatteryHelpLink(),
+            ReminderTonePicker(tone: controller.tone, onChanged: controller.setTone),
             if (controller.upcoming.isEmpty && controller.permitted)
               Text('Nothing scheduled. Add one and it will keep nudging you until you answer.', style: text.bodyLarge),
             for (final r in controller.upcoming) ...[
