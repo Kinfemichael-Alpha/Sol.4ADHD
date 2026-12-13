@@ -14,6 +14,14 @@ Each task file is self-contained. Read `000-master.md` first, then your task fil
 - `008` — H2 Daily check-in (Agent A, after PR #7 is merged).
 - `009` — H4 Move camera counter prototype (Agent B, after PR #8 is merged).
 - `010` — Wins: daily wins journal (Agent C, new folder only).
+- `011` — Habits: undo (Agent A, ROADMAP 4.2.3 for Habits).
+- `012` — Habits: kind streaks, skipped marker (Agent A, 4.1.8, 4.1.9).
+- `013` — Habits: edit and delete (Agent A, 4.1.10).
+- `014` — Habits: low-energy mode (Agent A, 4.3.2).
+- `015` — Habits: restart without shame (Agent A, 4.3.3).
+- `016` — Habits: routine builder, then gift a day (Agent A, 4.3.10 and 4.3.17).
+
+Agent A: do them in order, one PR each, and wait for the previous PR to merge before starting the next. Agent A is the only agent working now.
 
 ## File ownership
 
