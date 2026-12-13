@@ -106,7 +106,7 @@
 - [ ] 4.2.1 **Settings ገጽ**፦ ማሳወቂያ ማብራት/ማጥፋት፣ ድምጽ/ንዝረት፣ ጨለማ ሁነታ፣ የግላዊነት መግለጫ (R)
 - [ ] 4.2.2 **Quiet hours**፦ ለምሳሌ 22:00–07:00 ማሳወቂያ የለም (R)
 - [ ] 4.2.3 **Undo**፦ Done፣ Delete እና Remove ላይ ለ5 ሰከንድ "ቀልብስ" (R፤ ለ Habits A)
-- [ ] 4.2.4 **Export / Import (JSON)**፦ ያለ አገልጋይ፣ ሁሉም ዳታ (R)
+- [x] 4.2.4 **Export / Import (JSON)**፦ ያለ አገልጋይ፣ ሁሉም ዳታ (R)
 - [ ] 4.2.5 **Core notification service**፦ scheduler ከ `mini_apps/reminders` ወደ `lib/core/` (R)። ይህ Habits (A) ማሳወቂያ እንዲልክ ያስችላል፤ mini apps አይተዋወቁም።
 - [ ] 4.2.6 **End-to-end ሙከራ** ለዋና ፍሰት (ዌልካም → ዋና → ማስታወሻ → Done) (R)
 - [ ] 4.2.7 **ጽሑፎችን ወደ ARB ፋይሎች** ማውጣት ለወደፊት ትርጉም (R፤ ዝቅተኛ ቅድሚያ)

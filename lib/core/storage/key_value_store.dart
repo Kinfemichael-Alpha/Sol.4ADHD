@@ -6,4 +6,5 @@ abstract class KeyValueStore {
   Future<void> writeList(String key, List<String> value);
   Future<bool> readBool(String key);
   Future<void> writeBool(String key, bool value);
+  Future<Map<String, Object>> readAll();
 }

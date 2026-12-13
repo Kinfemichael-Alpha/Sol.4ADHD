@@ -37,4 +37,16 @@ class PreferencesStore implements KeyValueStore {
   Future<void> writeBool(String key, bool value) async {
     await _prefs.setBool(key, value);
   }
+
+  @override
+  Future<Map<String, Object>> readAll() async {
+    final all = <String, Object>{};
+    for (final key in _prefs.getKeys()) {
+      final value = _prefs.get(key);
+      if (value is String || value is bool || value is List<String>) {
+        all[key] = value!;
+      }
+    }
+    return all;
+  }
 }

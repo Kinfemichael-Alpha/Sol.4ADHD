@@ -48,7 +48,7 @@ class SolnestApp extends StatelessWidget {
               onOpenLibrary: () => openLibrary(context, controller),
               onOpenMiniApp: (app) => openMiniApp(context, app),
               onOpenSettings: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => SettingsScreen(settings: settings)),
+                MaterialPageRoute<void>(builder: (_) => SettingsScreen(settings: settings, store: controller.store)),
               ),
             );
           },

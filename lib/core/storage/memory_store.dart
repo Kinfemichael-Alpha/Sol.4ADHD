@@ -25,4 +25,7 @@ class MemoryStore implements KeyValueStore {
 
   @override
   Future<void> writeBool(String key, bool value) async => _data[key] = value;
+
+  @override
+  Future<Map<String, Object>> readAll() async => Map<String, Object>.of(_data);
 }
