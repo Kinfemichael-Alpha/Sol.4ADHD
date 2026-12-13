@@ -1,14 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/settings/app_settings.dart';
+import '../../core/storage/key_value_store.dart';
+import '../backup/backup_screen.dart';
 import 'widgets/quiet_hours_rows.dart';
 import 'widgets/settings_switch_row.dart';
 import 'widgets/theme_picker.dart';
 
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key, required this.settings});
+  const SettingsScreen({super.key, required this.settings, required this.store});
 
   final AppSettings settings;
+  final KeyValueStore store;
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +47,14 @@ class SettingsScreen extends StatelessWidget {
             ),
             ThemePicker(mode: settings.themeMode, onChanged: settings.setThemeMode),
             const Divider(),
+            ListTile(
+              title: const Text('Backup'),
+              subtitle: const Text('Move your data to a new phone'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => BackupScreen(store: store)),
+              ),
+            ),
             const ListTile(
               title: Text('Privacy'),
               subtitle: Text(
