@@ -4,7 +4,6 @@ import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../settings/app_settings.dart';
-import '../settings/quiet_hours.dart';
 import '../storage/key_value_store.dart';
 import 'notification_request.dart';
 
