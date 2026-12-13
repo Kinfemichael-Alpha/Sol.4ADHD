@@ -6,10 +6,16 @@ import '../../data/reminder.dart';
 import '../../logic/reminder_actions.dart';
 
 class ReminderTile extends StatelessWidget {
-  const ReminderTile({super.key, required this.reminder, required this.onAction});
+  const ReminderTile({
+    super.key,
+    required this.reminder,
+    required this.onAction,
+    required this.onDelete,
+  });
 
   final Reminder reminder;
   final void Function(String action) onAction;
+  final VoidCallback onDelete;
 
   String _when(BuildContext context) {
     final due = reminder.due;
@@ -39,6 +45,7 @@ class ReminderTile extends StatelessWidget {
               TextButton(onPressed: () => onAction(actionDone), child: const Text('Done')),
               TextButton(onPressed: () => onAction(actionSnooze), child: const Text('Snooze 10 min')),
               TextButton(onPressed: () => onAction(actionTomorrow), child: const Text('Tomorrow')),
+              TextButton(onPressed: onDelete, child: const Text('Delete')),
             ],
           ),
         ],
