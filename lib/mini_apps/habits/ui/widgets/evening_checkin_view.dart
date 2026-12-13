@@ -19,7 +19,7 @@ class EveningCheckinView extends StatelessWidget {
     }
     final summary =
         'Done ${counts['done'] ?? 0}, tiny ${counts['tiny'] ?? 0}, '
-        'freeze ${counts['freeze'] ?? 0}, missed ${counts['missed'] ?? 0}.';
+        'freeze ${counts['freeze'] ?? 0}, skipped ${counts[skippedStatus] ?? 0}.';
     return ListView(
       padding: const EdgeInsets.all(Spacing.screen),
       children: [
@@ -45,8 +45,19 @@ class _ReviewRow extends StatelessWidget {
     return Row(
       children: [
         Expanded(child: Text(item.habit.name, style: text.titleMedium)),
-        Text(item.status, style: text.bodyMedium),
+        Text(
+          _label(item.status),
+          style: text.bodyMedium?.copyWith(color: _color(context, item.status)),
+        ),
       ],
     );
+  }
+
+  String _label(String status) => status == skippedStatus ? 'Skipped' : status;
+
+  /// Skipped days use a neutral color, never red.
+  Color _color(BuildContext context, String status) {
+    final scheme = Theme.of(context).colorScheme;
+    return status == skippedStatus ? scheme.outline : scheme.onSurface;
   }
 }

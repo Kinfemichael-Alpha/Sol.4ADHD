@@ -38,7 +38,20 @@ void main() {
     ];
     final review = eveningReview(habits, log, now);
     expect(review.map((r) => r.status).toList(),
-        ['done', 'tiny', 'freeze', 'missed']);
+        ['done', 'tiny', 'freeze', 'skipped']);
+  });
+
+  test('an empty day is skipped, and old missed entries stay neutral', () {
+    final habits = [
+      const Habit(id: 1, name: 'A', tiny: ''),
+      const Habit(id: 2, name: 'B', tiny: ''),
+    ];
+    final log = [
+      HabitLogEntry(habitId: 2, date: now, status: 'missed'),
+    ];
+    final review = eveningReview(habits, log, now);
+    expect(review.map((r) => r.status).toList(), ['skipped', 'skipped']);
+    expect(review.any((r) => r.status == 'missed'), isFalse);
   });
 
   test('check-in is saved once per day', () async {
