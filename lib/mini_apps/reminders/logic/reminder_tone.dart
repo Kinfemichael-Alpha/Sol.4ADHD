@@ -8,7 +8,7 @@ extension ReminderToneText on ReminderTone {
       };
 
   List<String> get titles => switch (this) {
-        ReminderTone.gentle => ['Whenever you are ready', 'Still on your list', 'Just a gentle check'],
+        ReminderTone.gentle => ['Time for this', 'Still on your list', 'One last nudge'],
         ReminderTone.firm => ['Time for this', 'Do it now', 'Last call'],
         ReminderTone.playful => ['Quest time!', 'The task is still waiting', 'Final boss incoming'],
       };
