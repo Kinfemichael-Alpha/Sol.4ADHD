@@ -38,8 +38,7 @@ class _FirstStepScreenState extends State<FirstStepScreen> with ResumeReload<Fir
 
   @override
   void dispose() {
-    _controller?.dispose();
-    super.dispose();
+    _controller?.dispose(); super.dispose();
   }
 
   Future<void> _shrink() async {
