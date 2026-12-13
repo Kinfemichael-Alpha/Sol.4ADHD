@@ -37,8 +37,8 @@ class RemindersController extends ChangeNotifier {
 
   Future<void> add(String text, DateTime due) async {
     final clean = text.trim();
-    if (clean.isEmpty) return;
     final now = _clock();
+    if (clean.isEmpty || clean.length > 200 || !due.isAfter(now)) return;
     final reminder = Reminder(
       id: nextUniqueId(now, _idSeq++, _items.map((r) => r.id)),
       text: clean,

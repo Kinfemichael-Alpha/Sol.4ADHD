@@ -108,6 +108,15 @@ void main() {
     expect(c.dueSoonBills, isEmpty);
   });
 
+  test('other unpaid excludes overdue and due soon bills', () async {
+    final c = make(MemoryStore());
+    await c.addBill(name: 'Overdue', amount: 10, dueDay: 5);
+    await c.addBill(name: 'Soon', amount: 20, dueDay: 13);
+    await c.addBill(name: 'Later', amount: 30, dueDay: 25);
+
+    expect(c.otherUnpaidBills.map((b) => b.name), ['Later']);
+  });
+
   test('due day clamps to short months', () {
     const bill = Bill(id: 1, name: 'Rent', amount: 1, dueDay: 31);
     expect(bill.dueDateInMonth(DateTime(2027, 2, 1)), DateTime(2027, 2, 28));

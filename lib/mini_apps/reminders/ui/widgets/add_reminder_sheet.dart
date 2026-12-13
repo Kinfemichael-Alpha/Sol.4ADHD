@@ -38,6 +38,8 @@ class _AddReminderSheetState extends State<_AddReminderSheet> {
     super.dispose();
   }
 
+  bool get _isFuture => _due != null && _due!.isAfter(DateTime.now());
+
   Future<void> _pickCustom() async {
     final now = DateTime.now();
     final date = await showDatePicker(
@@ -55,35 +57,45 @@ class _AddReminderSheetState extends State<_AddReminderSheet> {
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
+    final text = Theme.of(context).textTheme;
+    final invalid = _due != null && !_due!.isAfter(now);
     return Padding(
       padding: EdgeInsets.fromLTRB(
         Spacing.screen, Spacing.screen, Spacing.screen,
         MediaQuery.of(context).viewInsets.bottom + Spacing.screen,
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          TextField(controller: _text, autofocus: true, decoration: const InputDecoration(labelText: 'Remind me to')),
-          const SizedBox(height: Spacing.lg),
-          Wrap(
-            spacing: Spacing.sm,
-            children: [
-              for (final q in quickTimes)
-                ChoiceChip(
-                  label: Text(q.label),
-                  selected: _due == q.resolve(now),
-                  onSelected: (_) => setState(() => _due = q.resolve(DateTime.now())),
-                ),
-              ActionChip(label: const Text('Pick a time'), onPressed: _pickCustom),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(controller: _text, autofocus: true, decoration: const InputDecoration(labelText: 'Remind me to')),
+            const SizedBox(height: Spacing.lg),
+            Wrap(
+              spacing: Spacing.sm,
+              children: [
+                for (final q in quickTimes)
+                  ChoiceChip(
+                    label: Text(q.label),
+                    selected: _due == q.resolve(now),
+                    onSelected: (_) => setState(() => _due = q.resolve(DateTime.now())),
+                  ),
+                ActionChip(label: const Text('Pick a time'), onPressed: _pickCustom),
+              ],
+            ),
+            if (invalid) ...[
+              const SizedBox(height: Spacing.sm),
+              Text('Pick a time in the future.', style: text.bodySmall),
             ],
-          ),
-          const SizedBox(height: Spacing.lg),
-          SunButton(
-            label: 'Set reminder',
-            onPressed: _due == null ? null : () => Navigator.pop(context, NewReminder(_text.text, _due!)),
-          ),
-        ],
+            const SizedBox(height: Spacing.lg),
+            SunButton(
+              label: 'Set reminder',
+              onPressed: _isFuture
+                  ? () => Navigator.pop(context, NewReminder(_text.text, _due!))
+                  : null,
+            ),
+          ],
+        ),
       ),
     );
   }

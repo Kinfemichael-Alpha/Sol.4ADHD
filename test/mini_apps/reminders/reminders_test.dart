@@ -88,4 +88,20 @@ void main() {
     await again.load();
     expect(again.upcoming.single.text, 'Keep');
   });
+
+  test('past, equal and overly long reminders are ignored', () async {
+    final scheduler = FakeScheduler();
+    final controller = RemindersController(
+      ReminderRepository(MemoryStore()),
+      scheduler,
+      clock: () => now,
+    );
+    await controller.load();
+    await controller.add('Past', now.subtract(const Duration(minutes: 1)));
+    await controller.add('Now', now);
+    await controller.add('x' * 201, now.add(const Duration(hours: 1)));
+
+    expect(controller.upcoming, isEmpty);
+    expect(scheduler.scheduled, isEmpty);
+  });
 }

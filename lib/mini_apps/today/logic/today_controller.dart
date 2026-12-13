@@ -19,9 +19,12 @@ class TodayController extends ChangeNotifier {
   DateTime get today => TodayItem.dateOnly(_clock());
 
   Future<void> load() async {
-    _items = await _repository.load();
-    // Clear items from previous days
-    _items = _items.where((i) => TodayItem.dateOnly(i.createdAt) == today).toList();
+    final loaded = await _repository.load();
+    // Drop items from previous days so the list never grows forever.
+    _items = loaded
+        .where((i) => TodayItem.dateOnly(i.createdAt) == today)
+        .toList();
+    if (_items.length != loaded.length) await _repository.save(_items);
     notifyListeners();
   }
 

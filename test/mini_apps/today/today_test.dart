@@ -103,6 +103,7 @@ void main() {
     await reloaded.load();
     expect(reloaded.todayItems, isEmpty);
     expect(reloaded.summaryText, 'Nothing planned yet.');
+    expect(await TodayRepository(store).load(), isEmpty);
   });
 
   test('item json round trip', () {

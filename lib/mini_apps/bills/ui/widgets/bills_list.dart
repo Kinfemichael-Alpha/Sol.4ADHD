@@ -19,6 +19,7 @@ class BillsList extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final overdue = c.overdueBills;
     final dueSoon = c.dueSoonBills;
+    final otherUnpaid = c.otherUnpaidBills;
 
     return ListView(
       padding: const EdgeInsets.all(Spacing.screen),
@@ -33,11 +34,11 @@ class BillsList extends StatelessWidget {
           for (final bill in dueSoon) _tile(c, bill),
           const SizedBox(height: Spacing.lg),
         ],
-        if (c.unpaidBills.isNotEmpty) ...[
+        if (otherUnpaid.isNotEmpty) ...[
           Text('Unpaid', style: text.titleMedium),
           const SizedBox(height: Spacing.sm),
-          for (final bill in c.unpaidBills) _tile(c, bill),
-        ] else if (overdue.isEmpty && dueSoon.isEmpty) ...[
+          for (final bill in otherUnpaid) _tile(c, bill),
+        ] else if (c.unpaidBills.isEmpty) ...[
           const AllPaidBanner(),
         ],
         if (c.paidBills.isNotEmpty) ...[

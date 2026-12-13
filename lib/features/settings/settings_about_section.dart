@@ -19,7 +19,7 @@ class SettingsAboutSection extends StatelessWidget {
           style: text.bodyMedium,
         ),
         const SizedBox(height: Spacing.sm),
-        Text('Version 1.0', style: text.bodyMedium),
+        Text('Version 0.1.0', style: text.bodyMedium),
       ],
     );
   }

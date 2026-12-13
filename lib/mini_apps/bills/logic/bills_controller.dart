@@ -30,14 +30,18 @@ class BillsController extends ChangeNotifier {
   List<Bill> get overdueBills =>
       bills.where((b) => b.isOverdue(_clock())).toList();
 
-  List<Bill> get dueSoonBills {
+  List<Bill> get dueSoonBills =>
+      bills.where((b) => b.isDueSoon(_clock())).toList();
+
+  /// Unpaid bills not already shown as overdue or due soon.
+  List<Bill> get otherUnpaidBills {
     final now = _clock();
-    return bills.where((b) => b.isDueSoon(now)).toList();
+    return bills.where((b) =>
+        !b.paidThisMonth && !b.isOverdue(now) && !b.isDueSoon(now)).toList();
   }
 
   double get totalMonthlyAmount => _bills.fold(0.0, (sum, b) => sum + b.amount);
-  double get unpaidAmount =>
-      unpaidBills.fold(0.0, (sum, b) => sum + b.amount);
+  double get unpaidAmount => unpaidBills.fold(0.0, (sum, b) => sum + b.amount);
 
   Future<bool> addBill({
     required String name,

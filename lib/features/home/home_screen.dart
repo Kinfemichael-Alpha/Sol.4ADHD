@@ -31,6 +31,14 @@ class HomeScreen extends StatelessWidget {
           padding: const EdgeInsets.all(Spacing.screen),
           children: [
             NestHeader(onOpenSettings: onOpenSettings),
+            const SizedBox(height: Spacing.xs),
+            Text(
+              installed.isEmpty
+                  ? 'Start with one tool. Ignore the rest.'
+                  : '${installed.length} tool'
+                      '${installed.length == 1 ? '' : 's'} ready when you are.',
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
             const SizedBox(height: Spacing.xl),
             if (installed.isEmpty) const EmptyNest(),
             if (installed.isNotEmpty)
