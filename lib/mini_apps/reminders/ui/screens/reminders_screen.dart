@@ -9,6 +9,7 @@ import '../../data/reminder_repository.dart';
 import '../../logic/reminders_controller.dart';
 import '../widgets/add_reminder_sheet.dart';
 import '../widgets/edit_reminder_sheet.dart';
+import '../widgets/battery_help_link.dart';
 import '../widgets/permission_banner.dart';
 import '../widgets/reminder_tile.dart';
 
@@ -96,6 +97,7 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
           padding: const EdgeInsets.fromLTRB(Spacing.screen, Spacing.sm, Spacing.screen, 96),
           children: [
             if (!controller.permitted) PermissionBanner(onAllow: controller.requestPermissions),
+            const BatteryHelpLink(),
             if (controller.upcoming.isEmpty && controller.permitted)
               Text('Nothing scheduled. Add one and it will keep nudging you until you answer.', style: text.bodyLarge),
             for (final r in controller.upcoming) ...[
