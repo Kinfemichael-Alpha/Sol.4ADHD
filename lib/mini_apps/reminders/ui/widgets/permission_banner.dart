@@ -18,7 +18,7 @@ class PermissionBanner extends StatelessWidget {
         children: [
           Text('Allow notifications', style: text.titleMedium),
           const SizedBox(height: Spacing.xs),
-          Text('Reminders can only reach you if notifications are on.', style: text.bodyMedium),
+          Text('Reminders need notifications and exact timing to arrive on time.', style: text.bodyMedium),
           TextButton(onPressed: onAllow, child: const Text('Allow')),
         ],
       ),
