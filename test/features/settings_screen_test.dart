@@ -2,6 +2,8 @@ import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:solnest/core/backup/backup_manifest.dart';
+import 'package:solnest/core/backup/backup_service.dart';
 import 'package:solnest/core/settings/app_settings.dart';
 import 'package:solnest/core/storage/memory_store.dart';
 import 'package:solnest/features/settings/settings_screen.dart';
@@ -21,6 +23,7 @@ void main() {
       MaterialApp(
         home: SettingsScreen(
           settings: settings,
+          backup: BackupService(store, const BackupManifest([])),
           installedCount: 2,
           onOpenLibrary: () {},
           onRestartOnboarding: () {},

@@ -1,21 +1,25 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/backup/backup_service.dart';
 import '../../core/settings/app_settings.dart';
 import '../../core/theme/spacing.dart';
 import '../../core/widgets/surface_card.dart';
 import 'settings_about_section.dart';
+import 'settings_backup_section.dart';
 import 'settings_theme_section.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
     super.key,
     required this.settings,
+    required this.backup,
     required this.installedCount,
     required this.onOpenLibrary,
     required this.onRestartOnboarding,
   });
 
   final AppSettings settings;
+  final BackupService backup;
   final int installedCount;
   final VoidCallback onOpenLibrary;
   final VoidCallback onRestartOnboarding;
@@ -36,6 +40,8 @@ class SettingsScreen extends StatelessWidget {
           padding: const EdgeInsets.all(Spacing.screen),
           children: [
             SettingsThemeSection(settings: settings),
+            const SizedBox(height: Spacing.xl),
+            SettingsBackupSection(service: backup),
             const SizedBox(height: Spacing.xl),
             Text('Your tools', style: text.titleMedium),
             const SizedBox(height: Spacing.sm),
