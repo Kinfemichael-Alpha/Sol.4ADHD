@@ -26,6 +26,8 @@ class FirstStepController extends ChangeNotifier {
   }
 
   Future<void> load() async {
+    final pending = await _repository.takePendingTask();
+    if (pending != null) await setTask(pending);
     final snapshot = await _repository.load();
     _task = snapshot.task;
     _steps = snapshot.steps;
