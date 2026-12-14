@@ -9,6 +9,7 @@ import 'package:solnest/mini_apps/reminders/logic/reminders_controller.dart';
 import '../../support/fake_scheduler.dart';
 
 void main() {
+  nudgeTextTests();
   final now = DateTime(2026, 12, 11, 10, 0);
   final due = now.add(const Duration(hours: 1));
 
@@ -48,5 +49,15 @@ void main() {
 
     expect(controller.tone, ReminderTone.firm);
     expect(scheduler.scheduled[id]!.first.title, 'Decide now');
+  });
+}
+
+void nudgeTextTests() {
+  test('follow-up nudges show the due time', () {
+    final due = DateTime(2026, 12, 14, 9, 5);
+    final r = Reminder(id: 4, text: 'Pills', due: due);
+    final pings = buildPings(r, due.subtract(const Duration(minutes: 1)));
+    expect(pings[1].body, 'Pills (due at 09:05)');
+    expect(pings[2].body, contains('due at 09:05'));
   });
 }

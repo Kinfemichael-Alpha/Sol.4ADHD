@@ -10,7 +10,12 @@ List<Ping> buildPings(
   ReminderTone tone = ReminderTone.gentle,
 }) {
   final titles = tone.titles;
-  final bodies = [reminder.text, reminder.text, '${reminder.text}. ${tone.tail}'];
+  final dueAt = _clock(reminder.due);
+  final bodies = [
+    reminder.text,
+    '${reminder.text} (due at $dueAt)',
+    '${reminder.text} (due at $dueAt). ${tone.tail}',
+  ];
   return [
     for (var level = 0; level < nudgeGaps.length; level++)
       if (reminder.due.add(nudgeGaps[level]).isAfter(now))
@@ -22,3 +27,5 @@ List<Ping> buildPings(
         ),
   ];
 }
+
+String _clock(DateTime d) => '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
