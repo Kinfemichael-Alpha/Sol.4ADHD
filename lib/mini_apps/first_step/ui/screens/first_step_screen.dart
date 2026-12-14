@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/mini_app/app_scope.dart';
 import '../../../../core/mini_app/mini_app_handoff.dart';
 import '../../../../core/theme/spacing.dart';
+import '../../../../core/widgets/resume_reload.dart';
 import '../../../../core/widgets/sun_button.dart';
 import '../../data/first_step_repository.dart';
 import '../../logic/first_step_controller.dart';
@@ -18,16 +19,17 @@ class FirstStepScreen extends StatefulWidget {
   State<FirstStepScreen> createState() => _FirstStepScreenState();
 }
 
-class _FirstStepScreenState extends State<FirstStepScreen> {
+class _FirstStepScreenState extends State<FirstStepScreen> with WidgetsBindingObserver, ResumeReload<FirstStepScreen> {
   FirstStepController? _controller;
 
+  @override
+  void onResume() => _controller?.load();
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_controller != null) return;
     final scope = AppScope.of(context);
-    final controller = FirstStepController(FirstStepRepository(scope.store));
-    _controller = controller;
+    final controller = _controller = FirstStepController(FirstStepRepository(scope.store));
     controller.load().then((_) {
       final handoff = scope.inbox.take('first_step');
       if (handoff != null) controller.setTask(handoff.payload);
@@ -36,8 +38,7 @@ class _FirstStepScreenState extends State<FirstStepScreen> {
 
   @override
   void dispose() {
-    _controller?.dispose();
-    super.dispose();
+    _controller?.dispose(); super.dispose();
   }
 
   Future<void> _shrink() async {

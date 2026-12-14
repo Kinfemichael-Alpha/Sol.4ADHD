@@ -30,11 +30,17 @@ List<EveningReviewItem> eveningReview(
   ];
 }
 
+/// Status for a habit day with no finished entry.
+///
+/// A skipped day is neutral. It is not a failure and gets no penalty.
+const skippedStatus = 'skipped';
+
 String _normalize(String? status) {
   if (status == 'done' || status == 'tiny' || status == 'freeze') {
     return status!;
   }
-  return 'missed';
+  // Older logs may contain 'missed'; show those as skipped too.
+  return skippedStatus;
 }
 
 bool _sameDay(DateTime a, DateTime b) =>

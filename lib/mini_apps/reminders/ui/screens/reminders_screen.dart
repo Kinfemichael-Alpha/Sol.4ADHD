@@ -8,8 +8,11 @@ import '../../data/reminder.dart';
 import '../../data/reminder_repository.dart';
 import '../../logic/reminders_controller.dart';
 import '../widgets/add_reminder_sheet.dart';
+import '../widgets/edit_reminder_sheet.dart';
+import '../widgets/battery_help_link.dart';
 import '../widgets/permission_banner.dart';
 import '../widgets/reminder_tile.dart';
+import '../widgets/tone_picker.dart';
 
 class RemindersScreen extends StatefulWidget {
   const RemindersScreen({super.key});
@@ -62,17 +65,15 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
     if (result != null) await _controller!.add(result.text, result.due);
   }
 
-  Future<void> _act(Reminder r, String action) async {
-    final before = await _controller!.act(r.id, action);
-    if (before != null && mounted) {
-      showUndoSnack(context, 'Updated', () => _controller!.restore(before));
-    }
+  Future<void> _edit(Reminder r) async {
+    final result = await showEditReminderSheet(context, r);
+    if (result != null) await _controller!.edit(r.id, text: result.text, due: result.due);
   }
 
-  Future<void> _delete(Reminder r) async {
-    final removed = await _controller!.remove(r.id);
-    if (removed != null && mounted) {
-      showUndoSnack(context, 'Reminder deleted', () => _controller!.restore(removed));
+  Future<void> _undoable(Future<Reminder?> Function() change, String message) async {
+    final before = await change();
+    if (before != null && mounted) {
+      showUndoSnack(context, message, () => _controller!.restore(before));
     }
   }
 
@@ -97,13 +98,16 @@ class _RemindersScreenState extends State<RemindersScreen> with WidgetsBindingOb
           padding: const EdgeInsets.fromLTRB(Spacing.screen, Spacing.sm, Spacing.screen, 96),
           children: [
             if (!controller.permitted) PermissionBanner(onAllow: controller.requestPermissions),
+            const BatteryHelpLink(),
+            ReminderTonePicker(tone: controller.tone, onChanged: controller.setTone),
             if (controller.upcoming.isEmpty && controller.permitted)
               Text('Nothing scheduled. Add one and it will keep nudging you until you answer.', style: text.bodyLarge),
             for (final r in controller.upcoming) ...[
               ReminderTile(
                 reminder: r,
-                onAction: (a) => _act(r, a),
-                onDelete: () => _delete(r),
+                onAction: (a) => _undoable(() => _controller!.act(r.id, a), 'Updated'),
+                onEdit: () => _edit(r),
+                onDelete: () => _undoable(() => _controller!.remove(r.id), 'Reminder deleted'),
               ),
               const SizedBox(height: 10),
             ],

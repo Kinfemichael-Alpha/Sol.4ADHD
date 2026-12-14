@@ -16,6 +16,8 @@ class HabitTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final days = controller.weekView(habit.id);
+    final streak = controller.streak(habit.id);
+    final best = controller.bestStreak(habit.id);
     return SurfaceCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -24,7 +26,8 @@ class HabitTile extends StatelessWidget {
           if (habit.tiny.isNotEmpty)
             Text('Tiny: ${habit.tiny}', style: text.bodyMedium),
           const SizedBox(height: Spacing.sm),
-          Text('Streak: ${controller.streak(habit.id)}', style: text.bodyMedium),
+          Text('Streak: $streak', style: text.bodyMedium),
+          Text('Best streak: $best', style: text.bodyMedium),
           const SizedBox(height: Spacing.sm),
           Row(
             children: [
@@ -58,6 +61,11 @@ class HabitTile extends StatelessWidget {
                     : null,
                 child: const Text('Freeze'),
               ),
+              if (streak == 0 && best > 0)
+                TextButton(
+                  onPressed: () => controller.markDone(habit.id),
+                  child: const Text('Start again today'),
+                ),
             ],
           ),
         ],

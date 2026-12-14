@@ -38,6 +38,22 @@ void main() {
     expect(controller.streak(id), 1);
   });
 
+  test('best streak stays after the current streak breaks', () async {
+    final store = MemoryStore();
+    final controller =
+        HabitsController(HabitRepository(store), clock: () => now);
+    await controller.add('Habit');
+    final id = controller.habits.single.id;
+    await controller.markDone(id, date: now.subtract(const Duration(days: 5)));
+    await controller.markDone(id, date: now.subtract(const Duration(days: 4)));
+    await controller.markDone(id, date: now.subtract(const Duration(days: 3)));
+    expect(controller.streak(id), 0);
+    expect(controller.bestStreak(id), 3);
+    await controller.markDone(id, date: now);
+    expect(controller.streak(id), 1);
+    expect(controller.bestStreak(id), 3);
+  });
+
   test('markDone twice on same day keeps one entry', () async {
     final store = MemoryStore();
     final controller = HabitsController(HabitRepository(store), clock: () => now);

@@ -77,15 +77,15 @@
 **Reminders**
 - [ ] 4.1.1 ተመሳሳይ ማሳሰቢያ እንዳይደገም፤ ጽሑፍ ይለዋወጣል (R)
 - [ ] 4.1.2 የመጨረሻው ማሳሰቢያ ongoing ይሁን ወይም ዳግም ይታይ (R)
-- [ ] 4.1.3 ዝርዝሩ ላይ Delete አዝራር ይጨመር (`remove()` ቀድሞ አለ) (R)
-- [ ] 4.1.4 ማስታወሻ ማርትዕ (ጽሑፍና ሰዓት) (R)
-- [ ] 4.1.5 ID ግጭት ይወገድ፤ በሰከንድ ፈንታ ቆጣሪ (R)
-- [ ] 4.1.6 Exact alarm ከተከለከለ inexact ላይ ወድቆ ተጠቃሚ ይነገረው (R)
-- [ ] 4.1.7 ባትሪ ማሻሻያ መመሪያ ገጽ (ለ Xiaomi፣ Samsung ወዘተ) (R)
+- [x] 4.1.3 ዝርዝሩ ላይ Delete አዝራር ይጨመር (`remove()` ቀድሞ አለ) (R)
+- [x] 4.1.4 ማስታወሻ ማርትዕ (ጽሑፍና ሰዓት) (R)
+- [x] 4.1.5 ID ግጭት ይወገድ፤ በሰከንድ ፈንታ ቆጣሪ (R)
+- [x] 4.1.6 Exact alarm ከተከለከለ inexact ላይ ወድቆ ተጠቃሚ ይነገረው (R)
+- [x] 4.1.7 ባትሪ ማሻሻያ መመሪያ ገጽ (ለ Xiaomi፣ Samsung ወዘተ) (R)
 
 **Habits**
-- [ ] 4.1.8 Streak ሲቋረጥ ማፈር የለም፤ "ምርጥ streak" ይታያል፣ "ዛሬ እንደገና ጀምር" (A)
-- [ ] 4.1.9 "Missed" ቀይ ምልክት ወደ ገለልተኛ "skipped" ይቀየር (A)
+- [x] 4.1.8 Streak ሲቋረጥ ማፈር የለም፤ "ምርጥ streak" ይታያል፣ "ዛሬ እንደገና ጀምር" (A)
+- [x] 4.1.9 "Missed" ቀይ ምልክት ወደ ገለልተኛ "skipped" ይቀየር (A)
 - [ ] 4.1.10 ልምድ ማርትዕ እና መሰረዝ UI (ካልተሠራ) (A)
 
 **Move**
@@ -93,21 +93,21 @@
 - [ ] 4.1.12 H4 ካሜራ፦ ML Kit ጥቅል ይጨመር፤ ያለ ያ ቆጠራ አይሠራም (B፤ pubspec በR)
 
 **በሁሉም ማያ ገጽ**
-- [ ] 4.1.13 Resume ላይ ማደስ በ Brain Dump፣ First Step፣ Visual Timer እና Wins (R፤ Wins ለ R፣ ሌሎቹ በ A/B ለየራሳቸው)
+- [x] 4.1.13 Resume ላይ ማደስ በ Brain Dump፣ First Step፣ Visual Timer እና Wins (R፤ Wins ለ R፣ ሌሎቹ በ A/B ለየራሳቸው)
 - [ ] 4.1.14 Visual Timer መጨረሻ ላይ ድምፅና ንዝረት (B-ለ Move፤ Visual Timer በR)
-- [ ] 4.1.15 Accessibility፦ TalkBack መለያዎች፣ large font፣ reduce motion፣ contrast (R)
-- [ ] 4.1.16 Welcome ላይ Skip አማራጭ (R)
-- [ ] 4.1.17 የ120 መስመር ገደብ ለ `test/` ላይም ይፈተሽ (R፤ `tool/check_architecture.dart`)
+- [x] 4.1.15 Accessibility፦ TalkBack መለያዎች፣ large font፣ reduce motion፣ contrast (R)
+- [x] 4.1.16 Welcome ላይ Skip አማራጭ (R)
+- [x] 4.1.17 የ120 መስመር ገደብ ለ `test/` ላይም ይፈተሽ (R፤ `tool/check_architecture.dart`)
 - [ ] 4.1.18 Release APK በ release ቁልፍ መፈረም (ቀጣይ፣ keystore ያንተ ነው) (R)
-- [ ] 4.1.19 `allowBackup` እና ዳታ ወደ አዲስ ስልክ መመለስ ይፈተሽ (R)
+- [x] 4.1.19 `allowBackup` እና ዳታ ወደ አዲስ ስልክ መመለስ ይፈተሽ (R)
 
 ### 4.2 መሠረት ሆኖ መፈጠር ያለበት
 
-- [ ] 4.2.1 **Settings ገጽ**፦ ማሳወቂያ ማብራት/ማጥፋት፣ ድምጽ/ንዝረት፣ ጨለማ ሁነታ፣ የግላዊነት መግለጫ (R)
-- [ ] 4.2.2 **Quiet hours**፦ ለምሳሌ 22:00–07:00 ማሳወቂያ የለም (R)
+- [x] 4.2.1 **Settings ገጽ**፦ ማሳወቂያ ማብራት/ማጥፋት፣ ድምጽ/ንዝረት፣ ጨለማ ሁነታ፣ የግላዊነት መግለጫ (R)
+- [x] 4.2.2 **Quiet hours**፦ ለምሳሌ 22:00–07:00 ማሳወቂያ የለም (R)
 - [ ] 4.2.3 **Undo**፦ Done፣ Delete እና Remove ላይ ለ5 ሰከንድ "ቀልብስ" (R፤ ለ Habits A)
 - [x] 4.2.4 **Export / Import (JSON)**፦ ያለ አገልጋይ፣ ሁሉም ዳታ (R)
-- [ ] 4.2.5 **Core notification service**፦ scheduler ከ `mini_apps/reminders` ወደ `lib/core/` (R)። ይህ Habits (A) ማሳወቂያ እንዲልክ ያስችላል፤ mini apps አይተዋወቁም።
+- [x] 4.2.5 **Core notification service**፦ scheduler ከ `mini_apps/reminders` ወደ `lib/core/` (R)። ይህ Habits (A) ማሳወቂያ እንዲልክ ያስችላል፤ mini apps አይተዋወቁም።
 - [ ] 4.2.6 **End-to-end ሙከራ** ለዋና ፍሰት (ዌልካም → ዋና → ማስታወሻ → Done) (R)
 - [ ] 4.2.7 **ጽሑፎችን ወደ ARB ፋይሎች** ማውጣት ለወደፊት ትርጉም (R፤ ዝቅተኛ ቅድሚያ)
 

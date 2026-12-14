@@ -4,6 +4,7 @@ import '../data/habit.dart';
 import '../data/habit_log_entry.dart';
 import '../data/habit_repository.dart';
 import 'habit_log_rules.dart';
+import 'streak_stats.dart';
 
 class HabitsController extends ChangeNotifier {
   HabitsController(this._repository, {DateTime Function()? clock})
@@ -101,6 +102,8 @@ class HabitsController extends ChangeNotifier {
     }
     return count;
   }
+
+  int bestStreak(int habitId) => bestStreakFrom(activeDaysFor(_log, habitId));
 
   List<DateTime> weekDays({DateTime? today}) {
     final end = dayOf(today ?? _clock());

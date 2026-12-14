@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
@@ -52,18 +53,31 @@ class AppNotifier {
     final soundOff = await _flag(AppSettings.soundOffKey);
     final vibrationOff = await _flag(AppSettings.vibrationOffKey);
     await _init();
-    await _plugin.zonedSchedule(
-      request.id,
-      request.title,
-      request.body,
-      tz.TZDateTime.from(at, tz.local),
-      NotificationDetails(
-        android: _details(request, sound: !soundOff, vibration: !vibrationOff),
-      ),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      payload: request.payload,
-    );
+    try {
+      await _send(request, at, AndroidScheduleMode.exactAllowWhileIdle, soundOff, vibrationOff);
+    } on PlatformException {
+      await _send(request, at, AndroidScheduleMode.inexactAllowWhileIdle, soundOff, vibrationOff);
+    }
   }
+
+  Future<void> _send(
+    NotificationRequest request,
+    DateTime at,
+    AndroidScheduleMode mode,
+    bool soundOff,
+    bool vibrationOff,
+  ) =>
+      _plugin.zonedSchedule(
+        request.id,
+        request.title,
+        request.body,
+        tz.TZDateTime.from(at, tz.local),
+        NotificationDetails(
+          android: _details(request, sound: !soundOff, vibration: !vibrationOff),
+        ),
+        androidScheduleMode: mode,
+        payload: request.payload,
+      );
 
   AndroidNotificationDetails _details(
     NotificationRequest r, {
@@ -91,7 +105,9 @@ class AppNotifier {
 
   Future<bool> permissionsGranted() async {
     await _init();
-    return await _android?.areNotificationsEnabled() ?? true;
+    final notifications = await _android?.areNotificationsEnabled() ?? true;
+    final exact = await _android?.canScheduleExactNotifications() ?? true;
+    return notifications && exact;
   }
 
   Future<bool> requestPermissions() async {
