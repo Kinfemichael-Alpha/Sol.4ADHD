@@ -1,0 +1,33 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:solnest/app/weekly_review/weekly_summary.dart';
+import 'package:solnest/mini_apps/habits/data/habit_log_entry.dart';
+import 'package:solnest/mini_apps/wins/data/win.dart';
+
+void main() {
+  final today = DateTime(2026, 12, 14, 15);
+
+  test('counts wins and check-ins in the last 7 days only', () {
+    final s = summarizeWeek(
+      wins: [
+        Win(id: 1, text: 'a', day: DateTime(2026, 12, 14)),
+        Win(id: 2, text: 'b', day: DateTime(2026, 12, 8)),
+        Win(id: 3, text: 'c', day: DateTime(2026, 12, 7)),
+      ],
+      habitLog: [
+        HabitLogEntry(habitId: 1, date: DateTime(2026, 12, 13), status: 'done'),
+        HabitLogEntry(habitId: 1, date: DateTime(2026, 12, 12), status: 'tiny'),
+        HabitLogEntry(habitId: 1, date: DateTime(2026, 12, 11), status: 'freeze'),
+        HabitLogEntry(habitId: 2, date: DateTime(2026, 12, 1), status: 'done'),
+      ],
+      today: today,
+    );
+    expect(s.wins, 2);
+    expect(s.checkIns, 2);
+  });
+
+  test('empty data gives zeros', () {
+    final s = summarizeWeek(wins: const [], habitLog: const [], today: today);
+    expect(s.wins, 0);
+    expect(s.checkIns, 0);
+  });
+}
