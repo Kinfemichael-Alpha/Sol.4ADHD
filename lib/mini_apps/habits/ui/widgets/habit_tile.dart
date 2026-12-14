@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/spacing.dart';
 import '../../../../core/widgets/surface_card.dart';
+import '../../../../core/widgets/undo_snack.dart';
 import '../../data/habit.dart';
 import '../../logic/habits_controller.dart';
 
@@ -47,7 +48,7 @@ class HabitTile extends StatelessWidget {
             spacing: Spacing.sm,
             children: [
               FilledButton(
-                onPressed: () => controller.markDone(habit.id),
+                onPressed: () => _markDone(context),
                 child: const Text('Done'),
               ),
               OutlinedButton(
@@ -70,5 +71,13 @@ class HabitTile extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _markDone(BuildContext context) async {
+    final undo = await controller.markDone(habit.id);
+    if (undo == null || !context.mounted) return;
+    showUndoSnack(context, '${habit.name} marked done.', () {
+      controller.restore(undo);
+    });
   }
 }

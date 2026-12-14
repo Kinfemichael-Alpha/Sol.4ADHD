@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../data/habit.dart';
 import '../data/habit_log_entry.dart';
 import '../data/habit_repository.dart';
+import 'habit_log_rules.dart';
 import 'streak_stats.dart';
 
 class HabitsController extends ChangeNotifier {
@@ -35,40 +36,63 @@ class HabitsController extends ChangeNotifier {
 
   int _newId() => (_clock().millisecondsSinceEpoch ~/ 1000) % 200000000;
 
-  Future<void> markDone(int habitId, {DateTime? date}) async =>
-      _record(habitId, _date(date ?? _clock()), 'done');
+  /// Marks the habit done for the day.
+  ///
+  /// Returns the undo token, or null when the day was already done.
+  Future<DoneUndo?> markDone(int habitId, {DateTime? date}) async {
+    final day = dayOf(date ?? _clock());
+    final previous = entryFor(_log, habitId, day);
+    if (previous?.status == 'done') return null;
+    await _record(habitId, day, 'done');
+    return DoneUndo(habitId: habitId, day: day, previous: previous);
+  }
+
   Future<void> markTiny(int habitId, {DateTime? date}) async =>
-      _record(habitId, _date(date ?? _clock()), 'tiny');
+      _record(habitId, dayOf(date ?? _clock()), 'tiny');
+
+  /// Puts the state from before [markDone] back and saves it.
+  Future<void> restore(DoneUndo undo) async {
+    _log = replaceDay(_log, undo.habitId, undo.day, undo.previous);
+    await _repository.saveLog(_log);
+    notifyListeners();
+  }
 
   Future<void> _record(int habitId, DateTime day, String status) async {
-    _log = [
-      for (final e in _log)
-        if (!(e.habitId == habitId && _sameDay(e.date, day))) e,
+    _log = replaceDay(
+      _log,
+      habitId,
+      day,
       HabitLogEntry(habitId: habitId, date: day, status: status),
-    ];
+    );
     await _repository.saveLog(_log);
     notifyListeners();
   }
 
   Future<bool> useFreeze(int habitId, {DateTime? date}) async {
-    final day = _date(date ?? _clock());
-    if (_freezeUsedThisWeek(habitId, day) || _isActive(habitId, day)) {
+    final day = dayOf(date ?? _clock());
+    if (freezeUsedInWeekOf(_log, habitId, day) || isActive(habitId, day)) {
       return false;
     }
-    _log = [..._log, HabitLogEntry(habitId: habitId, date: day, status: 'freeze')];
+    _log = [
+      ..._log,
+      HabitLogEntry(habitId: habitId, date: day, status: 'freeze'),
+    ];
     await _repository.saveLog(_log);
     notifyListeners();
     return true;
   }
 
   bool canFreeze(int habitId, {DateTime? date}) {
-    final day = _date(date ?? _clock());
-    return !_freezeUsedThisWeek(habitId, day) && !_isActive(habitId, day);
+    final day = dayOf(date ?? _clock());
+    return !freezeUsedInWeekOf(_log, habitId, day) && !isActive(habitId, day);
   }
 
+  bool isActive(int habitId, DateTime day) =>
+      activeDaysFor(_log, habitId).contains(dayOf(day));
+
   int streak(int habitId, {DateTime? today}) {
-    final end = _date(today ?? _clock());
-    final active = _activeDays(habitId);
+    final end = dayOf(today ?? _clock());
+    final active = activeDaysFor(_log, habitId);
     DateTime cursor =
         active.contains(end) ? end : end.subtract(const Duration(days: 1));
     var count = 0;
@@ -79,42 +103,15 @@ class HabitsController extends ChangeNotifier {
     return count;
   }
 
-  int bestStreak(int habitId) => bestStreakFrom(_activeDays(habitId));
+  int bestStreak(int habitId) => bestStreakFrom(activeDaysFor(_log, habitId));
 
   List<DateTime> weekDays({DateTime? today}) {
-    final end = _date(today ?? _clock());
+    final end = dayOf(today ?? _clock());
     return [for (var i = 6; i >= 0; i--) end.subtract(Duration(days: i))];
   }
 
   List<bool> weekView(int habitId, {DateTime? today}) {
-    final active = _activeDays(habitId);
+    final active = activeDaysFor(_log, habitId);
     return weekDays(today: today).map((d) => active.contains(d)).toList();
   }
-
-  Set<DateTime> _activeDays(int habitId) => {
-        for (final e in _log)
-          if (e.habitId == habitId &&
-              (e.status == 'done' ||
-                  e.status == 'tiny' ||
-                  e.status == 'freeze'))
-            _date(e.date),
-      };
-
-  bool _isActive(int habitId, DateTime day) =>
-      _activeDays(habitId).contains(day);
-
-  bool _freezeUsedThisWeek(int habitId, DateTime day) {
-    final weekStart = day.subtract(Duration(days: day.weekday - 1));
-    final weekEnd = weekStart.add(const Duration(days: 7));
-    return _log.any((e) =>
-        e.habitId == habitId &&
-        e.status == 'freeze' &&
-        !e.date.isBefore(weekStart) &&
-        e.date.isBefore(weekEnd));
-  }
-
-  bool _sameDay(DateTime a, DateTime b) =>
-      a.year == b.year && a.month == b.month && a.day == b.day;
-
-  DateTime _date(DateTime d) => DateTime(d.year, d.month, d.day);
 }
