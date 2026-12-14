@@ -10,6 +10,7 @@ import '../features/home/home_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/settings/settings_screen.dart';
 import 'routes.dart';
+import 'weekly_review/weekly_review_screen.dart';
 
 class SolnestApp extends StatelessWidget {
   SolnestApp({super.key, required this.controller, required this.settings});
@@ -47,6 +48,9 @@ class SolnestApp extends StatelessWidget {
               controller: controller,
               onOpenLibrary: () => openLibrary(context, controller),
               onOpenMiniApp: (app) => openMiniApp(context, app),
+              onOpenReview: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => WeeklyReviewScreen(store: controller.store)),
+              ),
               onOpenSettings: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(builder: (_) => SettingsScreen(settings: settings, store: controller.store)),
               ),
