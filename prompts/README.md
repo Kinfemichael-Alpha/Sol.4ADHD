@@ -29,6 +29,7 @@ Each task file is self-contained. Read `000-master.md` first, then your task fil
 - `022` — Move: camera counter prepared behind PoseSource, no packages (Agent B, 4.1.12 prep).
 - `023` — Move: spoken time labels (Agent B, 4.3.9 Move part).
 - `024` — Move: body doubling timeline, no audio yet (Agent B, 4.3.8).
+- `027` — Move: store the date with each session, needed by Weekly review (Agent B, after `024`).
 
 - `026` — Wins: accessibility pass (Agent C, ROADMAP 4.1.15 Wins part). Agent C may start now; it does not depend on A or B.
 - `025` — Habits undo PR #27: merge main and resolve the import conflict (Agent A, first priority).
