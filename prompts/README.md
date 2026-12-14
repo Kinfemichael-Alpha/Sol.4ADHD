@@ -47,3 +47,9 @@ Agent B: do `017` to `024` in order, one PR each, the same way. Agent B must nev
 | Claude (reviewer) | review, ROADMAP, registration, docs, merge | everything else |
 
 Shared files (`installed_mini_apps.dart`, `mini_app_category.dart`, `ROADMAP.md`, `README.md`, `ARCHITECTURE.md`, `pubspec.yaml`, `lib/core/**`, `lib/app/**`) are changed by Claude only.
+
+
+## Queues
+
+- Agent A: `prompts/QUEUE-A.md`
+- Agent B: `prompts/QUEUE-B.md`
