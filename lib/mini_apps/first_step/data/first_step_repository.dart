@@ -1,4 +1,5 @@
 import '../../../core/storage/key_value_store.dart';
+import '../../../core/storage/store_keys.dart';
 
 class FirstStepSnapshot {
   const FirstStepSnapshot({
@@ -30,6 +31,13 @@ class FirstStepRepository {
         index: int.tryParse(await _store.readString(indexKey) ?? '') ?? 0,
         started: await _store.readBool(startedKey),
       );
+
+  Future<String?> takePendingTask() async {
+    final text = await _store.readString(firstStepPendingKey) ?? '';
+    if (text.isEmpty) return null;
+    await _store.writeString(firstStepPendingKey, '');
+    return text;
+  }
 
   Future<void> save(FirstStepSnapshot snapshot) async {
     await _store.writeString(taskKey, snapshot.task);
