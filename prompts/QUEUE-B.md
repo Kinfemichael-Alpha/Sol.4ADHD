@@ -11,7 +11,6 @@ Read `prompts/000-master.md` first. Then do these in order. One PR open at a tim
 7. `023` — spoken time labels.
 8. `024` — body doubling timeline, no audio.
 9. `027` — store the date with each session (needed by Weekly review). PR #42 is open; fix its review notes if any, then do step 10.
-10. `028` — Move: Weekly review data. Only after `027` is merged: nothing else in this step.
 
 Rules for every step:
 - `git fetch origin main` and branch from `origin/main` before starting a step.
