@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/mini_app/app_scope.dart';
-import '../../../../core/theme/spacing.dart';
+import '../../data/energy_repository.dart';
 import '../../data/habit_repository.dart';
+import '../../logic/energy_controller.dart';
 import '../../logic/habits_controller.dart';
 import '../widgets/add_habit_sheet.dart';
-import '../widgets/habit_tile.dart';
+import '../widgets/habits_list.dart';
 import 'checkin_screen.dart';
 
 class HabitsScreen extends StatefulWidget {
@@ -15,8 +16,10 @@ class HabitsScreen extends StatefulWidget {
   State<HabitsScreen> createState() => _HabitsScreenState();
 }
 
-class _HabitsScreenState extends State<HabitsScreen> with WidgetsBindingObserver {
+class _HabitsScreenState extends State<HabitsScreen>
+    with WidgetsBindingObserver {
   HabitsController? _controller;
+  LowEnergyController? _energy;
 
   @override
   void initState() {
@@ -30,12 +33,14 @@ class _HabitsScreenState extends State<HabitsScreen> with WidgetsBindingObserver
     if (_controller != null) return;
     final scope = AppScope.of(context);
     _controller = HabitsController(HabitRepository(scope.store))..load();
+    _energy = LowEnergyController(EnergyRepository(scope.store))..load();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       _controller?.load();
+      _energy?.load();
     }
   }
 
@@ -43,6 +48,7 @@ class _HabitsScreenState extends State<HabitsScreen> with WidgetsBindingObserver
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _controller?.dispose();
+    _energy?.dispose();
     super.dispose();
   }
 
@@ -55,7 +61,6 @@ class _HabitsScreenState extends State<HabitsScreen> with WidgetsBindingObserver
 
   @override
   Widget build(BuildContext context) {
-    final controller = _controller!;
     final text = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(
@@ -76,23 +81,7 @@ class _HabitsScreenState extends State<HabitsScreen> with WidgetsBindingObserver
         icon: const Icon(Icons.add),
         label: const Text('New habit'),
       ),
-      body: ListenableBuilder(
-        listenable: controller,
-        builder: (context, _) => ListView(
-          padding: const EdgeInsets.all(Spacing.screen),
-          children: [
-            Text('Build one small habit at a time.', style: text.bodyLarge),
-            const SizedBox(height: Spacing.lg),
-            if (controller.habits.isEmpty)
-              Text('No habits yet. Add one and check it off today.',
-                  style: text.bodyLarge),
-            for (final h in controller.habits) ...[
-              HabitTile(controller: controller, habit: h),
-              const SizedBox(height: Spacing.md),
-            ],
-          ],
-        ),
-      ),
+      body: HabitsList(controller: _controller!, energy: _energy!),
     );
   }
 }
