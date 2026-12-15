@@ -5,6 +5,7 @@ import '../../../../core/widgets/surface_card.dart';
 import '../../../../core/widgets/undo_snack.dart';
 import '../../data/habit.dart';
 import '../../logic/habits_controller.dart';
+import 'habit_editor.dart';
 
 class HabitTile extends StatelessWidget {
   const HabitTile({super.key, required this.controller, required this.habit});
@@ -19,11 +20,22 @@ class HabitTile extends StatelessWidget {
     final days = controller.weekView(habit.id);
     final streak = controller.streak(habit.id);
     final best = controller.bestStreak(habit.id);
-    return SurfaceCard(
+    return GestureDetector(
+      onLongPress: () => openHabitEditor(context, controller, habit),
+      child: SurfaceCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(habit.name, style: text.titleMedium),
+          Row(
+            children: [
+              Expanded(child: Text(habit.name, style: text.titleMedium)),
+              IconButton(
+                tooltip: 'Edit habit',
+                onPressed: () => openHabitEditor(context, controller, habit),
+                icon: const Icon(Icons.edit_outlined),
+              ),
+            ],
+          ),
           if (habit.tiny.isNotEmpty)
             Text('Tiny: ${habit.tiny}', style: text.bodyMedium),
           const SizedBox(height: Spacing.sm),
@@ -77,6 +89,7 @@ class HabitTile extends StatelessWidget {
             ],
           ),
         ],
+      ),
       ),
     );
   }

@@ -18,6 +18,13 @@ class Habit {
   Habit withBest(int value) =>
       Habit(id: id, name: name, tiny: tiny, best: value);
 
+  Habit copyWith({String? name, String? tiny, int? best}) => Habit(
+        id: id,
+        name: name ?? this.name,
+        tiny: tiny ?? this.tiny,
+        best: best ?? this.best,
+      );
+
   String encode() => jsonEncode({
         'id': id,
         'name': name,

@@ -4,8 +4,11 @@ import '../data/habit.dart';
 import '../data/habit_log_entry.dart';
 import '../data/habit_repository.dart';
 import 'best_streak.dart';
+import 'habit_edit.dart';
 import 'habit_log_rules.dart';
 import 'streak_stats.dart';
+
+part 'habits_controller_edit.dart';
 
 class HabitsController extends ChangeNotifier {
   HabitsController(this._repository, {DateTime Function()? clock})
@@ -38,8 +41,6 @@ class HabitsController extends ChangeNotifier {
 
   int _newId() => (_clock().millisecondsSinceEpoch ~/ 1000) % 200000000;
 
-  /// Marks the habit done for the day.
-  ///
   /// Returns the undo token, or null when the day was already done.
   Future<DoneUndo?> markDone(int habitId, {DateTime? date}) async {
     final day = dayOf(date ?? _clock());
@@ -61,12 +62,8 @@ class HabitsController extends ChangeNotifier {
   }
 
   Future<void> _record(int habitId, DateTime day, String status) async {
-    _log = replaceDay(
-      _log,
-      habitId,
-      day,
-      HabitLogEntry(habitId: habitId, date: day, status: status),
-    );
+    _log = replaceDay(_log, habitId, day,
+        HabitLogEntry(habitId: habitId, date: day, status: status));
     await _repository.saveLog(_log);
     await _saveBest(withExactBest(_habits, _log, habitId));
     notifyListeners();
@@ -75,32 +72,42 @@ class HabitsController extends ChangeNotifier {
   Future<bool> useFreeze(int habitId, {DateTime? date}) async {
     final day = dayOf(date ?? _clock());
     if (!canFreeze(habitId, date: day)) return false;
-    _log = [
-      ..._log,
-      HabitLogEntry(habitId: habitId, date: day, status: 'freeze'),
-    ];
+    _log = [..._log, HabitLogEntry(habitId: habitId, date: day, status: 'freeze')];
     await _repository.saveLog(_log);
     await _saveBest(withExactBest(_habits, _log, habitId));
     notifyListeners();
     return true;
   }
 
-  bool canFreeze(int habitId, {DateTime? date}) =>
-      canFreezeOn(_log, habitId, dayOf(date ?? _clock()));
+  Future<bool> rename(int habitId, String name, {String? tiny}) async {
+    final clean = cleanHabitName(name);
+    if (clean == null) return false;
+    _habits = renameIn(_habits, habitId, clean, tiny: tiny);
+    await _repository.saveItems(_habits);
+    notifyListeners();
+    return true;
+  }
 
-  bool isActive(int habitId, DateTime day) =>
-      activeDaysFor(_log, habitId).contains(dayOf(day));
+  Future<HabitDeleteUndo?> delete(int habitId) async {
+    final r = deleteHabit(_habits, _log, habitId);
+    if (r == null) return null;
+    _habits = r.habits;
+    _log = r.log;
+    await _repository.saveItems(_habits);
+    await _repository.saveLog(_log);
+    notifyListeners();
+    return r.undo;
+  }
 
-  int streak(int habitId, {DateTime? today}) =>
-      streakEndingOn(activeDaysFor(_log, habitId), dayOf(today ?? _clock()));
-
-  int bestStreak(int habitId) => storedBest(_habits, habitId);
-
-  List<DateTime> weekDays({DateTime? today}) =>
-      lastWeekDays(dayOf(today ?? _clock()));
-
-  List<bool> weekView(int habitId, {DateTime? today}) =>
-      weekViewFor(_log, habitId, weekDays(today: today));
+  Future<void> restoreDeleted(HabitDeleteUndo undo) async {
+    final r = restoreHabit(_habits, _log, undo);
+    if (identical(r.habits, _habits)) return;
+    _habits = r.habits;
+    _log = r.log;
+    await _repository.saveItems(_habits);
+    await _repository.saveLog(_log);
+    notifyListeners();
+  }
 
   Future<void> _saveBest(List<Habit> next) async {
     if (identical(next, _habits)) return;
