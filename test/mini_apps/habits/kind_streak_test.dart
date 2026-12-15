@@ -77,7 +77,7 @@ void main() {
 
     expect(find.text('Streak: 0'), findsOneWidget);
     expect(find.text('Best streak: 3'), findsOneWidget);
-    expect(find.text('Start again today'), findsOneWidget);
+    expect(find.text('Start today'), findsOneWidget);
     final texts =
         tester.widgetList<Text>(find.byType(Text)).map((t) => t.data ?? '');
     for (final text in texts) {

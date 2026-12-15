@@ -6,6 +6,7 @@ import '../../../../core/widgets/undo_snack.dart';
 import '../../data/habit.dart';
 import '../../logic/habits_controller.dart';
 import 'habit_editor.dart';
+import 'restart_button.dart';
 
 class HabitTile extends StatelessWidget {
   const HabitTile({
@@ -91,10 +92,7 @@ class HabitTile extends StatelessWidget {
                     child: const Text('Freeze'),
                   ),
                   if (streak == 0 && best > 0)
-                    TextButton(
-                      onPressed: () => _markDone(context),
-                      child: const Text('Start again today'),
-                    ),
+                    RestartButton(controller: controller, habit: habit),
                 ] else
                   FilledButton(
                     onPressed: () => controller.markTiny(habit.id),
