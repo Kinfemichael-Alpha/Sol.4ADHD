@@ -15,6 +15,7 @@ class HabitTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
     final days = controller.weekView(habit.id);
     final streak = controller.streak(habit.id);
     final best = controller.bestStreak(habit.id);
@@ -27,22 +28,29 @@ class HabitTile extends StatelessWidget {
             Text('Tiny: ${habit.tiny}', style: text.bodyMedium),
           const SizedBox(height: Spacing.sm),
           Text('Streak: $streak', style: text.bodyMedium),
-          Text('Best streak: $best', style: text.bodyMedium),
-          const SizedBox(height: Spacing.sm),
+          if (streak == 0 && best > 0) ...[
+            Text('Best streak: $best', style: text.bodyMedium),
+            const SizedBox(height: Spacing.sm),
+          ],
           Row(
             children: [
               for (final done in days)
-                Container(
-                  width: 20,
-                  height: 20,
-                  margin: const EdgeInsets.only(right: 4),
-                  decoration: BoxDecoration(
-                    color: done ? Colors.green : Colors.grey.shade300,
-                    borderRadius: BorderRadius.circular(4),
+                Tooltip(
+                  message: done ? 'Active' : 'skipped',
+                  child: Container(
+                    width: 20,
+                    height: 20,
+                    margin: const EdgeInsets.only(right: 4),
+                    decoration: BoxDecoration(
+                      color: done ? scheme.primary : scheme.outlineVariant,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
                   ),
                 ),
             ],
           ),
+          const SizedBox(height: Spacing.xs),
+          Text('Grey day: skipped', style: text.bodySmall),
           const SizedBox(height: Spacing.sm),
           Wrap(
             spacing: Spacing.sm,
@@ -63,7 +71,7 @@ class HabitTile extends StatelessWidget {
               ),
               if (streak == 0 && best > 0)
                 TextButton(
-                  onPressed: () => controller.markDone(habit.id),
+                  onPressed: () => _markDone(context),
                   child: const Text('Start again today'),
                 ),
             ],
