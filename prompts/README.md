@@ -29,6 +29,7 @@ Each task file is self-contained. Read `000-master.md` first, then your task fil
 - `022` — Move: camera counter prepared behind PoseSource, no packages (Agent B, 4.1.12 prep).
 - `023` — Move: spoken time labels (Agent B, 4.3.9 Move part).
 - `024` — Move: body doubling timeline, no audio yet (Agent B, 4.3.8).
+- `028` — Visual Timer: spoken time labels (Agent A, 4.3.9 Visual Timer part; takes over from retired Agent C).
 - `027` — Move: store the date with each session, needed by Weekly review (Agent B, after `024`).
 
 - `026` — Wins: accessibility pass (Agent C, ROADMAP 4.1.15 Wins part). Agent C may start now; it does not depend on A or B.
@@ -51,5 +52,5 @@ Shared files (`installed_mini_apps.dart`, `mini_app_category.dart`, `ROADMAP.md`
 
 ## Queues
 
-- Agent A: `prompts/QUEUE-A.md`
+- Agent A: `prompts/QUEUE-A.md` (Habits, Wins, Visual Timer; Agent C is retired and its items moved to A)
 - Agent B: `prompts/QUEUE-B.md`
