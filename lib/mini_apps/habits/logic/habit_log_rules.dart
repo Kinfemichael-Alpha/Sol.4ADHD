@@ -41,6 +41,23 @@ bool freezeUsedInWeekOf(List<HabitLogEntry> log, int habitId, DateTime day) {
       e.date.isBefore(weekEnd));
 }
 
+bool canFreezeOn(List<HabitLogEntry> log, int habitId, DateTime day) =>
+    !freezeUsedInWeekOf(log, habitId, day) &&
+    !activeDaysFor(log, habitId).contains(dayOf(day));
+
+/// The 7 days that end on [end], oldest first.
+List<DateTime> lastWeekDays(DateTime end) =>
+    [for (var i = 6; i >= 0; i--) end.subtract(Duration(days: i))];
+
+List<bool> weekViewFor(
+  List<HabitLogEntry> log,
+  int habitId,
+  List<DateTime> days,
+) {
+  final active = activeDaysFor(log, habitId);
+  return days.map((d) => active.contains(d)).toList();
+}
+
 HabitLogEntry? entryFor(List<HabitLogEntry> log, int habitId, DateTime day) {
   for (final e in log) {
     if (e.habitId == habitId && sameDay(e.date, day)) return e;

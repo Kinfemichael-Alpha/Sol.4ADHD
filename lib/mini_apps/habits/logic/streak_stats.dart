@@ -14,3 +14,17 @@ int bestStreakFrom(Iterable<DateTime> activeDays) {
   }
   return best;
 }
+
+/// Length of the current streak, counting back from [end].
+///
+/// The run may end the day before [end] when [end] itself is not active.
+int streakEndingOn(Set<DateTime> active, DateTime end) {
+  DateTime cursor =
+      active.contains(end) ? end : end.subtract(const Duration(days: 1));
+  var count = 0;
+  while (active.contains(cursor)) {
+    count += 1;
+    cursor = cursor.subtract(const Duration(days: 1));
+  }
+  return count;
+}

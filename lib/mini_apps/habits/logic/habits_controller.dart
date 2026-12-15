@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../data/habit.dart';
 import '../data/habit_log_entry.dart';
 import '../data/habit_repository.dart';
+import 'best_streak.dart';
 import 'habit_log_rules.dart';
 import 'streak_stats.dart';
 
@@ -22,6 +23,7 @@ class HabitsController extends ChangeNotifier {
   Future<void> load() async {
     _habits = await _repository.loadItems();
     _log = await _repository.loadLog();
+    await _saveBest(withBestFromLog(_habits, _log));
     notifyListeners();
   }
 
@@ -54,6 +56,7 @@ class HabitsController extends ChangeNotifier {
   Future<void> restore(DoneUndo undo) async {
     _log = replaceDay(_log, undo.habitId, undo.day, undo.previous);
     await _repository.saveLog(_log);
+    await _saveBest(withExactBest(_habits, _log, undo.habitId));
     notifyListeners();
   }
 
@@ -65,53 +68,43 @@ class HabitsController extends ChangeNotifier {
       HabitLogEntry(habitId: habitId, date: day, status: status),
     );
     await _repository.saveLog(_log);
+    await _saveBest(withExactBest(_habits, _log, habitId));
     notifyListeners();
   }
 
   Future<bool> useFreeze(int habitId, {DateTime? date}) async {
     final day = dayOf(date ?? _clock());
-    if (freezeUsedInWeekOf(_log, habitId, day) || isActive(habitId, day)) {
-      return false;
-    }
+    if (!canFreeze(habitId, date: day)) return false;
     _log = [
       ..._log,
       HabitLogEntry(habitId: habitId, date: day, status: 'freeze'),
     ];
     await _repository.saveLog(_log);
+    await _saveBest(withExactBest(_habits, _log, habitId));
     notifyListeners();
     return true;
   }
 
-  bool canFreeze(int habitId, {DateTime? date}) {
-    final day = dayOf(date ?? _clock());
-    return !freezeUsedInWeekOf(_log, habitId, day) && !isActive(habitId, day);
-  }
+  bool canFreeze(int habitId, {DateTime? date}) =>
+      canFreezeOn(_log, habitId, dayOf(date ?? _clock()));
 
   bool isActive(int habitId, DateTime day) =>
       activeDaysFor(_log, habitId).contains(dayOf(day));
 
-  int streak(int habitId, {DateTime? today}) {
-    final end = dayOf(today ?? _clock());
-    final active = activeDaysFor(_log, habitId);
-    DateTime cursor =
-        active.contains(end) ? end : end.subtract(const Duration(days: 1));
-    var count = 0;
-    while (active.contains(cursor)) {
-      count += 1;
-      cursor = cursor.subtract(const Duration(days: 1));
-    }
-    return count;
-  }
+  int streak(int habitId, {DateTime? today}) =>
+      streakEndingOn(activeDaysFor(_log, habitId), dayOf(today ?? _clock()));
 
-  int bestStreak(int habitId) => bestStreakFrom(activeDaysFor(_log, habitId));
+  int bestStreak(int habitId) => storedBest(_habits, habitId);
 
-  List<DateTime> weekDays({DateTime? today}) {
-    final end = dayOf(today ?? _clock());
-    return [for (var i = 6; i >= 0; i--) end.subtract(Duration(days: i))];
-  }
+  List<DateTime> weekDays({DateTime? today}) =>
+      lastWeekDays(dayOf(today ?? _clock()));
 
-  List<bool> weekView(int habitId, {DateTime? today}) {
-    final active = activeDaysFor(_log, habitId);
-    return weekDays(today: today).map((d) => active.contains(d)).toList();
+  List<bool> weekView(int habitId, {DateTime? today}) =>
+      weekViewFor(_log, habitId, weekDays(today: today));
+
+  Future<void> _saveBest(List<Habit> next) async {
+    if (identical(next, _habits)) return;
+    _habits = next;
+    await _repository.saveItems(_habits);
   }
 }
