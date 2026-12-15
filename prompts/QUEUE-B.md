@@ -10,7 +10,7 @@ Read `prompts/000-master.md` first. Then do these in order. One PR open at a tim
 6. `022` — camera counter prep behind PoseSource. No packages in pubspec.
 7. `023` — spoken time labels.
 8. `024` — body doubling timeline, no audio.
-9. `027` — store the date with each session (needed by Weekly review). PR #42 is open; fix its review notes if any, then do step 10.
+9. `027` — store the date with each session. DONE (PR #42).
 
 Rules for every step:
 - `git fetch origin main` and branch from `origin/main` before starting a step.
