@@ -3,8 +3,8 @@
 Read `prompts/000-master.md` first. Then do these in order. One PR open at a time.
 
 1. `025` and `011` — DONE (PR #27 merged to main).
-3. `012` — kind streaks.
-4. `013` — edit and delete.
+3. `012` — kind streaks. DONE (PR #44).
+4. `013` — edit and delete. DONE (PR #45).
 5. `014` — low-energy mode.
 6. `015` — restart without shame.
 7. `016` — routine builder, then gift a day (two PRs).
