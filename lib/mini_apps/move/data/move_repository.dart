@@ -1,4 +1,5 @@
 import '../../../core/storage/key_value_store.dart';
+import 'move_plank_timer_snapshot.dart';
 import 'move_session.dart' as history;
 
 class MoveRepository {
@@ -6,9 +7,48 @@ class MoveRepository {
     : _clock = clock ?? DateTime.now;
 
   static const key = 'move.history';
+  static const _plankStartKey = 'move.plank.started_at';
+  static const _plankGoalKey = 'move.plank.goal_minutes';
+  static const _plankBackgroundKey = 'move.plank.backgrounded_at';
 
   final KeyValueStore _store;
   final DateTime Function() _clock;
+
+  DateTime get now => _clock();
+
+  Future<MovePlankTimerSnapshot?> loadPlankTimer() async {
+    await _store.refresh();
+    final start = DateTime.tryParse(
+      await _store.readString(_plankStartKey) ?? '',
+    );
+    if (start == null) return null;
+    final goal = int.tryParse(await _store.readString(_plankGoalKey) ?? '') ?? 10;
+    final backgroundedAt = DateTime.tryParse(
+      await _store.readString(_plankBackgroundKey) ?? '',
+    );
+    return MovePlankTimerSnapshot(
+      startedAt: start,
+      goalMinutes: goal,
+      backgroundedAt: backgroundedAt,
+    );
+  }
+
+  Future<void> savePlankTimer(DateTime startedAt, int goalMinutes) async {
+    await _store.writeString(_plankStartKey, startedAt.toIso8601String());
+    await _store.writeString(_plankGoalKey, '$goalMinutes');
+  }
+
+  Future<void> savePlankBackgroundedAt(DateTime time) =>
+      _store.writeString(_plankBackgroundKey, time.toIso8601String());
+
+  Future<void> clearPlankBackgroundedAt() =>
+      _store.writeString(_plankBackgroundKey, '');
+
+  Future<void> clearPlankTimer() async {
+    await _store.writeString(_plankStartKey, '');
+    await _store.writeString(_plankGoalKey, '');
+    await _store.writeString(_plankBackgroundKey, '');
+  }
 
   Future<List<int>> load() async {
     final sessions = await loadSessions();

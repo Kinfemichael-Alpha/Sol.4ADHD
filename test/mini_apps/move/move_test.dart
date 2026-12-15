@@ -9,8 +9,8 @@ void main() {
     final store = MemoryStore();
     final controller = MoveController(MoveRepository(store));
     await controller.load();
-    controller.setGoal(2);
-    controller.start();
+    await controller.setGoal(2);
+    await controller.start();
     controller.increment();
     controller.increment();
     await controller.finish();
