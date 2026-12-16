@@ -6,6 +6,7 @@ import '../../../../core/mini_app/app_scope.dart';
 import '../../../../core/mini_app/mini_app_handoff.dart';
 import '../../data/move_repository.dart';
 import '../../logic/move_controller.dart';
+import '../../logic/move_session.dart';
 import 'just_start_screen.dart';
 import '../widgets/move_session_body.dart';
 
