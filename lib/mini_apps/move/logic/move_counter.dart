@@ -40,6 +40,19 @@ class MoveCounter extends ChangeNotifier {
     return '$minutes:${seconds.toString().padLeft(2, '0')}';
   }
 
+  String get elapsedClockText {
+    final minutes = elapsedSeconds ~/ 60;
+    final seconds = elapsedSeconds % 60;
+    return '$minutes:${seconds.toString().padLeft(2, '0')}';
+  }
+
+  void setElapsedSeconds(int seconds) {
+    elapsedSeconds = seconds < 0 ? 0 : seconds;
+    if (elapsedSeconds > goal * 60) elapsedSeconds = goal * 60;
+    if (finished) running = false;
+    notifyListeners();
+  }
+
   void increment() {
     if (finished) return;
     count += 1;

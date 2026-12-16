@@ -2,25 +2,39 @@ import 'package:flutter/foundation.dart';
 
 import '../data/move_repository.dart';
 import 'move_counter.dart';
+import 'move_plank_timer.dart';
 import 'move_session.dart';
 
 class MoveController extends ChangeNotifier {
-  MoveController(
-    this._repository, {
-    DateTime Function()? clock,
-  }) : counter = MoveCounter(clock: clock);
+  MoveController(this._repository, {DateTime Function()? clock})
+      : counter = MoveCounter(clock: clock) {
+    plankTimer = MovePlankTimer(_repository, counter);
+  }
 
   final MoveRepository _repository;
   final MoveCounter counter;
+  late final MovePlankTimer plankTimer;
   MoveSession session = const MoveSession();
   List<int> history = const [];
+  bool backgroundCutoffReached = false;
 
   Future<void> load() async {
     history = await _repository.load();
+    if (await plankTimer.restore()) {
+      session = session.copyWith(
+        exercise: MoveExercise.plank,
+        unit: MoveGoalUnit.minutes,
+        goal: counter.goal,
+        status: MoveSessionStatus.running,
+      );
+      backgroundCutoffReached = plankTimer.endedAfterBackgroundLimit;
+      if (backgroundCutoffReached) await finish();
+    }
     notifyListeners();
   }
 
-  void selectExercise(MoveExercise exercise) {
+  Future<void> selectExercise(MoveExercise exercise) async {
+    await plankTimer.reset();
     final unit = exercise == MoveExercise.plank
         ? MoveGoalUnit.minutes
         : MoveGoalUnit.count;
@@ -30,46 +44,59 @@ class MoveController extends ChangeNotifier {
     counter.reset();
     notifyListeners();
   }
-
-  void setGoal(int value) {
+  Future<void> setGoal(int value) async {
     if (value < 1) return;
+    await plankTimer.reset();
     session = session.copyWith(goal: value);
     counter.goal = value;
     counter.reset();
     notifyListeners();
   }
 
-  void start() {
+  Future<void> start() async {
     if (session.status == MoveSessionStatus.finished) return;
     session = session.copyWith(status: MoveSessionStatus.running);
-    counter.start();
+    if (session.exercise == MoveExercise.plank) {
+      await plankTimer.start();
+    } else {
+      counter.start();
+    }
     notifyListeners();
   }
-
-  void pause() {
-    counter.pause();
+  Future<void> pause() async {
+    if (session.exercise == MoveExercise.plank) {
+      await plankTimer.pause();
+    } else {
+      counter.pause();
+    }
+    notifyListeners();
+  }
+  Future<void> onBackground() => plankTimer.background();
+  Future<void> onResume() async {
+    if (await plankTimer.resume()) {
+      backgroundCutoffReached = true;
+      await finish();
+    }
     notifyListeners();
   }
 
   void tick() {
-    counter.tick();
+    if (session.exercise == MoveExercise.plank) {
+      plankTimer.tick();
+    } else {
+      counter.tick();
+    }
     notifyListeners();
   }
 
-  void increment() {
-    counter.increment();
-    notifyListeners();
-  }
-
-  void undo() {
-    counter.undo();
-    notifyListeners();
-  }
+  void increment() => _update(counter.increment);
+  void undo() => _update(counter.undo);
 
   Future<void> finish() async {
     if (session.status == MoveSessionStatus.finished) return;
     counter.running = false;
     session = session.copyWith(status: MoveSessionStatus.finished);
+    await plankTimer.clear();
     final count = session.unit == MoveGoalUnit.minutes
         ? (counter.elapsedSeconds / 60).ceil()
         : counter.count;
@@ -78,9 +105,16 @@ class MoveController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void reset() {
+  Future<void> reset() async {
     session = session.copyWith(status: MoveSessionStatus.idle);
     counter.reset();
+    backgroundCutoffReached = false;
+    await plankTimer.reset();
+    notifyListeners();
+  }
+
+  void _update(void Function() action) {
+    action();
     notifyListeners();
   }
 }
