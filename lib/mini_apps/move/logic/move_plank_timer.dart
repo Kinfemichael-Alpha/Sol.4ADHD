@@ -1,5 +1,4 @@
 import '../data/move_repository.dart';
-import '../data/move_plank_timer_snapshot.dart';
 import 'move_counter.dart';
 import 'move_session.dart';
 
