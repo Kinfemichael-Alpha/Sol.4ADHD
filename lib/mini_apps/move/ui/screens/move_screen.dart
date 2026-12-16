@@ -9,6 +9,7 @@ import '../../logic/move_controller.dart';
 import '../../logic/move_session.dart';
 import 'just_start_screen.dart';
 import 'move_focus_screen.dart';
+import 'move_form_tips_screen.dart';
 import '../widgets/move_session_body.dart';
 
 class MoveScreen extends StatefulWidget {
@@ -24,6 +25,14 @@ class _MoveScreenState extends State<MoveScreen> with WidgetsBindingObserver {
   final _goal = TextEditingController(text: '10');
   bool _justStartOpen = false;
   bool _focusOpen = false;
+  bool _formTipsOpen = false;
+
+  String get _title {
+    if (_formTipsOpen) return 'How to do it';
+    if (_focusOpen) return 'Focus';
+    if (_justStartOpen) return 'Just 2 minutes';
+    return 'Move';
+  }
 
   @override
   void initState() {
@@ -81,32 +90,30 @@ class _MoveScreenState extends State<MoveScreen> with WidgetsBindingObserver {
     final controller = _controller!;
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          _focusOpen
-              ? 'Focus'
-              : _justStartOpen
-                  ? 'Just 2 minutes'
-                  : 'Move',
-          style: Theme.of(context).textTheme.headlineMedium,
-        ),
+        title: Text(_title, style: Theme.of(context).textTheme.headlineMedium),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
-      body: _focusOpen
-          ? MoveFocusScreen(
-              onBack: () => setState(() => _focusOpen = false),
+      body: _formTipsOpen
+          ? MoveFormTipsScreen(
+              onBack: () => setState(() => _formTipsOpen = false),
             )
-          : _justStartOpen
-              ? JustStartScreen(
-                  onBack: () => setState(() => _justStartOpen = false),
+          : _focusOpen
+              ? MoveFocusScreen(
+                  onBack: () => setState(() => _focusOpen = false),
                 )
-              : MoveSessionBody(
-                  controller: controller,
-                  goalController: _goal,
-                  onFinish: _finish,
-                  onJustStart: () => setState(() => _justStartOpen = true),
-                  onFocus: () => setState(() => _focusOpen = true),
-                ),
+              : _justStartOpen
+                  ? JustStartScreen(
+                      onBack: () => setState(() => _justStartOpen = false),
+                    )
+                  : MoveSessionBody(
+                      controller: controller,
+                      goalController: _goal,
+                      onFinish: _finish,
+                      onJustStart: () => setState(() => _justStartOpen = true),
+                      onFocus: () => setState(() => _focusOpen = true),
+                      onShowFormTips: () => setState(() => _formTipsOpen = true),
+                    ),
     );
   }
 }

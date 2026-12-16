@@ -16,6 +16,7 @@ class MoveSessionBody extends StatelessWidget {
     required this.onFinish,
     required this.onJustStart,
     required this.onFocus,
+    required this.onShowFormTips,
   });
 
   final MoveController controller;
@@ -23,6 +24,7 @@ class MoveSessionBody extends StatelessWidget {
   final Future<void> Function() onFinish;
   final VoidCallback onJustStart;
   final VoidCallback onFocus;
+  final VoidCallback onShowFormTips;
 
   Future<void> _setGoal(String value) async {
     final goal = int.tryParse(value);
@@ -56,6 +58,7 @@ class MoveSessionBody extends StatelessWidget {
                 goalController.text = '10';
               },
               onChanged: _setGoal,
+              onShowFormTips: onShowFormTips,
             ),
             const SizedBox(height: Spacing.xl),
             CounterPanel(counter: controller.counter, session: controller.session),
