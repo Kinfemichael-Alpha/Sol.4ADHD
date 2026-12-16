@@ -14,11 +14,13 @@ class MoveSessionBody extends StatelessWidget {
     required this.controller,
     required this.goalController,
     required this.onFinish,
+    required this.onJustStart,
   });
 
   final MoveController controller;
   final TextEditingController goalController;
   final Future<void> Function() onFinish;
+  final VoidCallback onJustStart;
 
   Future<void> _setGoal(String value) async {
     final goal = int.tryParse(value);
@@ -69,6 +71,11 @@ class MoveSessionBody extends StatelessWidget {
             OutlinedButton(
               onPressed: controller.undo,
               child: const Text('Undo'),
+            ),
+            const SizedBox(height: Spacing.sm),
+            OutlinedButton(
+              onPressed: onJustStart,
+              child: const Text('Just 2 minutes'),
             ),
             const SizedBox(height: Spacing.sm),
             TextButton(onPressed: onFinish, child: const Text('Finish')),
