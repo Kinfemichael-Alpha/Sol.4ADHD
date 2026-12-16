@@ -10,7 +10,6 @@ class MoveRepository {
   static const _plankStartKey = 'move.plank.started_at';
   static const _plankGoalKey = 'move.plank.goal_minutes';
   static const _plankBackgroundKey = 'move.plank.backgrounded_at';
-
   final KeyValueStore _store;
   final DateTime Function() _clock;
 
