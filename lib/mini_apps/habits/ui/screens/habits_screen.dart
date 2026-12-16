@@ -8,6 +8,7 @@ import '../../logic/habits_controller.dart';
 import '../widgets/add_habit_sheet.dart';
 import '../widgets/habits_list.dart';
 import 'checkin_screen.dart';
+import 'routines_screen.dart';
 
 class HabitsScreen extends StatefulWidget {
   const HabitsScreen({super.key});
@@ -68,6 +69,12 @@ class _HabitsScreenState extends State<HabitsScreen>
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const RoutinesScreen()),
+            ),
+            child: const Text('Routines'),
+          ),
           TextButton(
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const CheckinScreen()),
