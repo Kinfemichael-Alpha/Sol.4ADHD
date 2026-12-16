@@ -7,6 +7,7 @@ import '../../data/habit.dart';
 import '../../logic/habits_controller.dart';
 import 'habit_editor.dart';
 import 'restart_button.dart';
+import 'week_strip.dart';
 
 class HabitTile extends StatelessWidget {
   const HabitTile({
@@ -25,8 +26,6 @@ class HabitTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final scheme = Theme.of(context).colorScheme;
-    final days = controller.weekView(habit.id);
     final streak = controller.streak(habit.id);
     final best = controller.bestStreak(habit.id);
     return GestureDetector(
@@ -53,25 +52,7 @@ class HabitTile extends StatelessWidget {
               Text('Best streak: $best', style: text.bodyMedium),
               const SizedBox(height: Spacing.sm),
             ],
-            Row(
-              children: [
-                for (final done in days)
-                  Tooltip(
-                    message: done ? 'Active' : 'skipped',
-                    child: Container(
-                      width: 20,
-                      height: 20,
-                      margin: const EdgeInsets.only(right: 4),
-                      decoration: BoxDecoration(
-                        color: done ? scheme.primary : scheme.outlineVariant,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: Spacing.xs),
-            Text('Grey day: skipped', style: text.bodySmall),
+            WeekStrip(controller: controller, habitId: habit.id),
             const SizedBox(height: Spacing.sm),
             Wrap(
               spacing: Spacing.sm,
@@ -91,6 +72,11 @@ class HabitTile extends StatelessWidget {
                         : null,
                     child: const Text('Freeze'),
                   ),
+                  if (controller.canTakeRest(habit.id))
+                    TextButton(
+                      onPressed: () => controller.takeRest(habit.id),
+                      child: const Text('Take a rest day'),
+                    ),
                   if (streak == 0 && best > 0)
                     RestartButton(controller: controller, habit: habit),
                 ] else

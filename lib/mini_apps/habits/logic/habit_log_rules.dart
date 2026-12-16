@@ -21,13 +21,14 @@ DateTime dayOf(DateTime d) => DateTime(d.year, d.month, d.day);
 bool sameDay(DateTime a, DateTime b) =>
     a.year == b.year && a.month == b.month && a.day == b.day;
 
-/// Days with done, tiny or freeze entries count as active.
+/// Days with done, tiny, freeze or rest entries count as active.
 Set<DateTime> activeDaysFor(List<HabitLogEntry> log, int habitId) => {
       for (final e in log)
         if (e.habitId == habitId &&
             (e.status == 'done' ||
                 e.status == 'tiny' ||
-                e.status == 'freeze'))
+                e.status == 'freeze' ||
+                e.status == 'rest'))
           dayOf(e.date),
     };
 
