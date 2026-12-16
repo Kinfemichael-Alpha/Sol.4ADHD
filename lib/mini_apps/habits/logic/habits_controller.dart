@@ -6,6 +6,7 @@ import '../data/habit_repository.dart';
 import 'best_streak.dart';
 import 'habit_edit.dart';
 import 'habit_log_rules.dart';
+import 'rest_day_rules.dart';
 import 'streak_stats.dart';
 
 part 'habits_controller_edit.dart';
