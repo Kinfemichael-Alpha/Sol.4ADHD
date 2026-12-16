@@ -6,6 +6,7 @@ import '../../../../core/mini_app/app_scope.dart';
 import '../../../../core/mini_app/mini_app_handoff.dart';
 import '../../data/move_repository.dart';
 import '../../logic/move_controller.dart';
+import 'just_start_screen.dart';
 import '../widgets/move_session_body.dart';
 
 class MoveScreen extends StatefulWidget {
@@ -19,6 +20,7 @@ class _MoveScreenState extends State<MoveScreen> with WidgetsBindingObserver {
   MoveController? _controller;
   Timer? _ticker;
   final _goal = TextEditingController(text: '10');
+  bool _justStartOpen = false;
 
   @override
   void initState() {
@@ -76,15 +78,23 @@ class _MoveScreenState extends State<MoveScreen> with WidgetsBindingObserver {
     final controller = _controller!;
     return Scaffold(
       appBar: AppBar(
-        title: Text('Move', style: Theme.of(context).textTheme.headlineMedium),
+        title: Text(
+          _justStartOpen ? 'Just 2 minutes' : 'Move',
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
-      body: MoveSessionBody(
-        controller: controller,
-        goalController: _goal,
-        onFinish: _finish,
-      ),
+      body: _justStartOpen
+          ? JustStartScreen(
+              onBack: () => setState(() => _justStartOpen = false),
+            )
+          : MoveSessionBody(
+              controller: controller,
+              goalController: _goal,
+              onFinish: _finish,
+              onJustStart: () => setState(() => _justStartOpen = true),
+            ),
     );
   }
 }
