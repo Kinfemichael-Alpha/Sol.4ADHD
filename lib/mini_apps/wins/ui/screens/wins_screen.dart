@@ -75,15 +75,24 @@ class _WinsScreenState extends State<WinsScreen> with WidgetsBindingObserver {
             const SizedBox(height: Spacing.sm),
             Row(children: [
               Expanded(
+                flex: 2,
                 child: TextField(
                   controller: _text,
                   maxLength: 200,
-                  decoration: const InputDecoration(hintText: 'A small win...'),
+                  decoration: const InputDecoration(labelText: 'A small win'),
                   onSubmitted: (_) => _add(),
                 ),
               ),
               const SizedBox(width: Spacing.sm),
-              FilledButton(onPressed: c.canAddToday ? _add : null, child: const Text('Add win')),
+              Flexible(
+                child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(Spacing.tap, Spacing.tap),
+                  ),
+                  onPressed: c.canAddToday ? _add : null,
+                  child: const Text('Add win'),
+                ),
+              ),
             ]),
             if (!c.canAddToday) Text('Three wins is enough for today.', style: text.bodySmall),
             const SizedBox(height: Spacing.md),
