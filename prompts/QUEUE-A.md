@@ -10,6 +10,8 @@ Read `prompts/000-master.md` first. Then do these in order. One PR open at a tim
 6. `016` — routine builder, then gift a day (Habits, two PRs).
 7. `026` — Wins accessibility pass. Wins was Agent C's; you now own `lib/mini_apps/wins/**` and `test/mini_apps/wins/**`.
 8. `028` — Visual Timer spoken time labels. You now own `lib/mini_apps/visual_timer/**` and `test/mini_apps/visual_timer/**`.
+9. `029` — end-to-end flow tests (new files in `test/flows/` only).
+10. `030` — F-Droid metadata and store text (text files only).
 
 Rules for every step:
 - `git fetch origin main` and branch from `origin/main` before starting a step.
