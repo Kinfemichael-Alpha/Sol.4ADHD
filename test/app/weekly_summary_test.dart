@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:solnest/app/weekly_review/weekly_summary.dart';
 import 'package:solnest/mini_apps/habits/data/habit_log_entry.dart';
+import 'package:solnest/mini_apps/move/data/move_session.dart';
 import 'package:solnest/mini_apps/wins/data/win.dart';
 
 void main() {
@@ -29,5 +30,20 @@ void main() {
     final s = summarizeWeek(wins: const [], habitLog: const [], today: today);
     expect(s.wins, 0);
     expect(s.checkIns, 0);
+  });
+
+  test('counts Move sessions in the last 7 days only', () {
+    final s = summarizeWeek(
+      wins: const [],
+      habitLog: const [],
+      moveSessions: [
+        MoveSession(count: 10, day: DateTime(2026, 12, 14)),
+        MoveSession(count: 5, day: DateTime(2026, 12, 8)),
+        MoveSession(count: 3, day: DateTime(2026, 12, 7)),
+        MoveSession(count: 4, day: DateTime(1970)),
+      ],
+      today: today,
+    );
+    expect(s.moveSessions, 2);
   });
 }
