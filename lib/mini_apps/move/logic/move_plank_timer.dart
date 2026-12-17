@@ -3,12 +3,14 @@ import 'move_counter.dart';
 import 'move_session.dart';
 
 class MovePlankTimer {
-  MovePlankTimer(this._repository, this._counter);
+  MovePlankTimer(this._repository, this._counter, {this.onGoalReached});
 
   static const backgroundLimit = Duration(minutes: 10);
 
   final MoveRepository _repository;
   final MoveCounter _counter;
+  /// Called once when the timed goal is reached while the app is open.
+  final void Function()? onGoalReached;
   DateTime? _startedAt;
   bool endedAfterBackgroundLimit = false;
 
@@ -46,6 +48,7 @@ class MovePlankTimer {
   void tick() {
     if (!running || _startedAt == null) return;
     _setElapsed(_startedAt!, _repository.now);
+    if (_counter.finished) onGoalReached?.call();
   }
 
   Future<void> pause() async {
