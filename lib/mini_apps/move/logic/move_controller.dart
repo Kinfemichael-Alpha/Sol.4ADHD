@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../data/move_repository.dart';
+import 'move_result_recorder.dart';
 import 'move_counter.dart';
 import 'move_plank_timer.dart';
 import 'move_session.dart';
@@ -17,9 +18,10 @@ class MoveController extends ChangeNotifier {
   MoveSession session = const MoveSession();
   List<int> history = const [];
   bool backgroundCutoffReached = false;
-
+  late final results = MoveResultRecorder(_repository);
   Future<void> load() async {
     history = await _repository.load();
+    await results.load();
     if (await plankTimer.restore()) {
       session = session.copyWith(
         exercise: MoveExercise.plank,
@@ -79,7 +81,6 @@ class MoveController extends ChangeNotifier {
     }
     notifyListeners();
   }
-
   void tick() {
     if (session.exercise == MoveExercise.plank) {
       plankTimer.tick();
@@ -88,7 +89,6 @@ class MoveController extends ChangeNotifier {
     }
     notifyListeners();
   }
-
   void increment() => _update(counter.increment);
   void undo() => _update(counter.undo);
 
@@ -100,7 +100,7 @@ class MoveController extends ChangeNotifier {
     final count = session.unit == MoveGoalUnit.minutes
         ? (counter.elapsedSeconds / 60).ceil()
         : counter.count;
-    await _repository.save(count);
+    await results.record(session.exercise, count, counter.elapsedSeconds);
     history = await _repository.load();
     notifyListeners();
   }

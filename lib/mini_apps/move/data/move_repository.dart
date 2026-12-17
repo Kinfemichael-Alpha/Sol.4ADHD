@@ -1,4 +1,5 @@
 import '../../../core/storage/key_value_store.dart';
+import 'move_bests.dart';
 import 'move_plank_timer_snapshot.dart';
 import 'move_session.dart' as history;
 
@@ -7,6 +8,7 @@ class MoveRepository {
     : _clock = clock ?? DateTime.now;
 
   static const key = 'move.history';
+  static const bestsKey = 'move.bests';
   static const _plankStartKey = 'move.plank.started_at';
   static const _plankGoalKey = 'move.plank.goal_minutes';
   static const _plankBackgroundKey = 'move.plank.backgrounded_at';
@@ -62,6 +64,14 @@ class MoveRepository {
         .whereType<history.MoveSession>()
         .toList();
   }
+
+  Future<MoveBests> loadBests() async {
+    await _store.refresh();
+    return MoveBests.decode(await _store.readString(bestsKey));
+  }
+
+  Future<void> saveBests(MoveBests bests) =>
+      _store.writeString(bestsKey, bests.encode());
 
   Future<List<int>> loadHistory() => load();
 
