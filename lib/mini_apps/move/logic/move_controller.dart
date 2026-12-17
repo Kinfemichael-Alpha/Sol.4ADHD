@@ -7,9 +7,9 @@ import 'move_plank_timer.dart';
 import 'move_session.dart';
 
 class MoveController extends ChangeNotifier {
-  MoveController(this._repository, {DateTime Function()? clock})
+  MoveController(this._repository, {DateTime Function()? clock, VoidCallback? onGoalReached})
       : counter = MoveCounter(clock: clock) {
-    plankTimer = MovePlankTimer(_repository, counter);
+    plankTimer = MovePlankTimer(_repository, counter, onGoalReached: onGoalReached);
   }
 
   final MoveRepository _repository;

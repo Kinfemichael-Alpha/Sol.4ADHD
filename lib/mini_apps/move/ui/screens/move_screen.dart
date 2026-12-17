@@ -6,6 +6,7 @@ import '../../../../core/mini_app/app_scope.dart';
 import '../../../../core/mini_app/mini_app_handoff.dart';
 import '../../data/move_repository.dart';
 import '../../logic/move_controller.dart';
+import '../../logic/move_end_cue.dart';
 import '../../logic/move_session.dart';
 import 'just_start_screen.dart';
 import 'move_focus_screen.dart';
@@ -45,7 +46,7 @@ class _MoveScreenState extends State<MoveScreen> with WidgetsBindingObserver {
     super.didChangeDependencies();
     if (_controller != null) return;
     final scope = AppScope.of(context);
-    _controller = MoveController(MoveRepository(scope.store));
+    _controller = MoveController(MoveRepository(scope.store), onGoalReached: MoveEndCue(scope.store).play);
     _controller!.load().then((_) {
       if (mounted) _goal.text = '${_controller!.session.goal}';
     });
