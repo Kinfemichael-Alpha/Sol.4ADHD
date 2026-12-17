@@ -17,6 +17,7 @@ class MoveSessionBody extends StatelessWidget {
     required this.onFinish,
     required this.onJustStart,
     required this.onFocus,
+    required this.onWorkTogether,
     required this.onShowFormTips,
   });
 
@@ -25,6 +26,7 @@ class MoveSessionBody extends StatelessWidget {
   final Future<void> Function() onFinish;
   final VoidCallback onJustStart;
   final VoidCallback onFocus;
+  final VoidCallback onWorkTogether;
   final VoidCallback onShowFormTips;
 
   Future<void> _setGoal(String value) async {
@@ -91,6 +93,11 @@ class MoveSessionBody extends StatelessWidget {
             OutlinedButton(
               onPressed: onFocus,
               child: const Text('Focus'),
+            ),
+            const SizedBox(height: Spacing.sm),
+            OutlinedButton(
+              onPressed: onWorkTogether,
+              child: const Text('Work together'),
             ),
             const SizedBox(height: Spacing.sm),
             TextButton(onPressed: onFinish, child: const Text('Finish')),
