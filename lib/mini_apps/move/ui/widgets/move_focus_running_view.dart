@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/spacing.dart';
 import '../../logic/move_focus_timer.dart';
+import '../../logic/spoken_remaining.dart';
 
 class MoveFocusRunningView extends StatelessWidget {
   const MoveFocusRunningView({super.key, required this.timer});
@@ -15,6 +16,7 @@ class MoveFocusRunningView extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(timer.clockText, style: Theme.of(context).textTheme.displayLarge),
+          Text(spokenRemaining(Duration(seconds: timer.remainingSeconds))),
           if (timer.task.isNotEmpty) ...[
             const SizedBox(height: Spacing.md),
             Text(timer.task, textAlign: TextAlign.center),
