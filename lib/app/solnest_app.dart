@@ -4,20 +4,29 @@ import '../core/mini_app/app_scope.dart';
 import '../core/mini_app/handoff_inbox.dart';
 import '../core/mini_app/nest_controller.dart';
 import '../core/settings/app_settings.dart';
+import '../core/share/shared_text_source.dart';
 import '../core/theme/dark_theme.dart';
 import '../core/theme/light_theme.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/settings/settings_screen.dart';
 import 'routes.dart';
+import 'share/share_listener.dart';
 import 'weekly_review/weekly_review_screen.dart';
 
 class SolnestApp extends StatelessWidget {
-  SolnestApp({super.key, required this.controller, required this.settings});
+  SolnestApp({
+    super.key,
+    required this.controller,
+    required this.settings,
+    SharedTextSource? shareSource,
+  }) : shareSource = shareSource ?? ChannelSharedTextSource();
 
   final NestController controller;
   final AppSettings settings;
+  final SharedTextSource shareSource;
   final HandoffInbox _inbox = HandoffInbox();
+  final _navigatorKey = GlobalKey<NavigatorState>();
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +34,7 @@ class SolnestApp extends StatelessWidget {
       listenable: settings,
       builder: (context, _) => MaterialApp(
         title: 'Solnest',
+        navigatorKey: _navigatorKey,
         debugShowCheckedModeBanner: false,
         theme: buildLightTheme(),
         darkTheme: buildDarkTheme(),
@@ -36,7 +46,12 @@ class SolnestApp extends StatelessWidget {
             final app = controller.registry.byId(id);
             if (app != null) openMiniApp(ctx, app);
           },
-          child: child!,
+          child: ShareListener(
+            controller: controller,
+            source: shareSource,
+            navigatorKey: _navigatorKey,
+            child: child!,
+          ),
         ),
         home: ListenableBuilder(
           listenable: controller,
