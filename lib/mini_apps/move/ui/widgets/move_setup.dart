@@ -10,6 +10,7 @@ class MoveSetup extends StatelessWidget {
     required this.controller,
     required this.onExercise,
     required this.onChanged,
+    required this.onShowFormTips,
   });
 
   final MoveExercise exercise;
@@ -17,6 +18,7 @@ class MoveSetup extends StatelessWidget {
   final TextEditingController controller;
   final ValueChanged<MoveExercise> onExercise;
   final ValueChanged<String> onChanged;
+  final VoidCallback onShowFormTips;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +43,11 @@ class MoveSetup extends StatelessWidget {
           ),
           onChanged: onChanged,
         ),
+        if (exercise == MoveExercise.pushUp)
+          TextButton(
+            onPressed: onShowFormTips,
+            child: const Text('How to do it'),
+          ),
       ],
     );
   }
