@@ -86,15 +86,15 @@
 **Habits**
 - [x] 4.1.8 Streak ሲቋረጥ ማፈር የለም፤ "ምርጥ streak" ይታያል፣ "ዛሬ እንደገና ጀምር" (A)
 - [x] 4.1.9 "Missed" ቀይ ምልክት ወደ ገለልተኛ "skipped" ይቀየር (A)
-- [ ] 4.1.10 ልምድ ማርትዕ እና መሰረዝ UI (ካልተሠራ) (A)
+- [x] 4.1.10 ልምድ ማርትዕ እና መሰረዝ UI (ካልተሠራ) (A)
 
 **Move**
-- [ ] 4.1.11 Plank ቆጣሪ ወደ ዳራ ሲሄድ ባህሪ ተረጋግጦ ይስተካከል (B)
+- [x] 4.1.11 Plank ቆጣሪ ወደ ዳራ ሲሄድ ባህሪ ተረጋግጦ ይስተካከል (B)
 - [ ] 4.1.12 H4 ካሜራ፦ ML Kit ጥቅል ይጨመር፤ ያለ ያ ቆጠራ አይሠራም (B፤ pubspec በR)
 
 **በሁሉም ማያ ገጽ**
 - [x] 4.1.13 Resume ላይ ማደስ በ Brain Dump፣ First Step፣ Visual Timer እና Wins (R፤ Wins ለ R፣ ሌሎቹ በ A/B ለየራሳቸው)
-- [ ] 4.1.14 Visual Timer መጨረሻ ላይ ድምፅና ንዝረት (B-ለ Move፤ Visual Timer በR)
+- [ ] 4.1.14 Visual Timer መጨረሻ ላይ ድምፅና ንዝረት (B-ለ Move፤ Visual Timer በR) — Move ተሠርቷል፤ Visual Timer ገና
 - [x] 4.1.15 Accessibility፦ TalkBack መለያዎች፣ large font፣ reduce motion፣ contrast (R)
 - [x] 4.1.16 Welcome ላይ Skip አማራጭ (R)
 - [x] 4.1.17 የ120 መስመር ገደብ ለ `test/` ላይም ይፈተሽ (R፤ `tool/check_architecture.dart`)
@@ -105,7 +105,7 @@
 
 - [x] 4.2.1 **Settings ገጽ**፦ ማሳወቂያ ማብራት/ማጥፋት፣ ድምጽ/ንዝረት፣ ጨለማ ሁነታ፣ የግላዊነት መግለጫ (R)
 - [x] 4.2.2 **Quiet hours**፦ ለምሳሌ 22:00–07:00 ማሳወቂያ የለም (R)
-- [ ] 4.2.3 **Undo**፦ Done፣ Delete እና Remove ላይ ለ5 ሰከንድ "ቀልብስ" (R፤ ለ Habits A)
+- [ ] 4.2.3 **Undo**፦ Done፣ Delete እና Remove ላይ ለ5 ሰከንድ "ቀልብስ" (R፤ ለ Habits A) — Reminders እና Habits ተሠርተዋል
 - [x] 4.2.4 **Export / Import (JSON)**፦ ያለ አገልጋይ፣ ሁሉም ዳታ (R)
 - [x] 4.2.5 **Core notification service**፦ scheduler ከ `mini_apps/reminders` ወደ `lib/core/` (R)። ይህ Habits (A) ማሳወቂያ እንዲልክ ያስችላል፤ mini apps አይተዋወቁም።
 - [ ] 4.2.6 **End-to-end ሙከራ** ለዋና ፍሰት (ዌልካም → ዋና → ማስታወሻ → Done) (R)
@@ -114,35 +114,35 @@
 ### 4.3 አዲስ ባህሪያት
 
 **"ጀምር" ለሚቸግራቸው**
-- [ ] 4.3.1 **Just start (2 ደቂቃ)**፦ ማንኛውም ተግባር ላይ "ለ2 ደቂቃ ብቻ" ቆጣሪ፣ ማቆም ይፈቀዳል (B፤ ቆጣሪው ከ Move)
-- [ ] 4.3.2 **Low-energy mode**፦ ጉልበት 1–3 በራስ-ሪፖርት፤ ዛሬ "tiny" ብቻ ይታያል። የጤና ምርመራ አይደለም (A)
-- [ ] 4.3.3 **Restart without shame**፦ streak ከተቋረጠ "ዛሬ ጀምር" ገጽ፣ ምንም ቅጣት የለም (A)
+- [x] 4.3.1 **Just start (2 ደቂቃ)**፦ ማንኛውም ተግባር ላይ "ለ2 ደቂቃ ብቻ" ቆጣሪ፣ ማቆም ይፈቀዳል (B፤ ቆጣሪው ከ Move)
+- [x] 4.3.2 **Low-energy mode**፦ ጉልበት 1–3 በራስ-ሪፖርት፤ ዛሬ "tiny" ብቻ ይታያል። የጤና ምርመራ አይደለም (A)
+- [x] 4.3.3 **Restart without shame**፦ streak ከተቋረጠ "ዛሬ ጀምር" ገጽ፣ ምንም ቅጣት የለም (A)
 
 **ማሳወቂያ በፈጠራ**
-- [ ] 4.3.4 **የቃና ምርጫ**፦ ለስላሳ / ቆራጥ / አስቂኝ (R)
-- [ ] 4.3.5 **"ጀምር" አዝራር በማሳወቂያ**፦ First Step ይከፍታል (R)
-- [ ] 4.3.6 **ተለዋዋጭ ማሳሰቢያ**፦ ተግባሩ ሲጠናቀቅ ቀጣዩ ጽሑፍ ይቀየራል (R)
+- [x] 4.3.4 **የቃና ምርጫ**፦ ለስላሳ / ቆራጥ / አስቂኝ (R)
+- [x] 4.3.5 **"ጀምር" አዝራር በማሳወቂያ**፦ First Step ይከፍታል (R)
+- [x] 4.3.6 **ተለዋዋጭ ማሳሰቢያ**፦ ተግባሩ ሲጠናቀቅ ቀጣዩ ጽሑፍ ይቀየራል (R)
 
 **ትኩረት (ADHD)**
-- [ ] 4.3.7 **Silent focus timer**፦ Pomodoro የለም፤ ጸጥ ያለ፣ ያለ ማቋረጥ (B)
-- [ ] 4.3.8 **Body doubling**፦ ቀላል የጊዜ መስመር ከ offline ambient ድምፅ ጋር (B)
-- [ ] 4.3.9 **Visual timer ቃል ያለው ሰዓት**፦ "ቀርቷል" በቃል (B፤ Visual Timer በR)
+- [x] 4.3.7 **Silent focus timer**፦ Pomodoro የለም፤ ጸጥ ያለ፣ ያለ ማቋረጥ (B)
+- [x] 4.3.8 **Body doubling**፦ ቀላል የጊዜ መስመር ከ offline ambient ድምፅ ጋር (B) — የጊዜ መስመሩ ተሠርቷል፤ ድምፅ በኋላ (Claude)
+- [ ] 4.3.9 **Visual timer ቃል ያለው ሰዓት**፦ "ቀርቷል" በቃል (B፤ Visual Timer በR) — Move ተሠርቷል፤ Visual Timer ገና (028)
 
 **ዕለታዊ ዑደት**
-- [ ] 4.3.10 **Routine builder**፦ የጠዋት/የማታ ቅደም ተከተል checklist (A፤ ከ H2 ጋር)
-- [ ] 4.3.11 **Weekly review**፦ Wins + Habits + Move ማጠቃለያ፣ offline ግራፍ (R)
+- [x] 4.3.10 **Routine builder**፦ የጠዋት/የማታ ቅደም ተከተል checklist (A፤ ከ H2 ጋር)
+- [x] 4.3.11 **Weekly review**፦ Wins + Habits + Move ማጠቃለያ፣ offline ግራፍ (R) — ቁጥሮች ተሠርተዋል፤ ግራፍ ገና
 
 **ፈጣን መግቢያ**
-- [ ] 4.3.12 **Android Share intent**፦ ከሌላ አፕ ጽሑፍ → Brain Dump (R፤ native)
+- [x] 4.3.12 **Android Share intent**፦ ከሌላ አፕ ጽሑፍ → Brain Dump (R፤ native)
 - [ ] 4.3.13 **Home screen widget / Quick Settings tile**፦ ዛሬ የሚቀሩ ተግባራት (R፤ native)
 - [ ] 4.3.14 **Offline voice capture**፦ ⚠️ መጀመሪያ offline ድምፅ መለያ በአንድሮይድ ላይ ይፈተሽ (R፤ ምርምር ያስፈልጋል)
 
 **Move**
-- [ ] 4.3.15 **Form tips (offline)**፦ push-up መመሪያ ጽሑፍ እና ምስል፣ ያለ ፍርድ (B)
-- [ ] 4.3.16 **Personal bests**፦ የራስ ምርጥ ቁጥር፣ ከሰዎች ጋር ንጽጽር የለም (B)
+- [x] 4.3.15 **Form tips (offline)**፦ push-up መመሪያ ጽሑፍ እና ምስል፣ ያለ ፍርድ (B)
+- [x] 4.3.16 **Personal bests**፦ የራስ ምርጥ ቁጥር፣ ከሰዎች ጋር ንጽጽር የለም (B)
 
 **ለማቆየት**
-- [ ] 4.3.17 **Gift a day**፦ ምንም ያልተሠራበት ቀን ላይ ነጻ "ዕረፍት" (A፤ ከ freeze ጋር)
+- [x] 4.3.17 **Gift a day**፦ ምንም ያልተሠራበት ቀን ላይ ነጻ "ዕረፍት" (A፤ ከ freeze ጋር)
 
 ### 4.4 የአፈጻጸም ቅደም ተከተል
 
