@@ -5,6 +5,7 @@ import '../../../../core/widgets/sun_button.dart';
 import '../../logic/move_controller.dart';
 import '../../logic/move_session.dart';
 import 'counter_panel.dart';
+import 'move_best_line.dart';
 import 'move_finished_view.dart';
 import 'move_setup.dart';
 
@@ -59,6 +60,10 @@ class MoveSessionBody extends StatelessWidget {
               },
               onChanged: _setGoal,
               onShowFormTips: onShowFormTips,
+            ),
+            MoveBestLine(
+              exercise: controller.session.exercise,
+              best: controller.results.bestOf(controller.session.exercise),
             ),
             const SizedBox(height: Spacing.xl),
             CounterPanel(counter: controller.counter, session: controller.session),
