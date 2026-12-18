@@ -59,7 +59,9 @@ class SettingsScreen extends StatelessWidget {
               title: Text('Privacy'),
               subtitle: Text(
                 'Everything stays on this phone. Solnest has no accounts, '
-                'no servers, no analytics and no ads.',
+                'no servers, no analytics and no ads. The optional camera counter '
+                'reads the camera live on this phone; no video or picture is '
+                'saved or sent.',
               ),
             ),
             const ListTile(
