@@ -1,0 +1,6 @@
+First release of Solnest.
+
+- Small tools for getting through the day: First Step, Brain Dump, Visual Timer, Reminders, Habits, Wins and Move.
+- Weekly review of the last 7 days.
+- Backup by copying text to move your data to a new phone.
+- Works offline. No account, no ads, no tracking, no AI. Your data stays on the phone.

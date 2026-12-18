@@ -1,0 +1,25 @@
+Solnest is a set of small, calm tools that some people with ADHD find useful for getting through the day. It starts almost empty. You pick what is hard today, and Solnest adds only the tool you need. You can add more tools from the library when you want them.
+
+Solnest is a self-help tool, not a medical device. It does not treat, cure or diagnose ADHD, and it does not replace care from a doctor or other professional.
+
+Features:
+- First Step: turn a heavy task into one small action you can start now.
+- Brain Dump: catch a thought fast before it is gone.
+- Visual Timer: see time passing with a shrinking sun, plus the time left in words.
+- Reminders: reminders that follow up until you answer. You can mark them done, snooze them or move them to tomorrow.
+- Habits: build a daily habit in small steps. A missed day does not cost you anything. Use the tiny version on a low-energy day, or take a rest day.
+- Wins: write down small wins and see them over the last 7 days.
+- Move: count movement by hand and follow simple sessions.
+- Weekly review: see your wins, habit check-ins and Move sessions from the last 7 days.
+- Backup: copy your data as text and paste it on a new phone to move it.
+- Check in with how you feel today.
+
+Your data stays on your phone.
+- Works offline. No internet connection is needed.
+- No account. No sign-up.
+- No ads.
+- No tracking or analytics.
+- No AI.
+- Nothing is sent to a server.
+
+Solnest is free software under the Apache License 2.0.
