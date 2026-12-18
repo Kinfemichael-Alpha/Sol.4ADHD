@@ -6,6 +6,7 @@ import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/spacing.dart';
 import '../../../../core/theme/typography.dart';
 import '../../../../core/widgets/sun_button.dart';
+import '../../logic/spoken_remaining.dart';
 import '../../logic/timer_controller.dart';
 import '../widgets/preset_row.dart';
 import '../widgets/sun_dial.dart';
@@ -63,8 +64,15 @@ class _VisualTimerScreenState extends State<VisualTimerScreen> {
                     _controller.clock,
                     style: lexend(56, FontWeight.w600, SolnestColors.nightText, 1.1),
                   ),
+                  const SizedBox(height: Spacing.xs),
                   Text(
-                    _controller.finished ? 'Time is up. Well done.' : 'A full circle is 60 minutes',
+                    spokenRemaining(Duration(seconds: _controller.remaining)),
+                    style: lexend(18, FontWeight.w500, SolnestColors.nightText),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: Spacing.xs),
+                  Text(
+                    _controller.finished ? 'Well done.' : 'A full circle is 60 minutes',
                     style: lexend(13, FontWeight.w400, SolnestColors.nightMuted),
                   ),
                   const SizedBox(height: Spacing.xl),
