@@ -90,6 +90,8 @@ class AppNotifier {
         channelDescription: r.channelDescription,
         importance: r.important ? Importance.high : Importance.defaultImportance,
         priority: r.important ? Priority.high : Priority.defaultPriority,
+        ongoing: r.ongoing,
+        autoCancel: true,
         playSound: sound,
         enableVibration: vibration,
         category: AndroidNotificationCategory.reminder,

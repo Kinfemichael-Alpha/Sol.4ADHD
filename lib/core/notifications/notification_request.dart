@@ -10,6 +10,7 @@ class NotificationRequest {
     required this.channelName,
     this.channelDescription = '',
     this.important = true,
+    this.ongoing = false,
     this.buttons = const [],
     this.payload,
   });
@@ -22,6 +23,10 @@ class NotificationRequest {
   final String channelName;
   final String channelDescription;
   final bool important;
+
+  /// Cannot be swiped away on most Android versions; tapping it or an
+  /// action button still removes it.
+  final bool ongoing;
   final List<NotificationButton> buttons;
   final String? payload;
 }
