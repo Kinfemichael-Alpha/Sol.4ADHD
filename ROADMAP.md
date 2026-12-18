@@ -134,8 +134,8 @@
 
 **ፈጣን መግቢያ**
 - [x] 4.3.12 **Android Share intent**፦ ከሌላ አፕ ጽሑፍ → Brain Dump (R፤ native)
-- [ ] 4.3.13 **Home screen widget / Quick Settings tile**፦ ዛሬ የሚቀሩ ተግባራት (R፤ native)
-- [ ] 4.3.14 **Offline voice capture**፦ ⚠️ መጀመሪያ offline ድምፅ መለያ በአንድሮይድ ላይ ይፈተሽ (R፤ ምርምር ያስፈልጋል)
+- [x] 4.3.13 **Home screen widget / Quick Settings tile**፦ ዛሬ የሚቀሩ ተግባራት (R፤ native)
+- [x] 4.3.14 **Offline voice capture** (ምርምር ተጠናቋል፤ ከመልቀቅ በፊት አንሠራም — `docs/VOICE-RESEARCH.md`)፦ ⚠️ መጀመሪያ offline ድምፅ መለያ በአንድሮይድ ላይ ይፈተሽ (R፤ ምርምር ያስፈልጋል)
 
 **Move**
 - [x] 4.3.15 **Form tips (offline)**፦ push-up መመሪያ ጽሑፍ እና ምስል፣ ያለ ፍርድ (B)
