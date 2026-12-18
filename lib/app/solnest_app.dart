@@ -5,11 +5,13 @@ import '../core/mini_app/handoff_inbox.dart';
 import '../core/mini_app/nest_controller.dart';
 import '../core/settings/app_settings.dart';
 import '../core/share/shared_text_source.dart';
+import '../core/widget/home_widget_sink.dart';
 import '../core/theme/dark_theme.dart';
 import '../core/theme/light_theme.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/settings/settings_screen.dart';
+import 'home_widget/widget_sync_listener.dart';
 import 'routes.dart';
 import 'share/share_listener.dart';
 import 'weekly_review/weekly_review_screen.dart';
@@ -20,11 +22,14 @@ class SolnestApp extends StatelessWidget {
     required this.controller,
     required this.settings,
     SharedTextSource? shareSource,
-  }) : shareSource = shareSource ?? ChannelSharedTextSource();
+    HomeWidgetSink? widgetSink,
+  })  : shareSource = shareSource ?? ChannelSharedTextSource(),
+        widgetSink = widgetSink ?? ChannelHomeWidgetSink();
 
   final NestController controller;
   final AppSettings settings;
   final SharedTextSource shareSource;
+  final HomeWidgetSink widgetSink;
   final HandoffInbox _inbox = HandoffInbox();
   final _navigatorKey = GlobalKey<NavigatorState>();
 
@@ -50,7 +55,11 @@ class SolnestApp extends StatelessWidget {
             controller: controller,
             source: shareSource,
             navigatorKey: _navigatorKey,
-            child: child!,
+            child: WidgetSyncListener(
+              store: controller.store,
+              sink: widgetSink,
+              child: child!,
+            ),
           ),
         ),
         home: ListenableBuilder(

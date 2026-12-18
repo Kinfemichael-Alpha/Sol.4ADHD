@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_title">Solnest today</string>
+    <string name="widget_description">Reminders that are due today</string>
+    <string name="widget_placeholder">Open Solnest to load today</string>
+    <color name="widget_background">#FFFFFFFF</color>
+    <color name="widget_text">#FF1F2933</color>
+</resources>
