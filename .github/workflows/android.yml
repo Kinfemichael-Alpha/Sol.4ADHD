@@ -46,7 +46,7 @@ jobs:
           else
             echo "No keystore secret; using debug signing"
           fi
-      - run: flutter build apk --release
+      - run: flutter build apk --release --split-per-abi
         env:
           ANDROID_STORE_PASSWORD: ${{ github.ref == 'refs/heads/main' && secrets.ANDROID_STORE_PASSWORD || '' }}
           ANDROID_KEY_ALIAS: ${{ github.ref == 'refs/heads/main' && secrets.ANDROID_KEY_ALIAS || '' }}
@@ -54,15 +54,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: solnest-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/*-release.apk
       - name: Publish APK as a release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk solnest.apk
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk solnest.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk solnest-armv7.apk
           gh release delete latest-apk --cleanup-tag --yes || true
-          gh release create latest-apk solnest.apk --prerelease --target "$GITHUB_SHA" \
+          gh release create latest-apk solnest.apk solnest-armv7.apk --prerelease --target "$GITHUB_SHA" \
             --title "Latest APK" --notes "Build from ${GITHUB_SHA::7}"
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('android/**') != ''
