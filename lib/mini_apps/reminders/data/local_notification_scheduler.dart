@@ -2,6 +2,7 @@ import '../../../core/notifications/app_notifier.dart';
 import '../../../core/notifications/notification_button.dart';
 import '../../../core/notifications/notification_request.dart';
 import '../../../core/storage/key_value_store.dart';
+import '../logic/escalation_plan.dart';
 import '../logic/notification_response.dart';
 import '../logic/reminder_actions.dart';
 import 'reminder.dart';
@@ -39,6 +40,7 @@ class LocalNotificationScheduler implements ReminderScheduler {
           channelName: ping.level == 0 ? 'Reminders' : 'Follow-up nudges',
           channelDescription: 'Reminders that follow up until you answer',
           important: ping.level == 0,
+          ongoing: ping.level == nudgeGaps.length - 1,
           buttons: _reminderButtons,
           payload: '${reminder.id}',
         ),
