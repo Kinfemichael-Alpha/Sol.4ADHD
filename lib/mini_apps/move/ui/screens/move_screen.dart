@@ -10,6 +10,7 @@ import '../../logic/move_end_cue.dart';
 import '../../logic/move_session.dart';
 import 'just_start_screen.dart';
 import 'move_focus_screen.dart';
+import 'camera_launcher.dart';
 import 'move_form_tips_screen.dart';
 import 'move_view.dart';
 import 'work_together_screen.dart';
@@ -107,6 +108,7 @@ class _MoveScreenState extends State<MoveScreen> with WidgetsBindingObserver {
             onFocus: () => _open(MoveView.focus),
             onShowFormTips: () => _open(MoveView.formTips),
             onWorkTogether: () => _open(MoveView.workTogether),
+            onCamera: () => openCameraCounter(context, controller.increment),
           ),
       },
     );

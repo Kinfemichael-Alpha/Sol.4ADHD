@@ -9,11 +9,9 @@ class CameraCountScreen extends StatefulWidget {
   const CameraCountScreen({
     super.key,
     required this.source,
-    required this.onUseManual,
   });
 
   final CameraPoseSource source;
-  final VoidCallback onUseManual;
 
   @override
   State<CameraCountScreen> createState() => _CameraCountScreenState();
@@ -32,7 +30,12 @@ class _CameraCountScreenState extends State<CameraCountScreen> {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    return Scaffold(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) Navigator.of(context).pop(_controller.counter.count);
+      },
+      child: Scaffold(
       appBar: AppBar(title: const Text('Camera counter')),
       body: ListenableBuilder(
         listenable: _controller,
@@ -52,10 +55,11 @@ class _CameraCountScreenState extends State<CameraCountScreen> {
               poseNotDetected: _controller.poseNotDetected,
               onStart: _controller.start,
               onStop: _controller.stop,
-              onUseManual: widget.onUseManual,
+              onUseManual: () => Navigator.of(context).pop(_controller.counter.count),
             ),
           ],
         ),
+      ),
       ),
     );
   }

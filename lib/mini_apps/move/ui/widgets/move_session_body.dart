@@ -18,6 +18,7 @@ class MoveSessionBody extends StatelessWidget {
     required this.onJustStart,
     required this.onFocus,
     required this.onWorkTogether,
+    required this.onCamera,
     required this.onShowFormTips,
   });
 
@@ -27,6 +28,7 @@ class MoveSessionBody extends StatelessWidget {
   final VoidCallback onJustStart;
   final VoidCallback onFocus;
   final VoidCallback onWorkTogether;
+  final VoidCallback onCamera;
   final VoidCallback onShowFormTips;
 
   Future<void> _setGoal(String value) async {
@@ -85,6 +87,13 @@ class MoveSessionBody extends StatelessWidget {
               child: const Text('Undo'),
             ),
             const SizedBox(height: Spacing.sm),
+            if (controller.session.exercise == MoveExercise.pushUp) ...[
+              OutlinedButton(
+                onPressed: onCamera,
+                child: const Text('Count with camera (beta)'),
+              ),
+              const SizedBox(height: Spacing.sm),
+            ],
             OutlinedButton(
               onPressed: onJustStart,
               child: const Text('Just 2 minutes'),
