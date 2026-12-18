@@ -12,6 +12,8 @@ Read `prompts/000-master.md` first. Then do these in order. One PR open at a tim
 8. `028` — Visual Timer spoken time labels. You now own `lib/mini_apps/visual_timer/**` and `test/mini_apps/visual_timer/**`.
 9. `029` — end-to-end flow tests (new files in `test/flows/` only).
 10. `030` — F-Droid metadata and store text (text files only).
+11. `031` — Visual Timer end-of-timer sound and vibration.
+12. `032` — Move accessibility pass (UI and tests only).
 
 Rules for every step:
 - `git fetch origin main` and branch from `origin/main` before starting a step.
