@@ -12,7 +12,6 @@ typedef NotificationResponseHandler = void Function(NotificationResponse respons
 
 class AppNotifier {
   AppNotifier({required this.onForeground, required this.onBackground, this.store});
-
   final NotificationResponseHandler onForeground;
   final NotificationResponseHandler onBackground;
   final KeyValueStore? store;
