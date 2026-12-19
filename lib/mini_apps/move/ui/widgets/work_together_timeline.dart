@@ -35,19 +35,25 @@ class WorkTogetherTimeline extends StatelessWidget {
           child: Row(
             children: [
               for (final checkpoint in session.checkpoints)
-                Padding(
-                  padding: const EdgeInsets.only(right: Spacing.sm),
-                  child: Column(
-                    children: [
-                      Text('${checkpoint.minute} min'),
-                      FilterChip(
-                        label: Text(checkpoint.label),
-                        selected: ticked.contains(checkpoint.minute),
-                        onSelected: session.isReached(checkpoint)
-                            ? (_) => onTick(checkpoint.minute)
-                            : null,
-                      ),
-                    ],
+                Semantics(
+                  label:
+                      '${checkpoint.minute} minutes, ${checkpoint.label}, ${ticked.contains(checkpoint.minute) ? 'ticked' : 'not yet reached'}',
+                  excludeSemantics: true,
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: Spacing.sm),
+                    child: Column(
+                      children: [
+                        Text('${checkpoint.minute} min'),
+                        FilterChip(
+                          label: Text(checkpoint.label),
+                          selected: ticked.contains(checkpoint.minute),
+                          materialTapTargetSize: MaterialTapTargetSize.padded,
+                          onSelected: session.isReached(checkpoint)
+                              ? (_) => onTick(checkpoint.minute)
+                              : null,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
             ],

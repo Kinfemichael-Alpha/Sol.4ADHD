@@ -86,13 +86,23 @@ class _JustStartScreenState extends State<JustStartScreen>
           ),
         ),
         const SizedBox(height: Spacing.xl),
-        Center(child: Text(_timer.clockText, style: text.displayLarge)),
-        if (_timer.phase == JustStartPhase.running)
-          Center(
-            child: Text(
-              spokenRemaining(Duration(seconds: _timer.remainingSeconds)),
-            ),
+        Semantics(
+          label: _timer.phase == JustStartPhase.running
+              ? spokenRemaining(Duration(seconds: _timer.remainingSeconds))
+              : _timer.clockText,
+          excludeSemantics: true,
+          child: Column(
+            children: [
+              Center(child: Text(_timer.clockText, style: text.displayLarge)),
+              if (_timer.phase == JustStartPhase.running)
+                Center(
+                  child: Text(
+                    spokenRemaining(Duration(seconds: _timer.remainingSeconds)),
+                  ),
+                ),
+            ],
           ),
+        ),
         const SizedBox(height: Spacing.lg),
         JustStartTimerControls(
           phase: _timer.phase,
