@@ -11,6 +11,7 @@ import '../core/theme/light_theme.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/settings/settings_screen.dart';
+import 'home_card/small_step_card.dart';
 import 'home_widget/widget_sync_listener.dart';
 import 'routes.dart';
 import 'share/share_listener.dart';
@@ -32,6 +33,15 @@ class SolnestApp extends StatelessWidget {
   final HomeWidgetSink widgetSink;
   final HandoffInbox _inbox = HandoffInbox();
   final _navigatorKey = GlobalKey<NavigatorState>();
+
+  Widget? _smallStepCard(BuildContext context, NestController controller) {
+    final app = controller.registry.byId('first_step');
+    if (app == null || !controller.isInstalled('first_step')) return null;
+    return SmallStepCard(
+      store: controller.store,
+      onOpen: () => openMiniApp(context, app),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -72,6 +82,7 @@ class SolnestApp extends StatelessWidget {
               controller: controller,
               onOpenLibrary: () => openLibrary(context, controller),
               onOpenMiniApp: (app) => openMiniApp(context, app),
+              todayCard: _smallStepCard(context, controller),
               onOpenReview: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(builder: (_) => WeeklyReviewScreen(store: controller.store)),
               ),
