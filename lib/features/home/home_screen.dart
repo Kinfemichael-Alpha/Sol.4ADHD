@@ -16,6 +16,7 @@ class HomeScreen extends StatelessWidget {
     required this.onOpenMiniApp,
     required this.onOpenSettings,
     required this.onOpenReview,
+    this.todayCard,
   });
 
   final NestController controller;
@@ -23,6 +24,7 @@ class HomeScreen extends StatelessWidget {
   final ValueChanged<MiniApp> onOpenMiniApp;
   final VoidCallback onOpenSettings;
   final VoidCallback onOpenReview;
+  final Widget? todayCard;
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +36,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             NestHeader(onOpenSettings: onOpenSettings, onOpenReview: onOpenReview),
             const SizedBox(height: Spacing.xl),
+            if (todayCard != null) ...[todayCard!, const SizedBox(height: Spacing.xl)],
             if (installed.isEmpty) const EmptyNest(),
             if (installed.isNotEmpty)
               GridView.count(
