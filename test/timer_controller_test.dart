@@ -30,4 +30,24 @@ void main() {
     expect(timer.remaining, 900);
     expect(timer.running, isFalse);
   });
+
+  test('fires the finish callback once at zero', () {
+    var cues = 0;
+    final timer = TimerController(minutes: 1, onFinished: () => cues++);
+    timer.toggle();
+    for (var i = 0; i < 60; i++) {
+      timer.tick();
+    }
+    expect(cues, 1);
+    timer.tick();
+    expect(cues, 1);
+  });
+
+  test('does not fire when restored already finished', () {
+    var cues = 0;
+    final timer = TimerController(minutes: 0, onFinished: () => cues++);
+    timer.tick();
+    expect(cues, 0);
+    expect(timer.finished, isTrue);
+  });
 }
