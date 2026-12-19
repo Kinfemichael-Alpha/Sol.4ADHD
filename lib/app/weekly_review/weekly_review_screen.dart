@@ -38,6 +38,8 @@ class WeeklyReviewScreen extends StatelessWidget {
             children: [
               Text('Last 7 days', style: text.titleMedium),
               const SizedBox(height: 12),
+              Text(data.sentence, style: text.bodyLarge),
+              const SizedBox(height: 16),
               Text('${data.wins} wins noted', style: text.bodyLarge),
               const SizedBox(height: 8),
               Text('${data.checkIns} habit check-ins', style: text.bodyLarge),

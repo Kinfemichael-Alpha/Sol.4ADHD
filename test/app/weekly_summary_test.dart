@@ -46,4 +46,14 @@ void main() {
     );
     expect(s.moveSessions, 2);
   });
+
+  test('sentence covers the empty week and lists what happened', () {
+    const empty = WeeklySummary(wins: 0, checkIns: 0);
+    expect(empty.sentence, startsWith('Nothing logged yet'));
+    const one = WeeklySummary(wins: 1, checkIns: 0);
+    expect(one.sentence, 'This week you logged 1 win.');
+    const many = WeeklySummary(wins: 2, checkIns: 3, moveSessions: 1);
+    expect(many.sentence,
+        'This week you logged 2 wins, 3 habit check-ins and 1 Move session.');
+  });
 }
