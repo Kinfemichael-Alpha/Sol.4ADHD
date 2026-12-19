@@ -53,6 +53,7 @@ class _WorkTogetherSetupState extends State<WorkTogetherSetup> {
               ChoiceChip(
                 label: Text('$minutes min'),
                 selected: _minutes == minutes,
+                materialTapTargetSize: MaterialTapTargetSize.padded,
                 onSelected: (_) => setState(() => _minutes = minutes),
               ),
           ],

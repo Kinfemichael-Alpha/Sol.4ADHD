@@ -64,6 +64,7 @@ class _MoveFocusSetupViewState extends State<MoveFocusSetupView> {
                 (minutes) => ChoiceChip(
                   label: Text('$minutes min'),
                   selected: !_customSelected && timer.minutes == minutes,
+                  materialTapTargetSize: MaterialTapTargetSize.padded,
                   onSelected: (_) {
                     timer.selectMinutes(minutes);
                     setState(() => _customSelected = false);
