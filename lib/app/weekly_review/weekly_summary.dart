@@ -12,6 +12,25 @@ class WeeklySummary {
   final int wins;
   final int checkIns;
   final int moveSessions;
+
+  int get total => wins + checkIns + moveSessions;
+
+  /// One plain sentence for the top of the review. Never compares with
+  /// anyone else and never judges a low week.
+  String get sentence {
+    if (total == 0) return 'Nothing logged yet this week. One small step is enough to start.';
+    final parts = [
+      if (wins > 0) '$wins ${wins == 1 ? 'win' : 'wins'}',
+      if (checkIns > 0) '$checkIns habit ${checkIns == 1 ? 'check-in' : 'check-ins'}',
+      if (moveSessions > 0) '$moveSessions Move ${moveSessions == 1 ? 'session' : 'sessions'}',
+    ];
+    return 'This week you logged ${_join(parts)}.';
+  }
+}
+
+String _join(List<String> parts) {
+  if (parts.length == 1) return parts.first;
+  return '${parts.sublist(0, parts.length - 1).join(', ')} and ${parts.last}';
 }
 
 const countedHabitStatuses = {'done', 'tiny'};
