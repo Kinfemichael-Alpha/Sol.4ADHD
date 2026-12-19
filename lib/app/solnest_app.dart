@@ -12,6 +12,7 @@ import '../features/home/home_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/settings/settings_screen.dart';
 import 'home_card/small_step_card.dart';
+import 'home_card/today_wins_line.dart';
 import 'home_widget/widget_sync_listener.dart';
 import 'routes.dart';
 import 'share/share_listener.dart';
@@ -40,6 +41,14 @@ class SolnestApp extends StatelessWidget {
     return SmallStepCard(
       store: controller.store,
       onOpen: () => openMiniApp(context, app),
+    );
+  }
+
+  Widget? _todayCard(BuildContext context, NestController controller) {
+    final step = _smallStepCard(context, controller);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [TodayWinsLine(store: controller.store), if (step != null) step],
     );
   }
 
@@ -82,7 +91,7 @@ class SolnestApp extends StatelessWidget {
               controller: controller,
               onOpenLibrary: () => openLibrary(context, controller),
               onOpenMiniApp: (app) => openMiniApp(context, app),
-              todayCard: _smallStepCard(context, controller),
+              todayCard: _todayCard(context, controller),
               onOpenReview: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(builder: (_) => WeeklyReviewScreen(store: controller.store)),
               ),
