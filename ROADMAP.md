@@ -94,7 +94,7 @@
 
 **በሁሉም ማያ ገጽ**
 - [x] 4.1.13 Resume ላይ ማደስ በ Brain Dump፣ First Step፣ Visual Timer እና Wins (R፤ Wins ለ R፣ ሌሎቹ በ A/B ለየራሳቸው)
-- [ ] 4.1.14 Visual Timer መጨረሻ ላይ ድምፅና ንዝረት (B-ለ Move፤ Visual Timer በR) — Move ተሠርቷል፤ Visual Timer ገና — Move ክፍል PR #59፤ Visual Timer ክፍል ገና (Agent A 031)
+- [x] 4.1.14 Visual Timer መጨረሻ ላይ ድምፅና ንዝረት — Move PR #59፣ Visual Timer PR #80
 - [x] 4.1.15 Accessibility፦ TalkBack መለያዎች፣ large font፣ reduce motion፣ contrast (R)
 - [x] 4.1.16 Welcome ላይ Skip አማራጭ (R)
 - [x] 4.1.17 የ120 መስመር ገደብ ለ `test/` ላይም ይፈተሽ (R፤ `tool/check_architecture.dart`)
@@ -108,7 +108,7 @@
 - [ ] 4.2.3 **Undo**፦ Done፣ Delete እና Remove ላይ ለ5 ሰከንድ "ቀልብስ" (R፤ ለ Habits A) — Reminders እና Habits ተሠርተዋል
 - [x] 4.2.4 **Export / Import (JSON)**፦ ያለ አገልጋይ፣ ሁሉም ዳታ (R)
 - [x] 4.2.5 **Core notification service**፦ scheduler ከ `mini_apps/reminders` ወደ `lib/core/` (R)። ይህ Habits (A) ማሳወቂያ እንዲልክ ያስችላል፤ mini apps አይተዋወቁም።
-- [ ] 4.2.6 **End-to-end ሙከራ** ለዋና ፍሰት (ዌልካም → ዋና → ማስታወሻ → Done) (R)
+- [x] 4.2.6 **End-to-end ሙከራ** ለዋና ፍሰት (ዌልካም → ዋና → ማስታወሻ → Done) — `test/flows/` ተዋህዷል
 - [ ] 4.2.7 **ጽሑፎችን ወደ ARB ፋይሎች** ማውጣት ለወደፊት ትርጉም (R፤ ዝቅተኛ ቅድሚያ)
 
 ### 4.3 አዲስ ባህሪያት
@@ -126,7 +126,7 @@
 **ትኩረት (ADHD)**
 - [x] 4.3.7 **Silent focus timer**፦ Pomodoro የለም፤ ጸጥ ያለ፣ ያለ ማቋረጥ (B)
 - [x] 4.3.8 **Body doubling**፦ ቀላል የጊዜ መስመር ከ offline ambient ድምፅ ጋር (B) — የጊዜ መስመሩ ተሠርቷል፤ ድምፅ በኋላ (Claude)
-- [ ] 4.3.9 **Visual timer ቃል ያለው ሰዓት**፦ "ቀርቷል" በቃል (B፤ Visual Timer በR) — Move ተሠርቷል፤ Visual Timer ገና (028) — Move ክፍል PR #60፤ Visual Timer ክፍል ገና (Agent A 028)
+- [x] 4.3.9 **Visual timer ቃል ያለው ሰዓት**፦ "ቀርቷል" በቃል — Move PR #60፣ Visual Timer (028) ተዋህዷል
 
 **ዕለታዊ ዑደት**
 - [x] 4.3.10 **Routine builder**፦ የጠዋት/የማታ ቅደም ተከተል checklist (A፤ ከ H2 ጋር)
@@ -140,6 +140,7 @@
 **Move**
 - [x] 4.3.15 **Form tips (offline)**፦ push-up መመሪያ ጽሑፍ እና ምስል፣ ያለ ፍርድ (B)
 - [x] 4.3.16 **Personal bests**፦ የራስ ምርጥ ቁጥር፣ ከሰዎች ጋር ንጽጽር የለም (B)
+- [x] 4.3.18 **Today small win line**: Home shows "Today you finished N things" only when N > 0, no penalty at zero (PR #85)
 
 **ለማቆየት**
 - [x] 4.3.17 **Gift a day**፦ ምንም ያልተሠራበት ቀን ላይ ነጻ "ዕረፍት" (A፤ ከ freeze ጋር)
