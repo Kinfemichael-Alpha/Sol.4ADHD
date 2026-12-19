@@ -75,8 +75,8 @@
 ### 4.1 ከአሁኑ አፕ መስተካከል ያለበት
 
 **Reminders**
-- [ ] 4.1.1 ተመሳሳይ ማሳሰቢያ እንዳይደገም፤ ጽሑፍ ይለዋወጣል (R)
-- [ ] 4.1.2 የመጨረሻው ማሳሰቢያ ongoing ይሁን ወይም ዳግም ይታይ (R)
+- [x] 4.1.1 ተመሳሳይ ማሳሰቢያ እንዳይደገም፤ ጽሑፍ ይለዋወጣል (R)
+- [x] 4.1.2 የመጨረሻው ማሳሰቢያ ongoing ይሁን ወይም ዳግም ይታይ (R) — PR #76 (የመጨረሻው ማሳሰቢያ ongoing)
 - [x] 4.1.3 ዝርዝሩ ላይ Delete አዝራር ይጨመር (`remove()` ቀድሞ አለ) (R)
 - [x] 4.1.4 ማስታወሻ ማርትዕ (ጽሑፍና ሰዓት) (R)
 - [x] 4.1.5 ID ግጭት ይወገድ፤ በሰከንድ ፈንታ ቆጣሪ (R)
@@ -90,11 +90,11 @@
 
 **Move**
 - [x] 4.1.11 Plank ቆጣሪ ወደ ዳራ ሲሄድ ባህሪ ተረጋግጦ ይስተካከል (B)
-- [ ] 4.1.12 H4 ካሜራ፦ ML Kit ጥቅል ይጨመር፤ ያለ ያ ቆጠራ አይሠራም (B፤ pubspec በR)
+- [x] 4.1.12 H4 ካሜራ፦ ML Kit ጥቅል ይጨመር፤ ያለ ያ ቆጠራ አይሠራም (B፤ pubspec በR) — PR #71 (ML Kit push-up ቆጠራ፤ በስልክ ገና አልተፈተነም)
 
 **በሁሉም ማያ ገጽ**
 - [x] 4.1.13 Resume ላይ ማደስ በ Brain Dump፣ First Step፣ Visual Timer እና Wins (R፤ Wins ለ R፣ ሌሎቹ በ A/B ለየራሳቸው)
-- [ ] 4.1.14 Visual Timer መጨረሻ ላይ ድምፅና ንዝረት (B-ለ Move፤ Visual Timer በR) — Move ተሠርቷል፤ Visual Timer ገና
+- [ ] 4.1.14 Visual Timer መጨረሻ ላይ ድምፅና ንዝረት (B-ለ Move፤ Visual Timer በR) — Move ተሠርቷል፤ Visual Timer ገና — Move ክፍል PR #59፤ Visual Timer ክፍል ገና (Agent A 031)
 - [x] 4.1.15 Accessibility፦ TalkBack መለያዎች፣ large font፣ reduce motion፣ contrast (R)
 - [x] 4.1.16 Welcome ላይ Skip አማራጭ (R)
 - [x] 4.1.17 የ120 መስመር ገደብ ለ `test/` ላይም ይፈተሽ (R፤ `tool/check_architecture.dart`)
@@ -126,7 +126,7 @@
 **ትኩረት (ADHD)**
 - [x] 4.3.7 **Silent focus timer**፦ Pomodoro የለም፤ ጸጥ ያለ፣ ያለ ማቋረጥ (B)
 - [x] 4.3.8 **Body doubling**፦ ቀላል የጊዜ መስመር ከ offline ambient ድምፅ ጋር (B) — የጊዜ መስመሩ ተሠርቷል፤ ድምፅ በኋላ (Claude)
-- [ ] 4.3.9 **Visual timer ቃል ያለው ሰዓት**፦ "ቀርቷል" በቃል (B፤ Visual Timer በR) — Move ተሠርቷል፤ Visual Timer ገና (028)
+- [ ] 4.3.9 **Visual timer ቃል ያለው ሰዓት**፦ "ቀርቷል" በቃል (B፤ Visual Timer በR) — Move ተሠርቷል፤ Visual Timer ገና (028) — Move ክፍል PR #60፤ Visual Timer ክፍል ገና (Agent A 028)
 
 **ዕለታዊ ዑደት**
 - [x] 4.3.10 **Routine builder**፦ የጠዋት/የማታ ቅደም ተከተል checklist (A፤ ከ H2 ጋር)
