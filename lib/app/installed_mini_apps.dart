@@ -1,5 +1,6 @@
 import '../core/mini_app/mini_app.dart';
 import '../mini_apps/brain_dump/brain_dump_mini_app.dart';
+import '../mini_apps/did_i_do_it/did_i_do_it_mini_app.dart';
 import '../mini_apps/first_step/first_step_mini_app.dart';
 import '../mini_apps/habits/habits_mini_app.dart';
 import '../mini_apps/move/move_mini_app.dart';
@@ -15,4 +16,5 @@ List<MiniApp> buildMiniApps() => [
       habitsMiniApp,
       moveMiniApp,
       winsMiniApp,
+      didIDoItMiniApp,
     ];
