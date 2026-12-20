@@ -35,4 +35,20 @@ void main() {
       isNull,
     );
   });
+
+  test('current task shows only while a step is in progress', () {
+    const running = FirstStepSnapshot(
+      task: ' Tax form ',
+      steps: ['Find the form'],
+      started: true,
+    );
+    expect(currentTask(running), 'Tax form');
+    const done = FirstStepSnapshot(
+      task: 'Tax form',
+      steps: ['Find the form'],
+      index: 1,
+      started: true,
+    );
+    expect(currentTask(done), isNull);
+  });
 }
