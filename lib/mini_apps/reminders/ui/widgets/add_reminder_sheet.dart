@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/spacing.dart';
 import '../../../../core/widgets/sun_button.dart';
 import '../../logic/quick_times.dart';
+import 'leave_by_sheet.dart';
 
 class NewReminder {
   const NewReminder(this.text, this.due);
@@ -52,6 +53,22 @@ class _AddReminderSheetState extends State<_AddReminderSheet> {
     setState(() => _due = DateTime(date.year, date.month, date.day, time.hour, time.minute));
   }
 
+  Future<void> _pickLeaveBy() async {
+    final now = DateTime.now();
+    final date = await showDatePicker(
+      context: context,
+      initialDate: now,
+      firstDate: now,
+      lastDate: now.add(const Duration(days: 365)),
+    );
+    if (date == null || !mounted) return;
+    final time = await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(now));
+    if (time == null || !mounted) return;
+    final event = DateTime(date.year, date.month, date.day, time.hour, time.minute);
+    final start = await showLeaveBySheet(context, event);
+    if (start != null) setState(() => _due = start);
+  }
+
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
@@ -76,6 +93,7 @@ class _AddReminderSheetState extends State<_AddReminderSheet> {
                   onSelected: (_) => setState(() => _due = q.resolve(DateTime.now())),
                 ),
               ActionChip(label: const Text('Pick a time'), onPressed: _pickCustom),
+              ActionChip(label: const Text('Leave by...'), onPressed: _pickLeaveBy),
             ],
           ),
           const SizedBox(height: Spacing.lg),
