@@ -2,6 +2,7 @@ package app.solnest.solnest
 
 import android.content.Context
 import android.content.Intent
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import io.flutter.embedding.android.FlutterActivity
@@ -13,6 +14,7 @@ class MainActivity : FlutterActivity() {
     private var sharedText: String? = null
     private var tts: TextToSpeech? = null
     private var ttsReady = false
+    private var ambient: MediaPlayer? = null
     private val pendingSpeech = mutableListOf<Pair<String, MethodChannel.Result>>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,6 +34,7 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         registerWidgetChannel(flutterEngine)
         registerSpeechChannel(flutterEngine)
+        registerAmbientChannel(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "solnest/share")
             .setMethodCallHandler { call, result ->
                 if (call.method == "takeSharedText") {
@@ -111,6 +114,31 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    private fun registerAmbientChannel(engine: FlutterEngine) {
+        MethodChannel(engine.dartExecutor.binaryMessenger, "solnest/ambient")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "start" -> {
+                        if (ambient == null) {
+                            ambient = MediaPlayer.create(this, R.raw.focus_rain)?.apply {
+                                isLooping = true
+                                setVolume(0.25f, 0.25f)
+                            }
+                        }
+                        ambient?.start()
+                        result.success(ambient != null)
+                    }
+                    "stop" -> {
+                        ambient?.stop()
+                        ambient?.release()
+                        ambient = null
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
     private fun readShare(intent: Intent?) {
         if (intent?.action != Intent.ACTION_SEND) return
         if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
@@ -127,6 +155,9 @@ class MainActivity : FlutterActivity() {
     override fun onDestroy() {
         tts?.shutdown()
         tts = null
+        ambient?.stop()
+        ambient?.release()
+        ambient = null
         super.onDestroy()
     }
 
