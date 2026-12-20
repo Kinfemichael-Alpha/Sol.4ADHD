@@ -16,8 +16,7 @@ import '../features/home/home_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/settings/settings_screen.dart';
 import 'app_bindings.dart';
-import 'home_card/small_step_card.dart';
-import 'home_card/today_wins_line.dart';
+import 'home_card/today_card.dart';
 import 'routes.dart';
 import 'weekly_review/weekly_review_screen.dart';
 
@@ -44,24 +43,16 @@ class SolnestApp extends StatelessWidget {
   final HandoffInbox _inbox = HandoffInbox();
   final _navigatorKey = GlobalKey<NavigatorState>();
 
-  Widget? _smallStepCard(BuildContext context, NestController controller) {
-    final app = controller.registry.byId('first_step');
-    if (app == null || !controller.isInstalled('first_step')) return null;
-    return SmallStepCard(
-      store: controller.store,
-      onOpen: () => openMiniApp(context, app),
-      readAloud: settings.readAloud,
-      onRead: (text) => _speaker.read(text, enabled: settings.readAloud),
-    );
-  }
-
-  Widget? _todayCard(BuildContext context, NestController controller) {
-    final step = _smallStepCard(context, controller);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [TodayWinsLine(store: controller.store), if (step != null) step],
-    );
-  }
+  Widget _todayCard(BuildContext context, NestController controller) => TodayCard(
+        store: controller.store,
+        showFirstStep: controller.isInstalled('first_step'),
+        onOpenFirstStep: () {
+          final app = controller.registry.byId('first_step');
+          if (app != null) openMiniApp(context, app);
+        },
+        readAloud: settings.readAloud,
+        onRead: (text) => _speaker.read(text, enabled: settings.readAloud),
+      );
 
   @override
   Widget build(BuildContext context) {
