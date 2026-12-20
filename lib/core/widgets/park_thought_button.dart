@@ -10,24 +10,10 @@ class ParkThoughtButton extends StatelessWidget {
   final Color? color;
 
   Future<void> _park(BuildContext context, ParkThought park) async {
-    final controller = TextEditingController();
     final text = await showDialog<String>(
       context: context,
-      builder: (dialog) => AlertDialog(
-        title: const Text('Park a thought'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          maxLength: 200,
-          decoration: const InputDecoration(hintText: 'It will wait in Brain Dump'),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(dialog), child: const Text('Cancel')),
-          TextButton(onPressed: () => Navigator.pop(dialog, controller.text), child: const Text('Park it')),
-        ],
-      ),
+      builder: (_) => const _ParkDialog(),
     );
-    controller.dispose();
     if (text == null || text.trim().isEmpty) return;
     final saved = await park(text);
     if (saved && context.mounted) {
@@ -44,6 +30,43 @@ class ParkThoughtButton extends StatelessWidget {
     return TextButton(
       onPressed: () => _park(context, park),
       child: Text('Park a thought', style: TextStyle(color: color)),
+    );
+  }
+}
+
+class _ParkDialog extends StatefulWidget {
+  const _ParkDialog();
+
+  @override
+  State<_ParkDialog> createState() => _ParkDialogState();
+}
+
+class _ParkDialogState extends State<_ParkDialog> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Park a thought'),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLength: 200,
+        decoration: const InputDecoration(hintText: 'It will wait in Brain Dump'),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(
+          onPressed: () => Navigator.pop(context, _controller.text),
+          child: const Text('Park it'),
+        ),
+      ],
     );
   }
 }
