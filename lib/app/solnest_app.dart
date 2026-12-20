@@ -7,10 +7,12 @@ import '../core/settings/app_settings.dart';
 import '../core/share/shared_text_source.dart';
 import '../core/widget/home_widget_sink.dart';
 import '../core/theme/dark_theme.dart';
+import '../core/theme/spacing.dart';
 import '../core/theme/light_theme.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/settings/settings_screen.dart';
+import 'home_card/just_start_card.dart';
 import 'home_card/small_step_card.dart';
 import 'home_card/today_wins_line.dart';
 import 'home_widget/widget_sync_listener.dart';
@@ -48,7 +50,11 @@ class SolnestApp extends StatelessWidget {
     final step = _smallStepCard(context, controller);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [TodayWinsLine(store: controller.store), if (step != null) step],
+      children: [
+        TodayWinsLine(store: controller.store),
+        if (step != null) ...[step, const SizedBox(height: Spacing.md)],
+        const JustStartCard(),
+      ],
     );
   }
 
