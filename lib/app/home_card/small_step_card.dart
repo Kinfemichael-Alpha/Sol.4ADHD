@@ -20,6 +20,7 @@ class SmallStepCard extends StatefulWidget {
 
 class _SmallStepCardState extends State<SmallStepCard> with WidgetsBindingObserver {
   String? _step;
+  String? _task;
 
   @override
   void initState() {
@@ -37,7 +38,10 @@ class _SmallStepCardState extends State<SmallStepCard> with WidgetsBindingObserv
     await widget.store.refresh();
     final snapshot = await FirstStepRepository(widget.store).load();
     if (!mounted) return;
-    setState(() => _step = currentStep(snapshot));
+    setState(() {
+      _step = currentStep(snapshot);
+      _task = currentTask(snapshot);
+    });
   }
 
   @override
@@ -54,9 +58,11 @@ class _SmallStepCardState extends State<SmallStepCard> with WidgetsBindingObserv
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Today's small step", style: text.titleMedium),
+          Text(_task == null ? "Today's small step" : 'Welcome back', style: text.titleMedium),
           const SizedBox(height: Spacing.sm),
-          Text(step ?? 'Pick one small step you can do today.'),
+          if (_task != null) Text('You were working on: $_task'),
+          if (_task != null) const SizedBox(height: Spacing.xs),
+          Text(step == null ? 'Pick one small step you can do today.' : 'Next tiny step: $step'),
           const SizedBox(height: Spacing.sm),
           TextButton(
             onPressed: widget.onOpen,

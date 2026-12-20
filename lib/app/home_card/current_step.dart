@@ -8,3 +8,10 @@ String? currentStep(FirstStepSnapshot snapshot) {
   final step = snapshot.steps[snapshot.index].trim();
   return step.isEmpty ? null : step;
 }
+
+/// The task name for the step in progress, or null when there is none.
+String? currentTask(FirstStepSnapshot snapshot) {
+  if (currentStep(snapshot) == null) return null;
+  final task = snapshot.task.trim();
+  return task.isEmpty ? null : task;
+}
