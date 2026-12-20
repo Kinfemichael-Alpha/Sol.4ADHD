@@ -141,6 +141,14 @@
 - [x] 4.3.15 **Form tips (offline)**፦ push-up መመሪያ ጽሑፍ እና ምስል፣ ያለ ፍርድ (B)
 - [x] 4.3.16 **Personal bests**፦ የራስ ምርጥ ቁጥር፣ ከሰዎች ጋር ንጽጽር የለም (B)
 - [x] 4.3.18 **Today small win line**: Home shows "Today you finished N things" only when N > 0, no penalty at zero (PR #85)
+- [ ] 4.3.19 **General Just Start 2 minutes card** on Home for any task (B3)
+- [ ] 4.3.20 **Re-entry card**: "You were doing X. Next tiny step is Y." from local last-action state (B11)
+- [ ] 4.3.21 **Leave-by calculator** in Reminders: deadline minus prep minus travel (B4)
+- [ ] 4.3.22 **Personal duration memory**: actual timer durations kept on the phone only, shown as "last time this took X" (B13)
+- [ ] 4.3.23 **Did I do it?** new mini app: one-tap confirmations for door, stove, meds, keys (B8)
+- [ ] 4.3.24 **Brain Dump to Next Action** rule-based templates, no AI, via HandoffInbox (B2)
+- [ ] 4.3.25 **Bills** new mini app on the Reminders engine; a note instead of a proof photo (B16)
+- [ ] 4.3.26 **Distraction parking lot** button inside timer and focus screens (B1+B10)
 
 **ለማቆየት**
 - [x] 4.3.17 **Gift a day**፦ ምንም ያልተሠራበት ቀን ላይ ነጻ "ዕረፍት" (A፤ ከ freeze ጋር)
