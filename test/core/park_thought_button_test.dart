@@ -31,7 +31,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Buy milk');
     await tester.tap(find.text('Park it'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     expect(parked, ['Buy milk']);
     expect(find.text('Parked. Back to what you were doing.'), findsOneWidget);
   });
