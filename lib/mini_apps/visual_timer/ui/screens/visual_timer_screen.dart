@@ -7,11 +7,13 @@ import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/spacing.dart';
 import '../../../../core/theme/typography.dart';
 import '../../../../core/widgets/sun_button.dart';
+import '../../data/duration_memory.dart';
 import '../../logic/spoken_remaining.dart';
 import '../../logic/timer_controller.dart';
 import '../../logic/timer_end_cue.dart';
 import '../widgets/preset_row.dart';
 import '../widgets/sun_dial.dart';
+import '../widgets/typical_line.dart';
 
 class VisualTimerScreen extends StatefulWidget {
   const VisualTimerScreen({super.key});
@@ -23,6 +25,7 @@ class VisualTimerScreen extends StatefulWidget {
 class _VisualTimerScreenState extends State<VisualTimerScreen> {
   TimerController? _controller;
   TimerEndCue? _cue;
+  DurationMemory? _memory;
   Timer? _ticker;
 
   @override
@@ -32,11 +35,17 @@ class _VisualTimerScreenState extends State<VisualTimerScreen> {
     try {
       final scope = AppScope.of(context);
       _cue = TimerEndCue(scope.store);
+      _memory = DurationMemory(scope.store);
     } catch (_) {
       _cue = null;
     }
-    _controller = TimerController(onGoalReached: () => _cue?.play());
+    _controller = TimerController(onGoalReached: _onGoal);
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _controller?.tick());
+  }
+
+  void _onGoal() {
+    _cue?.play();
+    _memory?.record(_controller!.minutes);
   }
 
   @override
@@ -87,6 +96,7 @@ class _VisualTimerScreenState extends State<VisualTimerScreen> {
                     controller.finished ? 'Well done.' : 'A full circle is 60 minutes',
                     style: lexend(13, FontWeight.w400, SolnestColors.nightMuted),
                   ),
+                  TypicalLine(memory: _memory, controller: controller),
                   const SizedBox(height: Spacing.xl),
                   PresetRow(controller: controller),
                   const Spacer(),
