@@ -9,6 +9,7 @@ import '../mini_apps/wins/wins_mini_app.dart';
 import '../mini_apps/care/care_mini_app.dart';
 import '../mini_apps/bills/bills_mini_app.dart';
 import '../mini_apps/steady/steady_mini_app.dart';
+import '../mini_apps/rhythm/rhythm_mini_app.dart';
 
 List<MiniApp> buildMiniApps() => [
       firstStepMiniApp,
@@ -21,4 +22,5 @@ List<MiniApp> buildMiniApps() => [
       careMiniApp,
       billsMiniApp,
       steadyMiniApp,
+      rhythmMiniApp,
     ];
