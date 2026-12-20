@@ -4,6 +4,7 @@ import '../storage/key_value_store.dart';
 import 'handoff_inbox.dart';
 
 typedef OpenMiniApp = void Function(BuildContext context, String id);
+typedef ParkThought = Future<bool> Function(String text);
 
 class AppScope extends InheritedWidget {
   const AppScope({
@@ -11,12 +12,14 @@ class AppScope extends InheritedWidget {
     required this.store,
     required this.inbox,
     required this.openMiniApp,
+    this.parkThought,
     required super.child,
   });
 
   final KeyValueStore store;
   final HandoffInbox inbox;
   final OpenMiniApp openMiniApp;
+  final ParkThought? parkThought;
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();

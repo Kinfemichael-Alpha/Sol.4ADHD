@@ -6,6 +6,7 @@ import '../../../../core/mini_app/app_scope.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/spacing.dart';
 import '../../../../core/theme/typography.dart';
+import '../../../../core/widgets/park_thought_button.dart';
 import '../../../../core/widgets/sun_button.dart';
 import '../../data/duration_memory.dart';
 import '../../logic/spoken_remaining.dart';
@@ -104,6 +105,7 @@ class _VisualTimerScreenState extends State<VisualTimerScreen> {
                     label: controller.running ? 'Pause' : 'Start',
                     onPressed: controller.finished ? null : controller.toggle,
                   ),
+                  const ParkThoughtButton(color: SolnestColors.nightText),
                   TextButton(
                     onPressed: controller.reset,
                     child: const Text('Reset', style: TextStyle(color: SolnestColors.nightText)),

@@ -18,6 +18,7 @@ import 'home_card/today_wins_line.dart';
 import 'home_widget/widget_sync_listener.dart';
 import 'routes.dart';
 import 'share/share_listener.dart';
+import 'share/shared_thought.dart';
 import 'weekly_review/weekly_review_screen.dart';
 
 class SolnestApp extends StatelessWidget {
@@ -72,6 +73,7 @@ class SolnestApp extends StatelessWidget {
         builder: (context, child) => AppScope(
           store: controller.store,
           inbox: _inbox,
+          parkThought: (text) => saveSharedThought(controller.store, text),
           openMiniApp: (ctx, id) {
             final app = controller.registry.byId(id);
             if (app != null) openMiniApp(ctx, app);
