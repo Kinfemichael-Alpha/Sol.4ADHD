@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/spacing.dart';
+import '../../../../core/widgets/park_thought_button.dart';
 import '../../logic/move_focus_timer.dart';
 import '../../logic/spoken_remaining.dart';
 
@@ -30,6 +31,7 @@ class MoveFocusRunningView extends StatelessWidget {
             const SizedBox(height: Spacing.md),
             Text(timer.task, textAlign: TextAlign.center),
           ],
+          const ParkThoughtButton(),
         ],
       ),
     );
