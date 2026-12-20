@@ -9,7 +9,7 @@ import '../../data/first_step_repository.dart';
 import '../../logic/first_step_controller.dart';
 import '../widgets/current_step_card.dart';
 import '../widgets/shrink_dialog.dart';
-import '../widgets/step_list.dart';
+import '../widgets/step_list_with_suggest.dart';
 import '../widgets/text_prompt.dart';
 
 class FirstStepScreen extends StatefulWidget {
@@ -68,7 +68,7 @@ class _FirstStepScreenState extends State<FirstStepScreen> with WidgetsBindingOb
           const SizedBox(height: Spacing.sm),
           Text('Add tiny steps, in order. The first should take about a minute.', style: text.bodyLarge),
           const SizedBox(height: Spacing.lg),
-          StepList(steps: c.steps, onRemove: c.removeStep),
+          StepListWithSuggest(steps: c.steps, onRemove: c.removeStep, onSuggest: c.suggestSteps),
           TextPrompt(title: 'Next step', hint: 'Something small', button: 'Add step', onSubmit: c.addStep),
           const SizedBox(height: Spacing.lg),
           SunButton(label: 'Start with step 1', onPressed: c.steps.isEmpty ? null : c.begin),
