@@ -39,6 +39,12 @@ class SettingsScreen extends StatelessWidget {
               value: settings.vibrationOn,
               onChanged: settings.setVibrationOn,
             ),
+            SettingsSwitchRow(
+              title: 'Read next step aloud',
+              subtitle: 'Uses this phone only. Off by default.',
+              value: settings.readAloud,
+              onChanged: settings.setReadAloud,
+            ),
             QuietHoursRows(settings: settings),
             const Divider(),
             const Padding(
