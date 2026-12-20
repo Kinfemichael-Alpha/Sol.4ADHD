@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../data/first_step_repository.dart';
+import 'step_templates.dart';
 
 enum FirstStepPhase { askTask, planSteps, doing, finished }
 
@@ -50,6 +51,12 @@ class FirstStepController extends ChangeNotifier {
     final clean = text.trim();
     if (clean.isEmpty) return;
     _steps = [..._steps, clean];
+    await _commit();
+  }
+
+  Future<void> suggestSteps() async {
+    if (_task.isEmpty || _steps.isNotEmpty) return;
+    _steps = suggestStepsFor(_task);
     await _commit();
   }
 
