@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/mini_app/app_scope.dart';
+import '../../../../core/storage/key_value_store.dart';
 import '../../../../core/theme/colors.dart';
+import '../../../../core/transition/transition_recorder.dart';
 import '../../../../core/theme/spacing.dart';
 import '../../../../core/theme/typography.dart';
 import '../../../../core/widgets/sun_button.dart';
@@ -12,6 +14,7 @@ import '../../logic/timer_controller.dart';
 import '../../logic/timer_end_cue.dart';
 import '../widgets/preset_row.dart';
 import '../widgets/sun_dial.dart';
+import '../widgets/wrap_up_notice.dart';
 
 class VisualTimerScreen extends StatefulWidget {
   const VisualTimerScreen({super.key});
@@ -24,6 +27,7 @@ class _VisualTimerScreenState extends State<VisualTimerScreen> {
   TimerController? _controller;
   TimerEndCue? _cue;
   Timer? _ticker;
+  KeyValueStore? _store;
 
   @override
   void didChangeDependencies() {
@@ -31,11 +35,16 @@ class _VisualTimerScreenState extends State<VisualTimerScreen> {
     if (_controller != null) return;
     try {
       final scope = AppScope.of(context);
+      _store = scope.store;
       _cue = TimerEndCue(scope.store);
     } catch (_) {
       _cue = null;
     }
-    _controller = TimerController(onGoalReached: () => _cue?.play());
+    _controller = TimerController(onGoalReached: () {
+      _cue?.play();
+      final store = _store;
+      if (store != null) recordTimerFinished(store);
+    });
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _controller?.tick());
   }
 
@@ -83,6 +92,7 @@ class _VisualTimerScreenState extends State<VisualTimerScreen> {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: Spacing.xs),
+                  WrapUpNotice(seconds: controller.remaining),
                   Text(
                     controller.finished ? 'Well done.' : 'A full circle is 60 minutes',
                     style: lexend(13, FontWeight.w400, SolnestColors.nightMuted),

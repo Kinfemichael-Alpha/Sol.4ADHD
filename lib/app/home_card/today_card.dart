@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/storage/key_value_store.dart';
 import '../daily_review/daily_review_screen.dart';
+import '../transition/transition_card.dart';
 import 'daily_review_card.dart';
 import 'small_step_card.dart';
 import 'today_wins_line.dart';
@@ -28,6 +29,7 @@ class TodayCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        TransitionCard(store: store),
         TodayWinsLine(store: store),
         if (showFirstStep)
           SmallStepCard(

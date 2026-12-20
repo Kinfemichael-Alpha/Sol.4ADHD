@@ -7,6 +7,7 @@ import '../core/widget/home_widget_sink.dart';
 import 'home_widget/widget_sync_listener.dart';
 import 'quick_actions/quick_action_listener.dart';
 import 'share/share_listener.dart';
+import 'transition/transition_listener.dart';
 
 /// Platform entry points: share sheet, widget buttons, widget text sync.
 class AppBindings extends StatelessWidget {
@@ -36,10 +37,13 @@ class AppBindings extends StatelessWidget {
           controller: controller,
           source: quickActionSource,
           navigatorKey: navigatorKey,
-          child: WidgetSyncListener(
+          child: TransitionListener(
             store: controller.store,
-            sink: widgetSink,
-            child: child,
+            child: WidgetSyncListener(
+              store: controller.store,
+              sink: widgetSink,
+              child: child,
+            ),
           ),
         ),
       );
