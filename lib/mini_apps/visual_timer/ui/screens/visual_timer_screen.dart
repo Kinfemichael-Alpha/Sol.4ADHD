@@ -93,10 +93,8 @@ class _VisualTimerScreenState extends State<VisualTimerScreen> {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: Spacing.xs),
-                  Text(
-                    controller.finished ? 'Well done.' : 'A full circle is 60 minutes',
-                    style: lexend(13, FontWeight.w400, SolnestColors.nightMuted),
-                  ),
+                  Text(controller.finished ? 'Well done.' : 'A full circle is 60 minutes',
+                      style: lexend(13, FontWeight.w400, SolnestColors.nightMuted)),
                   TypicalLine(memory: _memory, controller: controller),
                   const SizedBox(height: Spacing.xl),
                   PresetRow(controller: controller),
