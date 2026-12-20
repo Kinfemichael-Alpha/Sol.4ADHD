@@ -6,6 +6,7 @@ import '../mini_apps/move/move_mini_app.dart';
 import '../mini_apps/reminders/reminders_mini_app.dart';
 import '../mini_apps/visual_timer/visual_timer_mini_app.dart';
 import '../mini_apps/wins/wins_mini_app.dart';
+import '../mini_apps/care/care_mini_app.dart';
 
 List<MiniApp> buildMiniApps() => [
       firstStepMiniApp,
@@ -15,4 +16,5 @@ List<MiniApp> buildMiniApps() => [
       habitsMiniApp,
       moveMiniApp,
       winsMiniApp,
+      careMiniApp,
     ];
