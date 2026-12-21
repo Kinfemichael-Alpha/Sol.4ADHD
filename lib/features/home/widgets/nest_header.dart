@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/widgets/solnest_logo.dart';
+import '../../guide/guide_screen.dart';
 
 class NestHeader extends StatelessWidget {
   const NestHeader({super.key, required this.onOpenSettings, required this.onOpenReview});
@@ -20,6 +21,13 @@ class NestHeader extends StatelessWidget {
               tooltip: 'Weekly review',
               onPressed: onOpenReview,
               icon: const Icon(Icons.insights_outlined),
+            ),
+            IconButton(
+              tooltip: 'User guide',
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const GuideScreen()),
+              ),
+              icon: const Icon(Icons.help_outline),
             ),
             IconButton(
               tooltip: 'Settings',
