@@ -4,6 +4,7 @@ import '../core/mini_app/nest_controller.dart';
 import '../core/quick_actions/quick_action_source.dart';
 import '../core/share/shared_text_source.dart';
 import '../core/widget/home_widget_sink.dart';
+import 'alarm/puzzle_gate.dart';
 import 'home_widget/widget_sync_listener.dart';
 import 'quick_actions/quick_action_listener.dart';
 import 'share/share_listener.dart';
@@ -39,10 +40,14 @@ class AppBindings extends StatelessWidget {
           navigatorKey: navigatorKey,
           child: TransitionListener(
             store: controller.store,
-            child: WidgetSyncListener(
+            child: PuzzleGate(
               store: controller.store,
-              sink: widgetSink,
-              child: child,
+              navigatorKey: navigatorKey,
+              child: WidgetSyncListener(
+                store: controller.store,
+                sink: widgetSink,
+                child: child,
+              ),
             ),
           ),
         ),

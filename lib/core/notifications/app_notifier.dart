@@ -95,7 +95,7 @@ class AppNotifier {
         enableVibration: vibration,
         category: AndroidNotificationCategory.reminder,
         actions: [
-          for (final b in r.buttons) AndroidNotificationAction(b.id, b.label),
+          for (final b in r.buttons) AndroidNotificationAction(b.id, b.label, showsUserInterface: b.opensApp),
         ],
       );
 
