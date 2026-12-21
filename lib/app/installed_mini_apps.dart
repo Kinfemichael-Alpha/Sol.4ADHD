@@ -13,6 +13,7 @@ import '../mini_apps/steady/steady_mini_app.dart';
 import '../mini_apps/rhythm/rhythm_mini_app.dart';
 import '../mini_apps/focus/focus_mini_app.dart';
 import '../mini_apps/decision/decision_mini_app.dart';
+import '../mini_apps/launch_pads/launch_pads_mini_app.dart';
 
 List<MiniApp> buildMiniApps() => [
       firstStepMiniApp,
@@ -29,4 +30,5 @@ List<MiniApp> buildMiniApps() => [
       rhythmMiniApp,
       focusMiniApp,
       decisionMiniApp,
+      launchPadsMiniApp,
     ];
