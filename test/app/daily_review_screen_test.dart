@@ -1,3 +1,4 @@
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:solnest/app/daily_review/daily_review_screen.dart';
 import 'package:solnest/core/storage/memory_store.dart';
@@ -20,7 +21,7 @@ void main() {
       started: true,
     ));
 
-    await tester.pumpWidget(DailyReviewScreen(store: store, clock: () => now));
+    await tester.pumpWidget(MaterialApp(home: DailyReviewScreen(store: store, clock: () => now)));
     await tester.pumpAndSettle();
 
     expect(find.text('1 thing got done today.'), findsOneWidget);

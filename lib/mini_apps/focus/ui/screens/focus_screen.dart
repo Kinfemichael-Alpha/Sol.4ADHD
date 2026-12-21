@@ -75,11 +75,14 @@ class _FocusScreenState extends State<FocusScreen> {
             style: text.bodyLarge,
           ),
           const SizedBox(height: Spacing.md),
-          FocusTimerView(
-            controller: c,
-            onToggle: c.toggle,
-            onReset: c.reset,
-            onSelect: (minutes) => c.select(minutes),
+          ListenableBuilder(
+            listenable: c,
+            builder: (context, _) => FocusTimerView(
+              controller: c,
+              onToggle: c.toggle,
+              onReset: c.reset,
+              onSelect: (minutes) => c.select(minutes),
+            ),
           ),
           const SizedBox(height: Spacing.md),
           AmbientToggle(sound: _sound!),

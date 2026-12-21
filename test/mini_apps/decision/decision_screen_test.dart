@@ -24,6 +24,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Picked: Rice bowl. Good enough.'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Use as first step'));
     await tester.tap(find.text('Use as first step'));
     expect(inbox.take('first_step')?.payload, 'Rice bowl');
     expect(opened, 'first_step');

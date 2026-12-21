@@ -48,7 +48,7 @@ class TaskStats {
       'Try ${clockOf(suggestedAtMinutes)} · allow $suggestedMinutes min';
 
   String get handoffText =>
-      '$task (try ${clockOf(suggestedAtMinutes)}, allow $suggestedMinutes min)';
+      '${_sentenceCase(task)} (try ${clockOf(suggestedAtMinutes)}, allow $suggestedMinutes min)';
 }
 
 List<TaskStats> buildStats(List<Observation> items) {
@@ -79,3 +79,6 @@ List<TaskStats> buildStats(List<Observation> items) {
   stats.sort((a, b) => b.samples.compareTo(a.samples));
   return stats;
 }
+
+String _sentenceCase(String text) =>
+    text.isEmpty ? text : text[0].toUpperCase() + text.substring(1).toLowerCase();
