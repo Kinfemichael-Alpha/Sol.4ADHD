@@ -52,7 +52,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(ambient.stops, greaterThanOrEqualTo(1));
 
-    await tester.enterText(find.byType(TextField).last(), 'Call later');
+    await tester.enterText(find.byType(TextField).last, 'Call later');
     await tester.tap(find.text('Park'));
     await tester.pumpAndSettle();
     expect(find.text('Parked in Brain Dump.'), findsOneWidget);
