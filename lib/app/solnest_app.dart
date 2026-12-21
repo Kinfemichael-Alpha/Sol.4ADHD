@@ -3,21 +3,21 @@ import 'package:material_ui/material_ui.dart';
 import '../core/mini_app/app_scope.dart';
 import '../core/mini_app/handoff_inbox.dart';
 import '../core/mini_app/nest_controller.dart';
+import '../core/quick_actions/quick_action_source.dart';
 import '../core/settings/app_settings.dart';
 import '../core/share/shared_text_source.dart';
+import '../core/speech/channel_speech_sink.dart';
+import '../core/speech/on_device_speaker.dart';
+import '../core/speech/speech_sink.dart';
 import '../core/widget/home_widget_sink.dart';
 import '../core/theme/dark_theme.dart';
-import '../core/theme/spacing.dart';
 import '../core/theme/light_theme.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/settings/settings_screen.dart';
-import 'home_card/just_start_card.dart';
-import 'home_card/small_step_card.dart';
-import 'home_card/today_wins_line.dart';
-import 'home_widget/widget_sync_listener.dart';
+import 'app_bindings.dart';
+import 'home_card/today_card.dart';
 import 'routes.dart';
-import 'share/share_listener.dart';
 import 'share/shared_thought.dart';
 import 'weekly_review/weekly_review_screen.dart';
 
@@ -28,36 +28,32 @@ class SolnestApp extends StatelessWidget {
     required this.settings,
     SharedTextSource? shareSource,
     HomeWidgetSink? widgetSink,
+    QuickActionSource? quickActionSource,
+    SpeechSink? speechSink,
   })  : shareSource = shareSource ?? ChannelSharedTextSource(),
-        widgetSink = widgetSink ?? ChannelHomeWidgetSink();
+        widgetSink = widgetSink ?? ChannelHomeWidgetSink(),
+        _quickActionSource = quickActionSource ?? ChannelQuickActionSource(),
+        _speaker = OnDeviceSpeaker(speechSink ?? ChannelSpeechSink());
 
   final NestController controller;
   final AppSettings settings;
   final SharedTextSource shareSource;
   final HomeWidgetSink widgetSink;
+  final QuickActionSource _quickActionSource;
+  final OnDeviceSpeaker _speaker;
   final HandoffInbox _inbox = HandoffInbox();
   final _navigatorKey = GlobalKey<NavigatorState>();
 
-  Widget? _smallStepCard(BuildContext context, NestController controller) {
-    final app = controller.registry.byId('first_step');
-    if (app == null || !controller.isInstalled('first_step')) return null;
-    return SmallStepCard(
-      store: controller.store,
-      onOpen: () => openMiniApp(context, app),
-    );
-  }
-
-  Widget? _todayCard(BuildContext context, NestController controller) {
-    final step = _smallStepCard(context, controller);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        TodayWinsLine(store: controller.store),
-        if (step != null) ...[step, const SizedBox(height: Spacing.md)],
-        const JustStartCard(),
-      ],
-    );
-  }
+  Widget _todayCard(BuildContext context, NestController controller) => TodayCard(
+        store: controller.store,
+        showFirstStep: controller.isInstalled('first_step'),
+        onOpenFirstStep: () {
+          final app = controller.registry.byId('first_step');
+          if (app != null) openMiniApp(context, app);
+        },
+        readAloud: settings.readAloud,
+        onRead: (text) => _speaker.read(text, enabled: settings.readAloud),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -78,15 +74,13 @@ class SolnestApp extends StatelessWidget {
             final app = controller.registry.byId(id);
             if (app != null) openMiniApp(ctx, app);
           },
-          child: ShareListener(
+          child: AppBindings(
             controller: controller,
-            source: shareSource,
+            shareSource: shareSource,
+            quickActionSource: _quickActionSource,
+            widgetSink: widgetSink,
             navigatorKey: _navigatorKey,
-            child: WidgetSyncListener(
-              store: controller.store,
-              sink: widgetSink,
-              child: child!,
-            ),
+            child: child!,
           ),
         ),
         home: ListenableBuilder(

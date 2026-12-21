@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/mini_app/app_scope.dart';
+import '../../../../core/storage/key_value_store.dart';
 import '../../../../core/theme/colors.dart';
+import '../../../../core/transition/transition_recorder.dart';
 import '../../../../core/theme/spacing.dart';
 import '../../../../core/theme/typography.dart';
 import '../../../../core/widgets/park_thought_button.dart';
@@ -15,6 +17,7 @@ import '../../logic/timer_end_cue.dart';
 import '../widgets/preset_row.dart';
 import '../widgets/sun_dial.dart';
 import '../widgets/typical_line.dart';
+import '../widgets/wrap_up_notice.dart';
 
 class VisualTimerScreen extends StatefulWidget {
   const VisualTimerScreen({super.key});
@@ -28,6 +31,7 @@ class _VisualTimerScreenState extends State<VisualTimerScreen> {
   TimerEndCue? _cue;
   DurationMemory? _memory;
   Timer? _ticker;
+  KeyValueStore? _store;
 
   @override
   void didChangeDependencies() {
@@ -35,6 +39,7 @@ class _VisualTimerScreenState extends State<VisualTimerScreen> {
     if (_controller != null) return;
     try {
       final scope = AppScope.of(context);
+      _store = scope.store;
       _cue = TimerEndCue(scope.store);
       _memory = DurationMemory(scope.store);
     } catch (_) {
@@ -47,6 +52,8 @@ class _VisualTimerScreenState extends State<VisualTimerScreen> {
   void _onGoal() {
     _cue?.play();
     _memory?.record(_controller!.minutes);
+    final store = _store;
+    if (store != null) recordTimerFinished(store);
   }
 
   @override
@@ -68,10 +75,7 @@ class _VisualTimerScreenState extends State<VisualTimerScreen> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           foregroundColor: SolnestColors.nightText,
-          title: Text(
-            'Visual Timer',
-            style: lexend(28, FontWeight.w600, SolnestColors.nightText),
-          ),
+          title: Text('Visual Timer', style: lexend(28, FontWeight.w600, SolnestColors.nightText)),
         ),
         body: ListenableBuilder(
           listenable: controller,
@@ -82,17 +86,12 @@ class _VisualTimerScreenState extends State<VisualTimerScreen> {
                 children: [
                   SunDial(fraction: controller.fraction),
                   const SizedBox(height: Spacing.sm),
-                  Text(
-                    controller.clock,
-                    style: lexend(56, FontWeight.w600, SolnestColors.nightText, 1.1),
-                  ),
+                  Text(controller.clock, style: lexend(56, FontWeight.w600, SolnestColors.nightText, 1.1)),
                   const SizedBox(height: Spacing.xs),
-                  Text(
-                    spokenRemaining(Duration(seconds: controller.remaining)),
-                    style: lexend(18, FontWeight.w500, SolnestColors.nightText),
-                    textAlign: TextAlign.center,
-                  ),
+                  Text(spokenRemaining(Duration(seconds: controller.remaining)),
+                      style: lexend(18, FontWeight.w500, SolnestColors.nightText), textAlign: TextAlign.center),
                   const SizedBox(height: Spacing.xs),
+                  WrapUpNotice(seconds: controller.remaining),
                   Text(controller.finished ? 'Well done.' : 'A full circle is 60 minutes',
                       style: lexend(13, FontWeight.w400, SolnestColors.nightMuted)),
                   TypicalLine(memory: _memory, controller: controller),
