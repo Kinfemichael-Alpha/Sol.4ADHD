@@ -35,21 +35,32 @@ Widget _app(MemoryStore store, GlobalKey<NavigatorState> key) => MaterialApp(
     );
 
 void main() {
-  testWidgets('a wrong answer does not finish the reminder, the right one does', (tester) async {
+  testWidgets('a wrong answer keeps the reminder open', (tester) async {
     final store = await _store(1);
     final key = GlobalKey<NavigatorState>();
     await tester.pumpWidget(_app(store, key));
     pendingAlarm.value = const PendingAlarm(7, 'done');
     await tester.pumpAndSettle();
     expect(find.text('Solve it'), findsOneWidget);
-
     await tester.enterText(find.byType(TextField), '99999');
     await tester.tap(find.text('Check'));
     await tester.pumpAndSettle();
+    expect(find.text('Not quite. Here is a new one.'), findsOneWidget);
     expect((await ReminderRepository(store).load()).single.done, isFalse);
+  });
 
+  testWidgets('the right answer finishes the reminder and closes the puzzle', (tester) async {
+    final store = await _store(1);
+    final key = GlobalKey<NavigatorState>();
+    await tester.pumpWidget(_app(store, key));
+    pendingAlarm.value = const PendingAlarm(7, 'done');
+    await tester.pumpAndSettle();
     final answer = PuzzleGenerator(Random(5)).next({PuzzleKind.math}, 1).answer;
-    expect(answer, isNotEmpty);
+    await tester.enterText(find.byType(TextField), answer);
+    await tester.tap(find.text('Check'));
+    await tester.pumpAndSettle();
+    expect(find.text('Solve it'), findsNothing);
+    expect((await ReminderRepository(store).load()).single.done, isTrue);
   });
 
   testWidgets('with the puzzle off the action applies at once', (tester) async {
