@@ -24,4 +24,35 @@
         android:text="@string/widget_placeholder"
         android:textColor="@color/widget_text"
         android:textSize="14sp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/widget_capture"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/widget_capture"
+            android:textSize="11sp"/>
+
+        <Button
+            android:id="@+id/widget_start"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/widget_start"
+            android:textSize="11sp"/>
+
+        <Button
+            android:id="@+id/widget_done"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/widget_done"
+            android:textSize="11sp"/>
+    </LinearLayout>
 </LinearLayout>

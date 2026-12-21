@@ -35,6 +35,17 @@ void main() {
     expect(await AppSettings.notificationsAllowed(store), isFalse);
   });
 
+  test('read aloud is off until switched on', () async {
+    final store = MemoryStore();
+    final first = AppSettings(store);
+    await first.load();
+    expect(first.readAloud, isFalse);
+    await first.setReadAloud(true);
+    final second = AppSettings(store);
+    await second.load();
+    expect(second.readAloud, isTrue);
+  });
+
   test('quiet hours persist and are read by the notifier gate', () async {
     final store = MemoryStore();
     expect(await AppSettings.quietHoursFrom(store), isNull);

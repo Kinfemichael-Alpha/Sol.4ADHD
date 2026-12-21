@@ -9,10 +9,18 @@ import 'current_step.dart';
 /// Home card: "Today's small step". Shows the step the user is on in First
 /// Step, or invites them to pick one. Reloads when the app comes back.
 class SmallStepCard extends StatefulWidget {
-  const SmallStepCard({super.key, required this.store, required this.onOpen});
+  const SmallStepCard({
+    super.key,
+    required this.store,
+    required this.onOpen,
+    this.readAloud = false,
+    this.onRead,
+  });
 
   final KeyValueStore store;
   final VoidCallback onOpen;
+  final bool readAloud;
+  final ValueChanged<String>? onRead;
 
   @override
   State<SmallStepCard> createState() => _SmallStepCardState();
@@ -64,10 +72,18 @@ class _SmallStepCardState extends State<SmallStepCard> with WidgetsBindingObserv
           if (_task != null) const SizedBox(height: Spacing.xs),
           Text(step == null ? 'Pick one small step you can do today.' : 'Next tiny step: $step'),
           const SizedBox(height: Spacing.sm),
-          TextButton(
-            onPressed: widget.onOpen,
-            child: Text(step == null ? 'Pick a step' : 'Open First Step'),
-          ),
+          Row(children: [
+            TextButton(
+              onPressed: widget.onOpen,
+              child: Text(step == null ? 'Pick a step' : 'Open First Step'),
+            ),
+            if (widget.readAloud && step != null && widget.onRead != null)
+              IconButton(
+                tooltip: 'Read aloud',
+                onPressed: () => widget.onRead!(step),
+                icon: const Icon(Icons.volume_up_outlined),
+              ),
+          ]),
         ],
       ),
     );

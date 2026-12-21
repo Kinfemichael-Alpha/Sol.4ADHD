@@ -14,12 +14,14 @@ class AppSettings extends ChangeNotifier {
   static const quietOnKey = 'settings.quiet_on';
   static const quietStartKey = 'settings.quiet_start';
   static const quietEndKey = 'settings.quiet_end';
+  static const readAloudOnKey = 'settings.read_aloud_on';
 
   final KeyValueStore _store;
   bool _muted = false;
   bool _soundOff = false;
   bool _vibrationOff = false;
   ThemeMode _themeMode = ThemeMode.system;
+  bool _readAloudOn = false;
   bool _quietOn = false;
   int _quietStart = QuietHours.defaultStart;
   int _quietEnd = QuietHours.defaultEnd;
@@ -27,6 +29,7 @@ class AppSettings extends ChangeNotifier {
   bool get notificationsOn => !_muted;
   bool get soundOn => !_soundOff;
   bool get vibrationOn => !_vibrationOff;
+  bool get readAloud => _readAloudOn;
   ThemeMode get themeMode => _themeMode;
   bool get quietOn => _quietOn;
   QuietHours get quietHours => QuietHours(startMinutes: _quietStart, endMinutes: _quietEnd);
@@ -47,6 +50,7 @@ class AppSettings extends ChangeNotifier {
     _muted = await _store.readBool(mutedKey);
     _soundOff = await _store.readBool(soundOffKey);
     _vibrationOff = await _store.readBool(vibrationOffKey);
+    _readAloudOn = await _store.readBool(readAloudOnKey);
     _themeMode = _parseTheme(await _store.readString(themeKey));
     _quietOn = await _store.readBool(quietOnKey);
     _quietStart = int.tryParse(await _store.readString(quietStartKey) ?? '') ?? QuietHours.defaultStart;
@@ -61,6 +65,9 @@ class AppSettings extends ChangeNotifier {
 
   Future<void> setVibrationOn(bool on) =>
       _writeBool(vibrationOffKey, !on, (v) => _vibrationOff = v);
+
+  Future<void> setReadAloud(bool on) =>
+      _writeBool(readAloudOnKey, on, (v) => _readAloudOn = v);
 
   Future<void> setQuietOn(bool on) => _writeBool(quietOnKey, on, (v) => _quietOn = v);
 
