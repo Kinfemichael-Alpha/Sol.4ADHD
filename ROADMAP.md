@@ -149,6 +149,14 @@
 - [x] 4.3.24 **Brain Dump to Next Action** rule-based templates, no AI, via HandoffInbox (B2) (PR #93)
 - [x] 4.3.25 **Bills** new mini app on the Reminders engine; a note instead of a proof photo (B16) (PR #95)
 - [x] 4.3.26 **Distraction parking lot** button inside timer and focus screens (B1+B10) (PR #94)
+- [x] 4.3.27 **Decision** mini app: 60-second good-enough default choices (B9, PR #97)
+- [x] 4.3.28 **Focus Bubble** mini app: quiet block, offline ambient sound, parking lot (B10, PR #97)
+- [x] 4.3.29 **Transition bridges** and daily facts review on Home (B11, B12, PR #97)
+- [x] 4.3.30 **Rhythm** mini app: on-device personalization (B13, PR #97)
+- [x] 4.3.31 **Steady** mini app: emotion and energy safety rails (B15, PR #97)
+- [x] 4.3.32 **Care** mini app: gentle body cues (B17, PR #97)
+- [x] 4.3.33 Friction helpers: widget quick actions and read-aloud on device (B14, PR #97)
+- [ ] 4.3.34 **Launch pads**: context checklists, e.g. leaving home (B7)
 
 **ለማቆየት**
 - [x] 4.3.17 **Gift a day**፦ ምንም ያልተሠራበት ቀን ላይ ነጻ "ዕረፍት" (A፤ ከ freeze ጋር)

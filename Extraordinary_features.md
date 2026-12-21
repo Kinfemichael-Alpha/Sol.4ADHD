@@ -409,24 +409,24 @@ Legend: RC = root cause(s) from Part A. SOL = building block(s) from Part B + co
 ---
 ## Part D — What Solnest already has vs. what to build next
 
-### Already built (matches building blocks)
-- B1 partial: Brain Dump + Share-to-Brain-Dump + widget (capture path exists).
-- B2 partial: First Step (manual steps, no rule templates yet).
-- B3: "Just start 2 minutes" in Move (needs to be general-purpose).
-- B4 partial: Visual Timer ring/end cue/spoken time; personal estimate missing.
+### Already built (matches building blocks) - updated 2026-12-21
+- B1 done: Brain Dump, share to Brain Dump, widget quick actions, parking lot button in timers and Focus Bubble.
+- B2 done: First Step with rule-based "Suggest tiny steps" (no AI).
+- B3 done: general "Just start 2 minutes" card on Home (reuses the Move ramp).
+- B4 done: Visual Timer with end cue and spoken time, Leave-by calculator in Reminders, typical timer length.
 - B5 strong: Reminders with snooze/done/nudge/tone/quiet hours/ongoing last nudge.
 - B6 strong: Habits with tiny version, freeze/gift day/restart, routines/check-in.
-- B7 partial: launch-pad concept exists in routines; not context-driven.
-- B8 missing: object finder / "did I do it" confirmations.
-- B9 partial: Today-3 exists on local branch idea, not on main.
-- B10 partial: silent focus/body doubling in Move.
-- B11 missing: transition bridges / re-entry card.
-- B12 partial: Wins + Weekly review (counts) + today-wins line.
-- B13 missing: personal duration/behavior learning (local stats).
-- B14 partial: widget + share intent + notification actions.
-- B15 strong: no-shame language, gift day, restart, bad-day/low-energy.
-- B16 missing: bills/admin guardrails.
-- B17 partial: meds/water can be modeled as reminders/habits but no dedicated care flow.
+- B7 OPEN: context launch pads (leaving-home checklist by situation). Not built yet.
+- B8 done: "Did I do it?" mini app (door, stove, medicine, keys).
+- B9 done: Decision mini app (60-second good-enough default). A separate "Today-3" list is not built.
+- B10 done: Focus Bubble mini app (quiet block, offline ambient sound, parking lot).
+- B11 done: re-entry card and transition bridges.
+- B12 done: Wins, weekly review with a sentence, daily facts review, today-wins line.
+- B13 done: Rhythm mini app and duration memory, on-device only.
+- B14 done: widget quick actions, share intent, read-aloud on device, notification actions.
+- B15 done: Steady mini app plus no-shame language, gift day, restart, bad-day/low-energy.
+- B16 done: Bills mini app (calm status, monthly repeat, remind via Reminders). No proof photo, by design.
+- B17 done: Care mini app (gentle body cues, no diagnosis).
 
 ### Highest-impact next build order (small, testable, offline)
 1. **General "Just Start 2 Minutes" card** on Home for any task (reuse B3 everywhere).
