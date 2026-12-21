@@ -416,7 +416,7 @@ Legend: RC = root cause(s) from Part A. SOL = building block(s) from Part B + co
 - B4 done: Visual Timer with end cue and spoken time, Leave-by calculator in Reminders, typical timer length.
 - B5 strong: Reminders with snooze/done/nudge/tone/quiet hours/ongoing last nudge.
 - B6 strong: Habits with tiny version, freeze/gift day/restart, routines/check-in.
-- B7 OPEN: context launch pads (leaving-home checklist by situation). Not built yet.
+- B7 done: Launch pads mini app (leaving home, going to bed, starting work; editable items, daily reset).
 - B8 done: "Did I do it?" mini app (door, stove, medicine, keys).
 - B9 done: Decision mini app (60-second good-enough default). A separate "Today-3" list is not built.
 - B10 done: Focus Bubble mini app (quiet block, offline ambient sound, parking lot).
