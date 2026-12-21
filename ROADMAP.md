@@ -156,7 +156,7 @@
 - [x] 4.3.31 **Steady** mini app: emotion and energy safety rails (B15, PR #97)
 - [x] 4.3.32 **Care** mini app: gentle body cues (B17, PR #97)
 - [x] 4.3.33 Friction helpers: widget quick actions and read-aloud on device (B14, PR #97)
-- [ ] 4.3.34 **Launch pads**: context checklists, e.g. leaving home (B7)
+- [x] 4.3.34 **Launch pads**: context checklists, e.g. leaving home (B7) (PR #99)
 
 **ለማቆየት**
 - [x] 4.3.17 **Gift a day**፦ ምንም ያልተሠራበት ቀን ላይ ነጻ "ዕረፍት" (A፤ ከ freeze ጋር)
