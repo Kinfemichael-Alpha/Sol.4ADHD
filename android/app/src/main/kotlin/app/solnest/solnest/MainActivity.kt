@@ -1,13 +1,18 @@
 package app.solnest.solnest
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.media.MediaPlayer
+import android.net.Uri
 import android.os.Bundle
+import android.provider.MediaStore
 import android.speech.tts.TextToSpeech
+import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
 import java.util.Locale
 
 class MainActivity : FlutterActivity() {
@@ -16,6 +21,8 @@ class MainActivity : FlutterActivity() {
     private var ttsReady = false
     private var ambient: MediaPlayer? = null
     private val pendingSpeech = mutableListOf<Pair<String, MethodChannel.Result>>()
+    private var pendingPhotoResult: MethodChannel.Result? = null
+    private var pendingPhotoPath: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,6 +42,7 @@ class MainActivity : FlutterActivity() {
         registerWidgetChannel(flutterEngine)
         registerSpeechChannel(flutterEngine)
         registerAmbientChannel(flutterEngine)
+        registerPhotoChannel(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "solnest/share")
             .setMethodCallHandler { call, result ->
                 if (call.method == "takeSharedText") {
@@ -139,6 +147,38 @@ class MainActivity : FlutterActivity() {
             }
     }
 
+    private fun registerPhotoChannel(engine: FlutterEngine) {
+        MethodChannel(engine.dartExecutor.binaryMessenger, "solnest/photo")
+            .setMethodCallHandler { call, result ->
+                if (call.method != "capture") {
+                    result.notImplemented()
+                    return@setMethodCallHandler
+                }
+                if (pendingPhotoResult != null) {
+                    result.success(null)
+                    return@setMethodCallHandler
+                }
+                val dir = File(cacheDir, "finder_photos").apply { mkdirs() }
+                val file = File(dir, "spot_${System.currentTimeMillis()}.jpg")
+                val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
+                pendingPhotoResult = result
+                pendingPhotoPath = file.absolutePath
+                val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE).apply {
+                    putExtra(MediaStore.EXTRA_OUTPUT, uri)
+                    addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                try {
+                    startActivityForResult(intent, PHOTO_REQUEST)
+                } catch (_: Exception) {
+                    pendingPhotoResult = null
+                    pendingPhotoPath = null
+                    file.delete()
+                    result.success(null)
+                }
+            }
+    }
+
     private fun readShare(intent: Intent?) {
         if (intent?.action != Intent.ACTION_SEND) return
         if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
@@ -150,6 +190,21 @@ class MainActivity : FlutterActivity() {
         val action = intent?.getStringExtra(QUICK_ACTION_KEY)
         getSharedPreferences(WIDGET_PREFS, Context.MODE_PRIVATE)
             .edit().putString(QUICK_ACTION_KEY, action).apply()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != PHOTO_REQUEST) return
+        val callback = pendingPhotoResult ?: return
+        val path = pendingPhotoPath
+        pendingPhotoResult = null
+        pendingPhotoPath = null
+        if (resultCode == Activity.RESULT_OK && path != null && File(path).exists()) {
+            callback.success(path)
+        } else {
+            if (path != null) File(path).delete()
+            callback.success(null)
+        }
     }
 
     override fun onDestroy() {
@@ -164,5 +219,6 @@ class MainActivity : FlutterActivity() {
     companion object {
         const val WIDGET_PREFS = "solnest_widget"
         const val QUICK_ACTION_KEY = "solnest_action"
+        const val PHOTO_REQUEST = 9102
     }
 }
