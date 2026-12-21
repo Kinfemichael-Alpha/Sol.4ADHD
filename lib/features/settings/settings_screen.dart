@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/settings/app_settings.dart';
 import '../../core/storage/key_value_store.dart';
 import '../backup/backup_screen.dart';
+import '../guide/guide_screen.dart';
 import 'widgets/quiet_hours_rows.dart';
 import 'widgets/settings_switch_row.dart';
 import 'widgets/theme_picker.dart';
@@ -53,6 +54,14 @@ class SettingsScreen extends StatelessWidget {
             ),
             ThemePicker(mode: settings.themeMode, onChanged: settings.setThemeMode),
             const Divider(),
+            ListTile(
+              title: const Text('User guide'),
+              subtitle: const Text('How each tool works'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const GuideScreen()),
+              ),
+            ),
             ListTile(
               title: const Text('Backup'),
               subtitle: const Text('Move your data to a new phone'),
